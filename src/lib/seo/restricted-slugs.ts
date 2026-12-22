@@ -29,6 +29,30 @@ export const NOINDEX_SLUGS_KR: ReadonlySet<string> = new Set([
   // 재색인(2026-07): 검색 수요 크고 SeoContent 충실 → 색인/광고 복귀
   //   nickname-generator, ladder-game, random-decision-maker,
   //   roulette-selector, reaction-time-test, team-picker, menu-recommender
+  // 3차 솎기(2026-12): 사이트 전체 '크롤링됨/발견됨-색인 안 됨' 대응.
+  //   중복 기능·위젯형·검색 의도 약한 도구는 색인/크롤 대상에서 빼서 핵심 도구에 평가를 집중한다.
+  'random-string-generator',
+  'line-number',
+  'emoji-picker',
+  'ascii-converter',
+  'html-boilerplate',
+  'html-preview',
+  'code-diff',
+  'image-rotate',
+  'color-blindness-image',
+  'batch-color-converter',
+  'color-blender',
+  'border-radius-generator',
+  'timer',
+  'server-time',
+  'screen-ruler',
+  'metronome',
+  'white-noise',
+  'pomodoro-timer',
+  'meeting-cost-calculator',
+  'random-decision-maker',
+  'menu-recommender',
+  'webcam-photobooth',
 ]);
 
 export const NOINDEX_SLUGS_EN: ReadonlySet<string> = new Set([
@@ -50,6 +74,28 @@ export const NOINDEX_SLUGS_EN: ReadonlySet<string> = new Set([
   'pros-cons-comparator-en',
   // 재색인(2026-07): ladder-game-en, random-decision-maker-en,
   //   roulette-selector-en, reaction-time-test-en, team-picker-en → 색인/광고 복귀
+  // 3차 솎기(2026-12): KR 과 동일 기준
+  'random-string-generator-en',
+  'line-number-en',
+  'emoji-picker-en',
+  'ascii-converter-en',
+  'html-boilerplate-en',
+  'html-preview-en',
+  'code-diff-en',
+  'image-rotate-en',
+  'color-blindness-image-en',
+  'batch-color-converter-en',
+  'color-blender-en',
+  'border-radius-generator-en',
+  'timer-en',
+  'server-time-en',
+  'screen-ruler-en',
+  'metronome-en',
+  'white-noise-en',
+  'pomodoro-timer-en',
+  'meeting-cost-calculator-en',
+  'random-decision-maker-en',
+  'webcam-photobooth-en',
 ]);
 
 // 라우트 단위로 noindex/광고 미노출되는 정적 경로 (locale prefix 제외한 형태)
@@ -72,4 +118,13 @@ export function isRestrictedPath(pathname: string): boolean {
   const match = normalized.match(/^(?:\/en)?\/tools\/([^/]+)$/);
   if (match && isRestrictedSlug(match[1])) return true;
   return false;
+}
+
+// 블로그 글 색인 대상 판별.
+// 도구 1:1 홍보형 글(같은 템플릿으로 대량 작성)은 대량 생성 콘텐츠로 판정될 위험이 커서 noindex + sitemap 제외.
+// 독립형 정보성 롱폼(category '가이드')만 색인한다. 회색지대 도구 관련 글은 가이드여도 제외.
+export const INDEXABLE_BLOG_CATEGORIES: ReadonlySet<string> = new Set(['가이드', 'Guide']);
+
+export function isIndexableBlogPost(post: { category: string; toolSlug: string }): boolean {
+  return INDEXABLE_BLOG_CATEGORIES.has(post.category) && !isRestrictedSlug(post.toolSlug);
 }

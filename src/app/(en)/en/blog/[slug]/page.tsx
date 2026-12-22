@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPostsEn, getBlogPost } from '@/data/blog';
 import { siteConfig } from '@/data/site';
-import { isRestrictedSlug } from '@/lib/seo/restricted-slugs';
+import { isIndexableBlogPost } from '@/lib/seo/restricted-slugs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { generateBlogPostingJsonLd } from '@/lib/seo/jsonld';
 import { generateBreadcrumbJsonLdEn } from '@/lib/seo/jsonld-en';
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   // noindex 도구의 홍보 글은 색인에서도 함께 제외 (정책 일관성)
-  const restricted = isRestrictedSlug(post.toolSlug);
+  // 가이드형 롱폼만 색인, 도구 홍보형 글/회색지대 글은 noindex (대량 생성 콘텐츠 판정 대응)
+  const restricted = !isIndexableBlogPost(post);
   // 한국어판이 실제로 존재하는 글에만 hreflang alternate 를 건다
   const hasKo = Boolean(getBlogPost(slug, 'kr'));
 

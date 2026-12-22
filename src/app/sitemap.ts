@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { tools } from '@/data/tools';
 import { siteConfig } from '@/data/site';
-import { isRestrictedSlug } from '@/lib/seo/restricted-slugs';
+import { isIndexableBlogPost, isRestrictedSlug } from '@/lib/seo/restricted-slugs';
 import { blogPostsKr } from '@/data/blog';
 
 export const dynamic = 'force-static';
@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // noindex 도구(사주/타로/채팅 등)의 홍보 글은 페이지도 noindex 처리하므로 sitemap 에서 제외
     ...blogPostsKr
-      .filter((post) => !isRestrictedSlug(post.toolSlug))
+      .filter((post) => isIndexableBlogPost(post))
       .map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
         lastModified: new Date(post.date),
