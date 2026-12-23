@@ -8,6 +8,44 @@ import { Card } from '@/components/ui/Card';
 import { FileUpload } from '@/components/ui/FileUpload';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+const MIME_EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/pjpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+  'image/svg+xml': 'svg',
+  'image/bmp': 'bmp',
+  'image/x-ms-bmp': 'bmp',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico',
+};
+
+function sniffBase64Extension(base64: string): string {
+  const b64 = base64.replace(/\s/g, '');
+  if (b64.startsWith('iVBOR')) return 'png';
+  if (b64.startsWith('/9j/')) return 'jpg';
+  if (b64.startsWith('R0lGOD')) return 'gif';
+  // RIFF....WEBP
+  if (b64.startsWith('UklGR')) {
+    try {
+      const head = atob(b64.slice(0, 16));
+      if (head.slice(8, 12) === 'WEBP') return 'webp';
+    } catch {
+      // ignore
+    }
+  }
+  return 'png';
+}
+
+function getExtensionFromDataUrl(dataUrl: string): string {
+  const match = /^data:([^;,]+)[^,]*,([\s\S]*)$/.exec(dataUrl.trim());
+  if (!match) return sniffBase64Extension(dataUrl.trim());
+  const mime = match[1].toLowerCase();
+  return MIME_EXTENSIONS[mime] ?? sniffBase64Extension(match[2]);
+}
+
 export function Base64ImageEn() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [image, setImage] = useState<string | null>(null);
@@ -72,7 +110,7 @@ export function Base64ImageEn() {
     if (!decodedImage) return;
 
     const link = document.createElement('a');
-    link.download = 'decoded_image.png';
+    link.download = `decoded_image.${getExtensionFromDataUrl(decodedImage)}`;
     link.href = decodedImage;
     link.click();
   };
@@ -383,8 +421,8 @@ function SeoContent() {
             answer: 'Common causes are a truncated string or extra text picked up while copying, such as quotes or a variable name. Remove anything before or after the value and paste the complete string again. It also helps to check that the MIME type in the prefix matches the real format.',
           },
           {
-            question: 'Why is the downloaded file always named .png?',
-            answer: 'The download is always saved as decoded_image.png, but the file content is exactly the data you entered. If it was JPEG or WebP data, simply rename the file extension to match the original format.',
+            question: 'How is the downloaded file extension chosen?',
+            answer: 'The extension is taken from the Data URL MIME type (image/jpeg, image/webp, image/svg+xml, etc.) and saved as jpg, png, gif, webp, svg, bmp or ico. Without a prefix, the leading bytes are checked to detect PNG, JPEG, GIF or WebP; anything unrecognized is saved as png.',
           },
         ]}
       />

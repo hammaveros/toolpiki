@@ -15,11 +15,16 @@ export function RandomDecisionMakerEn() {
   const [customOptions, setCustomOptions] = useState('');
   const [numberMin, setNumberMin] = useState(1);
   const [numberMax, setNumberMax] = useState(100);
+  const [yesProbability, setYesProbability] = useState(50); // Chance of YES (%)
   const [result, setResult] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
+  const [stats, setStats] = useState({ yes: 0, no: 0, heads: 0, tails: 0 });
+
+  const isRangeInvalid = numberMin > numberMax;
 
   const makeDecision = () => {
+    if (type === 'number' && isRangeInvalid) return;
     setIsAnimating(true);
     setResult(null);
 
@@ -33,7 +38,7 @@ export function RandomDecisionMakerEn() {
 
       if (count >= maxCount) {
         clearInterval(interval);
-        const finalResult = getRandomResult();
+        const finalResult = getRandomResult(true);
         setResult(finalResult);
         setHistory((prev) => [finalResult, ...prev].slice(0, 10));
         setIsAnimating(false);
@@ -41,13 +46,29 @@ export function RandomDecisionMakerEn() {
     }, 100);
   };
 
-  const getRandomResult = (): string => {
+  const getRandomResult = (isFinal = false): string => {
     switch (type) {
       case 'yesno':
-        return Math.random() < 0.5 ? '✅ YES' : '❌ NO';
+        const isYes = Math.random() * 100 < yesProbability;
+        if (isFinal) {
+          setStats((prev) => ({
+            ...prev,
+            yes: prev.yes + (isYes ? 1 : 0),
+            no: prev.no + (isYes ? 0 : 1),
+          }));
+        }
+        return isYes ? '✅ YES' : '❌ NO';
 
       case 'coin':
-        return Math.random() < 0.5 ? '🪙 Heads' : '🪙 Tails';
+        const isHeads = Math.random() < 0.5;
+        if (isFinal) {
+          setStats((prev) => ({
+            ...prev,
+            heads: prev.heads + (isHeads ? 1 : 0),
+            tails: prev.tails + (isHeads ? 0 : 1),
+          }));
+        }
+        return isHeads ? '🪙 Heads' : '🪙 Tails';
 
       case 'number':
         const num = Math.floor(Math.random() * (numberMax - numberMin + 1)) + numberMin;
@@ -119,6 +140,50 @@ export function RandomDecisionMakerEn() {
       </div>
 
       {/* Options */}
+      {type === 'yesno' && (
+        <Card variant="bordered" className="p-4">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-sm font-medium">YES Probability</p>
+            <span className="text-lg font-bold text-blue-600">{yesProbability}%</span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={yesProbability}
+            onChange={(e) => setYesProbability(parseInt(e.target.value))}
+            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+          />
+          <div className="flex justify-between text-xs text-gray-500 mt-1">
+            <span>0% (always NO)</span>
+            <span>50% (fair)</span>
+            <span>100% (always YES)</span>
+          </div>
+          {(stats.yes > 0 || stats.no > 0) && (
+            <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+              <p className="text-xs text-gray-500 mb-2">Stats</p>
+              <div className="flex gap-4 text-sm">
+                <span className="text-green-600">✅ YES: {stats.yes}</span>
+                <span className="text-red-600">❌ NO: {stats.no}</span>
+                <span className="text-gray-500">
+                  ({stats.yes + stats.no > 0 ? Math.round(stats.yes / (stats.yes + stats.no) * 100) : 0}% YES)
+                </span>
+              </div>
+            </div>
+          )}
+        </Card>
+      )}
+
+      {type === 'coin' && (stats.heads > 0 || stats.tails > 0) && (
+        <Card variant="bordered" className="p-4">
+          <p className="text-xs text-gray-500 mb-2">Stats</p>
+          <div className="flex gap-4 text-sm">
+            <span>🪙 Heads: {stats.heads}</span>
+            <span>🪙 Tails: {stats.tails}</span>
+          </div>
+        </Card>
+      )}
+
       {type === 'number' && (
         <Card variant="bordered" className="p-4">
           <p className="text-sm font-medium mb-3">Number Range</p>
@@ -136,7 +201,24 @@ export function RandomDecisionMakerEn() {
               onChange={(e) => setNumberMax(parseInt(e.target.value) || 0)}
               className="w-24 px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700"
             />
+            {isRangeInvalid && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setNumberMin(numberMax);
+                  setNumberMax(numberMin);
+                }}
+              >
+                ⇄ Swap
+              </Button>
+            )}
           </div>
+          {isRangeInvalid && (
+            <p className="mt-2 text-sm text-red-600 dark:text-red-400">
+              The minimum cannot be greater than the maximum. Fix the values or press Swap.
+            </p>
+          )}
         </Card>
       )}
 
@@ -157,7 +239,11 @@ export function RandomDecisionMakerEn() {
         </div>
         <Button
           onClick={makeDecision}
-          disabled={isAnimating || (type === 'custom' && !customOptions.trim())}
+          disabled={
+            isAnimating ||
+            (type === 'custom' && !customOptions.trim()) ||
+            (type === 'number' && isRangeInvalid)
+          }
           size="lg"
           className="px-8"
         >
@@ -220,7 +306,7 @@ function SeoContent() {
           <strong className="text-gray-900 dark:text-white">Random Decision Maker lets fate decide when you are stuck between options.</strong>{' '}
           Supports four modes — <strong>Yes/No</strong>, <strong>coin flip</strong>, <strong>random number range</strong>, and <strong>custom choices</strong>.
           Perfect for breaking decision paralysis, settling debates, or having fun with randomness.
-          Results are animated for added excitement.
+          You can tilt the Yes/No odds with a probability slider, and running stats show how your Yes/No and coin results add up.
         </p>
 
         <div className="mt-4 rounded-lg bg-violet-50 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900 p-4 text-sm">
@@ -237,9 +323,9 @@ function SeoContent() {
         </h2>
         <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
           <li><strong>Pick a mode</strong>: Tap Yes/No, Coin Flip, Number, or Custom at the top. The active mode is highlighted in blue.</li>
-          <li><strong>Set it up</strong>: Number mode asks for a minimum and a maximum. Custom mode asks for your options, one per line. Yes/No and Coin Flip need no setup at all.</li>
+          <li><strong>Set it up</strong>: In Yes/No mode, drag the slider to set the chance of YES anywhere from 0% to 100%. Number mode asks for a minimum and a maximum. Custom mode asks for your options, one per line. Coin Flip needs no setup at all.</li>
           <li><strong>Press Decide!</strong>: The display shuffles through random results for about one second, then settles on the final answer. In Custom mode the button stays disabled until you enter at least one option.</li>
-          <li><strong>Check your history</strong>: The last 10 results appear in the Recent History panel, with the newest one highlighted. Use Clear to start fresh.</li>
+          <li><strong>Check your history and stats</strong>: The last 10 results appear in the Recent History panel, with the newest one highlighted. Yes/No and Coin Flip also keep a running count of each outcome. Use Clear to start fresh.</li>
           <li><strong>Share the outcome</strong>: Once a result appears, the share buttons create a link. Anyone who opens it sees the same mode and the same result, which is handy for proving who won a coin toss.</li>
         </ol>
       </section>
@@ -260,7 +346,7 @@ function SeoContent() {
             <tbody className="text-gray-600 dark:text-gray-400">
               <tr className="border-b border-gray-100 dark:border-gray-800">
                 <td className="py-2 px-3">Yes/No</td>
-                <td className="py-2 px-3">Binary decision, 50/50 odds</td>
+                <td className="py-2 px-3">Binary decision with adjustable odds</td>
                 <td className="py-2 px-3">Should I exercise? Call them?</td>
               </tr>
               <tr className="border-b border-gray-100 dark:border-gray-800">
@@ -379,7 +465,7 @@ function SeoContent() {
           },
           {
             question: 'Does Number mode include the minimum and maximum values?',
-            answer: 'Yes. Both ends of the range are possible results, and every whole number in between has the same chance. The range works with whole numbers only, so keep the minimum lower than the maximum for sensible results.',
+            answer: 'Yes. Both ends of the range are possible results, and every whole number in between has the same chance. The range works with whole numbers only, so the minimum must not exceed the maximum. If it does, the Decide! button is disabled until you fix the values or press Swap.',
           },
         ]}
       />

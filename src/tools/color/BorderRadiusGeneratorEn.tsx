@@ -13,13 +13,34 @@ interface RadiusValues {
   bottomLeft: number;
 }
 
-const presets = [
+type Unit = 'px' | '%';
+
+const MAX_RADIUS: Record<Unit, number> = { px: 150, '%': 50 };
+
+const clampRadius = (value: number, unit: Unit) =>
+  Math.min(MAX_RADIUS[unit], Math.max(0, Number.isFinite(value) ? Math.round(value) : 0));
+
+const clampAll = (values: RadiusValues, unit: Unit): RadiusValues => ({
+  topLeft: clampRadius(values.topLeft, unit),
+  topRight: clampRadius(values.topRight, unit),
+  bottomRight: clampRadius(values.bottomRight, unit),
+  bottomLeft: clampRadius(values.bottomLeft, unit),
+});
+
+interface Preset {
+  name: string;
+  values: RadiusValues;
+  /** Values used in % mode (falls back to `values`, clamped) */
+  pctValues?: RadiusValues;
+}
+
+const presets: Preset[] = [
   { name: 'None', values: { topLeft: 0, topRight: 0, bottomRight: 0, bottomLeft: 0 } },
   { name: 'Small', values: { topLeft: 4, topRight: 4, bottomRight: 4, bottomLeft: 4 } },
   { name: 'Medium', values: { topLeft: 12, topRight: 12, bottomRight: 12, bottomLeft: 12 } },
   { name: 'Large', values: { topLeft: 24, topRight: 24, bottomRight: 24, bottomLeft: 24 } },
   { name: 'Full', values: { topLeft: 50, topRight: 50, bottomRight: 50, bottomLeft: 50 } },
-  { name: 'Pill', values: { topLeft: 100, topRight: 100, bottomRight: 100, bottomLeft: 100 } },
+  { name: 'Pill', values: { topLeft: 150, topRight: 150, bottomRight: 150, bottomLeft: 150 }, pctValues: { topLeft: 50, topRight: 50, bottomRight: 50, bottomLeft: 50 } },
   { name: 'Drop', values: { topLeft: 50, topRight: 50, bottomRight: 0, bottomLeft: 50 } },
   { name: 'Leaf', values: { topLeft: 50, topRight: 0, bottomRight: 50, bottomLeft: 0 } },
 ];
@@ -29,7 +50,7 @@ export function BorderRadiusGeneratorEn() {
     topLeft: 12, topRight: 12, bottomRight: 12, bottomLeft: 12
   });
   const [linked, setLinked] = useState(true);
-  const [unit, setUnit] = useState<'px' | '%'>('px');
+  const [unit, setUnit] = useState<Unit>('px');
   const [boxWidth, setBoxWidth] = useState(200);
   const [boxHeight, setBoxHeight] = useState(150);
   const [bgColor, setBgColor] = useState('#3b82f6');
@@ -50,7 +71,10 @@ export function BorderRadiusGeneratorEn() {
     return `${topLeft}${u} ${topRight}${u} ${bottomRight}${u} ${bottomLeft}${u}`;
   }, [radius, unit]);
 
-  const updateRadius = (key: keyof RadiusValues, value: number) => {
+  const maxRadius = MAX_RADIUS[unit];
+
+  const updateRadius = (key: keyof RadiusValues, rawValue: number) => {
+    const value = clampRadius(rawValue, unit);
     if (linked) {
       setRadius({ topLeft: value, topRight: value, bottomRight: value, bottomLeft: value });
     } else {
@@ -58,8 +82,14 @@ export function BorderRadiusGeneratorEn() {
     }
   };
 
-  const applyPreset = (preset: typeof presets[0]) => {
-    setRadius(preset.values);
+  const applyPreset = (preset: Preset) => {
+    const source = unit === '%' ? preset.pctValues ?? preset.values : preset.values;
+    setRadius(clampAll(source, unit));
+  };
+
+  const changeUnit = (nextUnit: Unit) => {
+    setUnit(nextUnit);
+    setRadius(prev => clampAll(prev, nextUnit));
   };
 
   const copyCode = `border-radius: ${cssValue};`;
@@ -153,7 +183,7 @@ export function BorderRadiusGeneratorEn() {
               </label>
               <select
                 value={unit}
-                onChange={(e) => setUnit(e.target.value as 'px' | '%')}
+                onChange={(e) => changeUnit(e.target.value as Unit)}
                 className="px-2 py-1 text-sm border rounded dark:bg-gray-800 dark:border-gray-700"
               >
                 <option value="px">px</option>
@@ -175,7 +205,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="number"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.topLeft}
                 onChange={(e) => updateRadius('topLeft', Number(e.target.value))}
                 className="w-14 text-xs text-center px-1 py-0.5 border rounded dark:bg-gray-800 dark:border-gray-700"
@@ -186,7 +216,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="number"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.topRight}
                 onChange={(e) => updateRadius('topRight', Number(e.target.value))}
                 className="w-14 text-xs text-center px-1 py-0.5 border rounded dark:bg-gray-800 dark:border-gray-700"
@@ -197,7 +227,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="number"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.bottomRight}
                 onChange={(e) => updateRadius('bottomRight', Number(e.target.value))}
                 className="w-14 text-xs text-center px-1 py-0.5 border rounded dark:bg-gray-800 dark:border-gray-700"
@@ -208,7 +238,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="number"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.bottomLeft}
                 onChange={(e) => updateRadius('bottomLeft', Number(e.target.value))}
                 className="w-14 text-xs text-center px-1 py-0.5 border rounded dark:bg-gray-800 dark:border-gray-700"
@@ -223,7 +253,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="range"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.topLeft}
                 onChange={(e) => updateRadius('topLeft', Number(e.target.value))}
                 className="w-full"
@@ -234,7 +264,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="range"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.topRight}
                 onChange={(e) => updateRadius('topRight', Number(e.target.value))}
                 className="w-full"
@@ -245,7 +275,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="range"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.bottomLeft}
                 onChange={(e) => updateRadius('bottomLeft', Number(e.target.value))}
                 className="w-full"
@@ -256,7 +286,7 @@ export function BorderRadiusGeneratorEn() {
               <input
                 type="range"
                 min={0}
-                max={unit === '%' ? 50 : 150}
+                max={maxRadius}
                 value={radius.bottomRight}
                 onChange={(e) => updateRadius('bottomRight', Number(e.target.value))}
                 className="w-full"
@@ -345,7 +375,7 @@ function SeoContent() {
           🛠️ How to Use
         </h2>
         <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
-          <li><strong>Start from a preset</strong>: Click None, Small (4), Medium (12), Large (24), Full (50), Pill (100), Drop, or Leaf to fill all four corner values at once.</li>
+          <li><strong>Start from a preset</strong>: Click None, Small (4), Medium (12), Large (24), Full (50), Pill (150 in px / 50 in %), Drop, or Leaf to fill all four corner values at once.</li>
           <li><strong>Pick a unit</strong>: Use the dropdown at the top right to switch between <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">px</code> and <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">%</code>. Inputs range from 0 to 150 in px mode and 0 to 50 in % mode.</li>
           <li><strong>Link or unlink corners</strong>: With Link checked, changing any corner sets all four to the same value. Uncheck it to control top left, top right, bottom right, and bottom left independently.</li>
           <li><strong>Adjust values</strong>: Type numbers into the fields at the corners of the dashed box, or drag the sliders below it. The dashed outline and the preview update immediately.</li>
@@ -365,7 +395,7 @@ function SeoContent() {
         </p>
         <p className="text-sm leading-relaxed">
           This also explains the common 9999px trick for pill shapes. When the radii would be larger than the sides they sit on, the browser scales every corner down by the same factor until they fit. The result is a radius equal to half of the shorter side, which gives perfectly round ends.
-          The Pill preset in this tool (100px) produces the same effect on any element that is 200px tall or shorter.
+          The Pill preset in this tool (150px) produces the same effect on any element that is 300px tall or shorter.
         </p>
       </section>
 
@@ -404,7 +434,7 @@ function SeoContent() {
           <li><strong>Shorthand output</strong>: The generated code is automatically condensed to one, two, three, or four values depending on the pattern. Use the syntax table above to read the shortened form.</li>
           <li><strong>One unit at a time</strong>: All four corners share the selected unit. If you need to mix px and % across corners, edit the copied code by hand.</li>
           <li><strong>No slash syntax in the editor</strong>: Separate horizontal and vertical radii (the slash form) cannot be built here, so add them to your stylesheet manually if needed.</li>
-          <li><strong>Presets fill numbers only</strong>: Presets do not change the unit. Clicking Pill while in % mode sets every corner to 100%, which is above the 50 input limit, so check the unit first if the result looks off.</li>
+          <li><strong>Presets follow the current unit</strong>: Presets do not change the unit; their values are fitted to the current range (0 to 150 in px, 0 to 50 in %). For example, Pill becomes 50% in % mode. Switching units also caps any out-of-range values at the new maximum.</li>
         </ul>
       </section>
 

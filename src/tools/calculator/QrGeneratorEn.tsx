@@ -56,8 +56,12 @@ export function QrGeneratorEn() {
         return textInput;
       case 'wifi':
         if (!wifiData.ssid) return '';
+        // WIFI QR spec: backslash-escape \ ; , : " (backslash first)
+        const escapeWifi = (s: string) =>
+          s.replace(/\\/g, '\\\\').replace(/([;,:"])/g, '\\$1');
         const hidden = wifiData.hidden ? 'H:true;' : '';
-        return `WIFI:T:${wifiData.encryption};S:${wifiData.ssid};P:${wifiData.password};${hidden};`;
+        const pass = wifiData.encryption === 'nopass' ? '' : `P:${escapeWifi(wifiData.password)};`;
+        return `WIFI:T:${wifiData.encryption};S:${escapeWifi(wifiData.ssid)};${pass}${hidden};`;
       case 'vcard':
         if (!vcardData.name) return '';
         let vcard = 'BEGIN:VCARD\nVERSION:3.0\n';

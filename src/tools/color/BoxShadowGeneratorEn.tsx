@@ -6,6 +6,14 @@ import { Button } from '@/components/ui/Button';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// #RGB / #RRGGBB (with or without '#', case-insensitive) -> '#RRGGBB', or null if invalid
+const normalizeHex = (input: string): string | null => {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  return `#${h}`;
+};
+
 interface Shadow {
   id: number;
   offsetX: number;
@@ -43,9 +51,10 @@ export function BoxShadowGeneratorEn() {
 
   const cssValue = useMemo(() => {
     return shadows.map(s => {
-      const r = parseInt(s.color.slice(1, 3), 16);
-      const g = parseInt(s.color.slice(3, 5), 16);
-      const b = parseInt(s.color.slice(5, 7), 16);
+      const hex = normalizeHex(s.color) ?? '#000000';
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
       const a = s.opacity / 100;
       return `${s.inset ? 'inset ' : ''}${s.offsetX}px ${s.offsetY}px ${s.blur}px ${s.spread}px rgba(${r}, ${g}, ${b}, ${a})`;
     }).join(', ');
@@ -99,13 +108,13 @@ export function BoxShadowGeneratorEn() {
           <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Preview</h3>
           <div
             className="flex items-center justify-center min-h-[300px] rounded-lg transition-colors"
-            style={{ backgroundColor: bgColor }}
+            style={{ backgroundColor: normalizeHex(bgColor) ?? bgColor }}
           >
             <div
               style={{
                 width: boxSize,
                 height: boxSize,
-                backgroundColor: boxColor,
+                backgroundColor: normalizeHex(boxColor) ?? boxColor,
                 borderRadius: borderRadius,
                 boxShadow: cssValue,
                 transition: 'all 0.2s ease',
@@ -118,7 +127,7 @@ export function BoxShadowGeneratorEn() {
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
-                  value={bgColor}
+                  value={normalizeHex(bgColor) ?? '#000000'}
                   onChange={(e) => setBgColor(e.target.value)}
                   className="w-8 h-8 rounded cursor-pointer"
                 />
@@ -135,7 +144,7 @@ export function BoxShadowGeneratorEn() {
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
-                  value={boxColor}
+                  value={normalizeHex(boxColor) ?? '#000000'}
                   onChange={(e) => setBoxColor(e.target.value)}
                   className="w-8 h-8 rounded cursor-pointer"
                 />
@@ -266,7 +275,7 @@ export function BoxShadowGeneratorEn() {
                   <div className="flex items-center gap-2 mt-1">
                     <input
                       type="color"
-                      value={shadow.color}
+                      value={normalizeHex(shadow.color) ?? '#000000'}
                       onChange={(e) => updateShadow(shadow.id, 'color', e.target.value)}
                       className="w-8 h-8 rounded cursor-pointer"
                     />

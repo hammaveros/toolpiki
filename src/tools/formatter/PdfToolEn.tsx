@@ -59,6 +59,17 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+function isPdfFile(file: File): boolean {
+  return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+}
+
+function isJpgOrPngFile(file: File): boolean {
+  return (
+    ['image/jpeg', 'image/jpg', 'image/png'].includes(file.type) ||
+    /\.(jpe?g|png)$/i.test(file.name)
+  );
+}
+
 function parsePageRange(input: string, maxPage: number): [number, number] {
   const trimmed = input.trim();
   const rangeMatch = /^(\d+)\s*-\s*(\d+)$/.exec(trimmed);
@@ -104,6 +115,8 @@ export function PdfToolEn() {
   const [isConverting, setIsConverting] = useState(false);
   const [convertError, setConvertError] = useState('');
 
+  const [isDragging, setIsDragging] = useState(false);
+
   // Clean up image preview URLs on unmount
   useEffect(() => {
     return () => {
@@ -114,11 +127,8 @@ export function PdfToolEn() {
 
   // ── Merge ──────────────────────────────────────────
 
-  const handleMergeFilesUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-
-    Array.from(files).forEach((file) => {
+  const addMergeFiles = useCallback((files: File[]) => {
+    files.forEach((file) => {
       const id = makeId();
       setPdfItems((prev) => [...prev, { id, file, pageCount: null, error: null }]);
 
@@ -141,9 +151,15 @@ export function PdfToolEn() {
           );
         });
     });
-
-    e.target.value = '';
   }, []);
+
+  const handleMergeFilesUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) addMergeFiles(Array.from(e.target.files));
+      e.target.value = '';
+    },
+    [addMergeFiles]
+  );
 
   const removePdfItem = (id: string) => {
     setPdfItems((prev) => prev.filter((p) => p.id !== id));
@@ -195,11 +211,7 @@ export function PdfToolEn() {
 
   // ── Split ──────────────────────────────────────────
 
-  const handleSplitFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    const file = files[0];
+  const loadSplitFile = useCallback((file: File) => {
     const id = makeId();
     setSplitFile({ id, file, pageCount: null, error: null });
     setSplitResults([]);
@@ -224,9 +236,16 @@ export function PdfToolEn() {
           prev && prev.id === id ? { ...prev, error: friendlyPdfError(err) } : prev
         );
       });
-
-    e.target.value = '';
   }, []);
+
+  const handleSplitFileUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) loadSplitFile(file);
+      e.target.value = '';
+    },
+    [loadSplitFile]
+  );
 
   const clearSplitFile = () => {
     setSplitFile(null);
@@ -299,19 +318,60 @@ export function PdfToolEn() {
 
   // ── Images -> PDF ──────────────────────────────────
 
-  const handleImageFilesUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
+  const addImageFiles = useCallback((files: File[]) => {
+    if (files.length === 0) return;
 
-    const newItems: ImageFileItem[] = Array.from(files).map((file) => ({
+    const newItems: ImageFileItem[] = files.map((file) => ({
       id: makeId(),
       file,
       previewUrl: URL.createObjectURL(file),
     }));
 
     setImageItems((prev) => [...prev, ...newItems]);
-    e.target.value = '';
   }, []);
+
+  const handleImageFilesUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) addImageFiles(Array.from(e.target.files));
+      e.target.value = '';
+    },
+    [addImageFiles]
+  );
+
+  // ── Drag and drop ─────────────────────────────────
+
+  const handleDragOver = (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const dropped = Array.from(e.dataTransfer.files);
+
+    if (mode === 'merge') {
+      const pdfs = dropped.filter(isPdfFile);
+      if (pdfs.length > 0) addMergeFiles(pdfs);
+    } else if (mode === 'split') {
+      const pdf = dropped.find(isPdfFile);
+      if (pdf) loadSplitFile(pdf);
+    } else {
+      addImageFiles(dropped.filter(isJpgOrPngFile));
+    }
+  };
+
+  const dropzoneClass = `border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+    isDragging
+      ? 'border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-900/20'
+      : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
+  }`;
 
   const removeImageItem = (id: string) => {
     setImageItems((prev) => {
@@ -421,8 +481,14 @@ export function PdfToolEn() {
       {mode === 'merge' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">📎</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   Click or drag PDF files here
@@ -509,8 +575,14 @@ export function PdfToolEn() {
       {mode === 'split' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">✂️</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   Click or drag a PDF file here
@@ -630,8 +702,14 @@ export function PdfToolEn() {
       {mode === 'images' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">🖼️</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   Click or drag image files here
@@ -773,7 +851,7 @@ function SeoContent() {
             <h3 className="font-semibold text-gray-900 dark:text-white mb-1">📎 Merge PDFs</h3>
             <ol className="list-decimal list-inside space-y-1">
               <li>Select the <strong>Merge</strong> tab at the top.</li>
-              <li>Click the upload area and choose your PDF files. You can pick several at once, and any files you add later are appended to the end of the list.</li>
+              <li>Click the upload area and choose your PDF files, or drag and drop them onto it. You can pick several at once, and any files you add later are appended to the end of the list.</li>
               <li>Check the size and page count shown for each file, then use the ↑↓ buttons to set the order. Click Remove to drop a file you do not need.</li>
               <li>Click <strong>Merge &amp; Download</strong>. The files are joined from top to bottom and saved with a name that includes the file count, such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">merged_3files.pdf</code>.</li>
             </ol>

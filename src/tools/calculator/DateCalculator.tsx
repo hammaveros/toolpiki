@@ -6,27 +6,88 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// 'YYYY-MM-DD'는 new Date(str)로 파싱하면 UTC 기준이라 시간대에 따라 하루가 밀릴 수 있음 → 로컬 날짜로 직접 파싱
+type YMD = { y: number; m: number; d: number }; // m: 0~11
+
+function daysInMonth(y: number, m: number): number {
+  const date = new Date(0);
+  date.setUTCFullYear(y, m + 1, 0);
+  return date.getUTCDate();
+}
+
+function parseYMD(str: string): YMD | null {
+  const match = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(str);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]) - 1;
+  const d = Number(match[3]);
+  if (m < 0 || m > 11 || d < 1 || d > daysInMonth(y, m)) return null;
+  return { y, m, d };
+}
+
+function toLocalDate({ y, m, d }: YMD): Date {
+  const date = new Date(2000, 0, 1);
+  date.setFullYear(y, m, d); // 0~99년이 1900년대로 바뀌지 않도록 setFullYear 사용
+  return date;
+}
+
+function formatYMD(date: Date): string {
+  const y = String(date.getFullYear()).padStart(4, '0');
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function todayString(): string {
+  return formatYMD(new Date());
+}
+
+// 서머타임 영향 없이 날짜 단위 일련번호 계산
+function dayNumber({ y, m, d }: YMD): number {
+  const date = new Date(0);
+  date.setUTCFullYear(y, m, d);
+  return Math.round(date.getTime() / 86400000);
+}
+
+// n개월 뒤 같은 날 (해당 월에 그 날이 없으면 말일로 보정)
+function addMonthsClamped({ y, m, d }: YMD, n: number): YMD {
+  const total = y * 12 + m + n;
+  const ty = Math.floor(total / 12);
+  const tm = total - ty * 12;
+  return { y: ty, m: tm, d: Math.min(d, daysInMonth(ty, tm)) };
+}
+
+// 달력 기준 년/개월/일 차이 (from <= to)
+function calendarDiff(from: YMD, to: YMD): { years: number; months: number; days: number } {
+  let totalMonths = (to.y - from.y) * 12 + (to.m - from.m);
+  if (totalMonths > 0 && dayNumber(addMonthsClamped(from, totalMonths)) > dayNumber(to)) {
+    totalMonths -= 1;
+  }
+  if (totalMonths < 0) totalMonths = 0;
+  const anchor = addMonthsClamped(from, totalMonths);
+  return {
+    years: Math.floor(totalMonths / 12),
+    months: totalMonths % 12,
+    days: dayNumber(to) - dayNumber(anchor),
+  };
+}
+
 export function DateCalculator() {
-  const [startDate, setStartDate] = useState(
-    new Date().toISOString().split('T')[0]
-  );
+  const [startDate, setStartDate] = useState(todayString);
   const [endDate, setEndDate] = useState('');
   const [addDays, setAddDays] = useState('');
   const [mode, setMode] = useState<'diff' | 'add'>('diff');
 
   // 날짜 차이 계산
   const dateDiff = useMemo(() => {
-    if (!startDate || !endDate) return null;
+    const start = parseYMD(startDate);
+    const end = parseYMD(endDate);
+    if (!start || !end) return null;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const diffTime = end.getTime() - start.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
+    const diffDays = dayNumber(end) - dayNumber(start);
     const absDays = Math.abs(diffDays);
-    const years = Math.floor(absDays / 365);
-    const months = Math.floor((absDays % 365) / 30);
-    const days = absDays % 30;
+    const { years, months, days } =
+      diffDays >= 0 ? calendarDiff(start, end) : calendarDiff(end, start);
     const weeks = Math.floor(absDays / 7);
 
     return {
@@ -43,16 +104,18 @@ export function DateCalculator() {
 
   // 날짜 더하기/빼기 결과
   const addResult = useMemo(() => {
-    if (!startDate) return null;
+    const base = parseYMD(startDate);
+    if (!base) return null;
 
     const days = addDays === '' ? 0 : parseInt(addDays, 10);
     if (isNaN(days)) return null;
 
-    const date = new Date(startDate);
+    const date = toLocalDate(base);
     date.setDate(date.getDate() + days);
+    if (isNaN(date.getTime())) return null;
 
     return {
-      date: date.toISOString().split('T')[0],
+      date: formatYMD(date),
       formatted: date.toLocaleDateString('ko-KR', {
         year: 'numeric',
         month: 'long',
@@ -64,7 +127,7 @@ export function DateCalculator() {
   }, [startDate, addDays]);
 
   const setToday = () => {
-    setStartDate(new Date().toISOString().split('T')[0]);
+    setStartDate(todayString());
   };
 
   return (
@@ -278,7 +341,7 @@ function SeoContent() {
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 핵심 포인트</p>
           <p className="text-blue-800 dark:text-blue-300">
             <strong>총 일수·총 주수·총 시간</strong>은 실제 달력(윤년, 달마다 다른 일수 포함)을 기준으로 계산한 값입니다.
-            반면 <strong>상세(년/개월/일)</strong>는 총 일수를 1년 = 365일, 1개월 = 30일로 나눈 <strong>근사치</strong>이므로, 정확한 기간이 필요하면 총 일수를 기준으로 판단하세요.
+            <strong>상세(년/개월/일)</strong>도 달력을 한 달씩 넘겨 가며 센 값이라, 3월 1일 → 6월 1일은 정확히 &quot;0년 3개월 0일&quot;로 표시됩니다.
           </p>
         </div>
       </section>
@@ -322,12 +385,12 @@ function SeoContent() {
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 일수</td><td className="py-2 px-2">종료일 − 시작일 (달력 기준)</td><td className="py-2 px-2">92일</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 주수</td><td className="py-2 px-2">총 일수 ÷ 7 (나머지 버림)</td><td className="py-2 px-2">13주</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 시간</td><td className="py-2 px-2">총 일수 × 24</td><td className="py-2 px-2">2208시간</td></tr>
-              <tr><td className="py-2 px-2 font-medium">상세</td><td className="py-2 px-2">365일 = 1년, 30일 = 1개월로 환산한 근사치</td><td className="py-2 px-2">0년 3개월 2일</td></tr>
+              <tr><td className="py-2 px-2 font-medium">상세</td><td className="py-2 px-2">시작일에서 달력을 한 달씩 넘겨 센 년/개월 + 남은 일수</td><td className="py-2 px-2">0년 3개월 0일</td></tr>
             </tbody>
           </table>
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-          달력상으로는 정확히 3개월이지만 상세 값은 92일을 30일 단위로 나누기 때문에 &quot;3개월 2일&quot;로 표시됩니다. 개월 수를 정확히 따져야 하는 경우에는 이 차이를 감안하세요.
+          시작일의 날짜가 해당 월에 없으면(예: 1월 31일 + 1개월) 그 달의 말일로 맞춰 셉니다. 그래서 1월 31일 → 3월 1일(평년)은 &quot;0년 1개월 1일&quot;로 표시됩니다.
         </p>
       </section>
 
@@ -446,7 +509,7 @@ function SeoContent() {
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>공휴일·주말 미반영</strong>: 모든 날을 동일하게 세므로 영업일(근무일) 수는 직접 보정해야 합니다.</li>
-          <li><strong>상세 값은 근사치</strong>: 년/개월/일은 365일·30일 단위 환산이라 달력상 개월 수와 며칠 차이가 날 수 있습니다.</li>
+          <li><strong>월말 기준 보정</strong>: 상세 값에서 시작일이 29~31일이면 짧은 달은 말일로 맞춰 세므로, 다른 계산 방식과 하루 정도 다를 수 있습니다.</li>
           <li><strong>날짜 단위 계산</strong>: 시각(몇 시 몇 분)은 입력하지 않으며, 총 시간은 하루를 24시간으로 단순 계산한 값입니다. 서머타임 등 시간대 변화는 반영하지 않습니다.</li>
           <li><strong>양력 기준</strong>: 음력 날짜 입력이나 음력 기념일 계산은 지원하지 않습니다.</li>
         </ul>
@@ -464,8 +527,8 @@ function SeoContent() {
             answer: '오류 없이 계산됩니다. 총 일수는 절댓값으로 표시되고, 아래 안내 문구에 "종료일이 시작일보다 N일 전"이라고 빨간색으로 알려줍니다.',
           },
           {
-            question: '상세(년/개월/일) 결과가 달력으로 센 것과 다른 이유는 무엇인가요?',
-            answer: '상세 값은 총 일수를 365일과 30일 단위로 나눈 근사치이기 때문입니다. 31일인 달이나 2월이 끼어 있으면 며칠씩 차이가 날 수 있으니, 정확한 값은 총 일수를 기준으로 보세요.',
+            question: '상세(년/개월/일)는 어떻게 계산되나요?',
+            answer: '시작일부터 달력을 한 달씩 넘겨 가며 종료일을 넘지 않는 최대 개월 수를 구하고, 남은 기간을 일수로 표시합니다. 윤년과 달마다 다른 일수가 그대로 반영되며, 31일처럼 해당 월에 없는 날짜는 그 달 말일로 맞춰 셉니다.',
           },
           {
             question: '몇 년 뒤나 아주 먼 과거 날짜도 계산되나요?',

@@ -44,10 +44,11 @@ export function RegexGeneratorEn() {
     try {
       const regex = new RegExp(currentPattern, flagString);
       const lines = testInput.split('\n');
-      return lines.map((line) => ({
-        text: line,
-        match: regex.test(line),
-      }));
+      return lines.map((line) => {
+        // Reset lastIndex so the g flag doesn't carry state between lines
+        regex.lastIndex = 0;
+        return { text: line, match: regex.test(line) };
+      });
     } catch {
       return [];
     }
@@ -389,7 +390,7 @@ function SeoContent() {
           { question: 'What is a regular expression?', answer: 'A regular expression (regex) is a pattern-matching syntax used to search, match, and manipulate strings. It is supported by virtually all programming languages and is widely used for data validation, text parsing, and search-and-replace operations.' },
           { question: 'Can I modify the preset patterns?', answer: 'Yes. After selecting a preset pattern, you can freely edit it in the pattern input field. Any changes are immediately reflected in the test results below.' },
           { question: 'How do I test my regex?', answer: 'Select or type a regex pattern, then enter the strings you want to validate in the test area (one per line). Matching lines appear in green with a checkmark, and non-matching lines appear in red with an X mark.' },
-          { question: 'Why do some valid lines fail when the g flag is on?', answer: 'In JavaScript, a regex with the g flag remembers where its last match ended (lastIndex) and continues from there on the next test. If the previous line matched, the next line can be reported as a miss. For line-by-line format checks, turn the g flag off for accurate results.' },
+          { question: 'Are line-by-line results accurate with the g flag on?', answer: 'Yes. A JavaScript regex with the g flag remembers where its last match ended (lastIndex), but this tool resets lastIndex to 0 before testing each line, so every line is judged independently. In your own code, reset lastIndex when calling test() repeatedly with a g-flag regex.' },
           { question: 'Is my test text sent to a server?', answer: 'No. Matching runs in your browser with JavaScript, and the pattern and test strings you enter are not sent to a server for processing.' },
         ]}
       />

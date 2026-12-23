@@ -71,7 +71,7 @@ export function AgeCalculator() {
     // 만 나이
     const { years, months, days } = calculateAge(birth, target);
 
-    // 한국 나이 (연 나이)
+    // 한국 나이 (세는 나이 = 현재연도 - 출생연도 + 1)
     const koreanAge = currentYear - birthYear + 1;
 
     // 다음 생일까지
@@ -173,7 +173,7 @@ export function AgeCalculator() {
                   {result.koreanAge}세
                 </div>
                 <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  연 나이 기준
+                  세는 나이 기준 (연도차 + 1)
                 </div>
               </Card>
               <Card variant="bordered" className="p-4 text-center col-span-2">

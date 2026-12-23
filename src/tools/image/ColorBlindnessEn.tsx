@@ -59,6 +59,7 @@ export function ColorBlindnessEn() {
   const [processedImage, setProcessedImage] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState<ColorBlindType>('deuteranopia');
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -87,9 +88,8 @@ export function ColorBlindnessEn() {
     img.src = imageSrc;
   }, []);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const loadImageFile = (file: File) => {
+    if (!file.type.startsWith('image/')) return;
 
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -98,6 +98,29 @@ export function ColorBlindnessEn() {
       processImage(result, selectedType);
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) loadImageFile(file);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith('image/'));
+    if (file) loadImageFile(file);
   };
 
   const handleTypeChange = (type: ColorBlindType) => {
@@ -129,10 +152,18 @@ export function ColorBlindnessEn() {
         />
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 transition-colors"
+          onDragEnter={handleDragOver}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
+            isDragging
+              ? 'border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-900/20'
+              : 'border-gray-300 dark:border-gray-600 hover:border-blue-500'
+          }`}
         >
           {originalImage ? (
-            <p className="text-sm text-gray-500">Click to select another image</p>
+            <p className="text-sm text-gray-500">Click or drag to select another image</p>
           ) : (
             <>
               <p className="text-gray-500 mb-2">Click or drag image to upload</p>
@@ -233,7 +264,7 @@ function SeoContent() {
           🧭 How to Use It
         </h2>
         <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
-          <li>Click the upload area and choose an image. PNG, JPG, WebP, and other formats your browser can open will work.</li>
+          <li>Click the upload area and choose an image, or drag and drop one onto it. PNG, JPG, WebP, and other formats your browser can open will work.</li>
           <li>The <strong>Deuteranopia</strong> (green-blind) simulation is applied right away by default.</li>
           <li>Pick Protanopia, Tritanopia, or Achromatopsia to re-render the same image for that type.</li>
           <li>Compare the original on one side with the simulation on the other and check whether legends, status colors, and highlights are still distinguishable.</li>

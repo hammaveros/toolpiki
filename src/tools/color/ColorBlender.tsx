@@ -7,13 +7,21 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { Input } from '@/components/ui/Input';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// #RGB / #RRGGBB (with or without '#', case-insensitive) -> '#RRGGBB', or null if invalid
+const normalizeHex = (input: string): string | null => {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  return `#${h}`;
+};
+
 export function ColorBlender() {
   const [color1, setColor1] = useState('#3b82f6');
   const [color2, setColor2] = useState('#ef4444');
   const [steps, setSteps] = useState(5);
 
   const hexToRgb = (hex: string): { r: number; g: number; b: number } => {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    const result = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(normalizeHex(hex) ?? '');
     return result
       ? {
           r: parseInt(result[1], 16),
@@ -72,7 +80,7 @@ export function ColorBlender() {
           <div className="flex gap-2">
             <input
               type="color"
-              value={color1}
+              value={normalizeHex(color1) ?? '#000000'}
               onChange={(e) => setColor1(e.target.value.toUpperCase())}
               className="w-12 h-10 rounded cursor-pointer"
             />
@@ -91,7 +99,7 @@ export function ColorBlender() {
           <div className="flex gap-2">
             <input
               type="color"
-              value={color2}
+              value={normalizeHex(color2) ?? '#000000'}
               onChange={(e) => setColor2(e.target.value.toUpperCase())}
               className="w-12 h-10 rounded cursor-pointer"
             />

@@ -6,12 +6,20 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// #RGB / #RRGGBB (with or without '#', case-insensitive) -> '#RRGGBB', or null if invalid
+const normalizeHex = (input: string): string | null => {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  return `#${h}`;
+};
+
 export function ContrastChecker() {
   const [foreground, setForeground] = useState('#000000');
   const [background, setBackground] = useState('#ffffff');
 
   const hexToRgb = (hex: string): { r: number; g: number; b: number } | null => {
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    const result = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(normalizeHex(hex) ?? '');
     return result
       ? {
           r: parseInt(result[1], 16),
@@ -85,14 +93,14 @@ export function ContrastChecker() {
   return (
     <div className="space-y-2">
       {/* 미리보기 */}
-      <Card variant="bordered" className="p-6 text-center" style={{ backgroundColor: background }}>
-        <p style={{ color: foreground }} className="text-4xl font-bold mb-2">
+      <Card variant="bordered" className="p-6 text-center" style={{ backgroundColor: normalizeHex(background) ?? background }}>
+        <p style={{ color: normalizeHex(foreground) ?? foreground }} className="text-4xl font-bold mb-2">
           가나다 ABC 123
         </p>
-        <p style={{ color: foreground }} className="text-lg mb-2">
+        <p style={{ color: normalizeHex(foreground) ?? foreground }} className="text-lg mb-2">
           일반 텍스트 예시입니다.
         </p>
-        <p style={{ color: foreground }} className="text-sm">
+        <p style={{ color: normalizeHex(foreground) ?? foreground }} className="text-sm">
           작은 텍스트 예시입니다. The quick brown fox jumps over the lazy dog.
         </p>
       </Card>
@@ -134,7 +142,7 @@ export function ContrastChecker() {
           <div className="flex gap-2">
             <input
               type="color"
-              value={foreground}
+              value={normalizeHex(foreground) ?? '#000000'}
               onChange={(e) => setForeground(e.target.value)}
               className="w-12 h-10 rounded cursor-pointer"
             />
@@ -157,7 +165,7 @@ export function ContrastChecker() {
           <div className="flex gap-2">
             <input
               type="color"
-              value={background}
+              value={normalizeHex(background) ?? '#ffffff'}
               onChange={(e) => setBackground(e.target.value)}
               className="w-12 h-10 rounded cursor-pointer"
             />

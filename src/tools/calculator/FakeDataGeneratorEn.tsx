@@ -127,10 +127,15 @@ export function FakeDataGeneratorEn() {
     setFields(prev => prev.filter(f => f.key !== key));
   };
 
+  // RFC 4180: wrap in double quotes if the value has a comma, quote, or line break; double inner quotes
+  const escapeCsv = (value: string) =>
+    /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const toCsvRow = (values: string[]) => values.map(escapeCsv).join(',');
+
   const output = format === 'json'
     ? JSON.stringify(data, null, 2)
     : data.length > 0
-      ? [Object.keys(data[0]).join(','), ...data.map(row => Object.values(row).join(','))].join('\n')
+      ? [toCsvRow(Object.keys(data[0])), ...data.map(row => toCsvRow(Object.values(row)))].join('\n')
       : '';
 
   const downloadData = () => {
@@ -370,7 +375,7 @@ function SeoContent() {
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>Values may match real contacts</strong>: phone numbers and emails are random but correctly formatted, and they use real email providers, so some may belong to actual people. Never send real messages or calls to them.</li>
           <li><strong>No misuse</strong>: using fake details to sign up for real services, pass identity checks, enter promotions, or post reviews violates most terms of service and can carry legal consequences. Use this tool for development, testing, and design only.</li>
-          <li><strong>CSV is plain comma-separated</strong>: values are not quoted, and the Address field contains a comma (for example, a street followed by a city). When you export addresses as CSV, each address spills into an extra column and the rows no longer line up with the header, so use JSON or fix the column in a spreadsheet.</li>
+          <li><strong>CSV quoting</strong>: values that contain a comma, double quote, or line break (such as addresses with a street followed by a city) are wrapped in double quotes per RFC 4180, so columns stay aligned in spreadsheets. If you concatenate or hand-edit CSV files, take care not to break the quoting.</li>
         </ul>
       </section>
 

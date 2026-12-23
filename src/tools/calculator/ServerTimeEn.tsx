@@ -6,16 +6,27 @@ import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils/cn';
 import { FaqSection } from '@/components/ui/FaqItem';
 
-interface ServerTimeResult {
+interface SiteResult {
   url: string;
   name: string;
-  serverTime: number;
-  localTimeAtMeasure: number;
-  latency: number;
-  offset: number;
+  latency: number; // minimum RTT (ms)
+  // Only set when the site's Date header could actually be read (server time - local time, ms).
+  // Cross-origin sites never expose it because of CORS, so this is null for them.
+  serverOffset: number | null;
+  serverUncertainty: number | null;
   error?: string;
   loading: boolean;
 }
+
+// Reference clock: offset derived from this site's own (same-origin) Date header
+interface ReferenceClock {
+  status: 'loading' | 'ok' | 'unavailable';
+  offset: number; // reference server time - local PC time (ms)
+  uncertainty: number; // +/- ms
+  rtt: number;
+}
+
+type AlarmSource = 'local' | 'reference';
 
 interface Alarm {
   id: string;
@@ -24,7 +35,14 @@ interface Alarm {
   second: number;
   enabled: boolean;
   triggered: boolean;
-  serverUrl: string | null;
+  source: AlarmSource;
+}
+
+interface Sample {
+  start: number; // request start (Date.now based)
+  end: number; // response arrival (start + rtt)
+  rtt: number;
+  dateHeader: number | null; // parsed Date header (ms), null if unreadable
 }
 
 const POPULAR_SITES = [
@@ -54,18 +72,56 @@ function formatDateFull(date: Date): string {
   return date.toLocaleDateString('en-US', options);
 }
 
-function getCurrentTimeFromResult(result: ServerTimeResult): Date {
-  const elapsed = Date.now() - result.localTimeAtMeasure;
-  return new Date(result.serverTime + elapsed);
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+// Send several HEAD requests, collecting RTT and the Date header when readable
+async function takeSamples(url: string, mode: RequestMode, count: number, gapMs: number): Promise<Sample[]> {
+  const samples: Sample[] = [];
+  for (let i = 0; i < count; i++) {
+    const perfStart = performance.now();
+    const start = Date.now();
+    const res = await fetch(url, { method: 'HEAD', mode, cache: 'no-store' });
+    const rtt = performance.now() - perfStart;
+    // Opaque (no-cors) responses have empty headers, so Date is unreadable
+    const raw = res.type === 'opaque' ? null : res.headers.get('date');
+    const parsed = raw ? Date.parse(raw) : NaN;
+    samples.push({ start, end: start + rtt, rtt, dateHeader: Number.isNaN(parsed) ? null : parsed });
+    if (i < count - 1) await wait(gapMs);
+  }
+  return samples;
+}
+
+// The Date header is truncated to whole seconds, so true server time lies in [D, D+1000).
+// The server produced the response somewhere between request start and response arrival,
+// so the offset lies in [D - end, D + 1000 - start]. Intersecting samples narrows the range.
+function estimateOffset(samples: Sample[]): { offset: number; uncertainty: number } | null {
+  const withDate = samples.filter((s): s is Sample & { dateHeader: number } => s.dateHeader !== null);
+  if (withDate.length === 0) return null;
+
+  let lower = -Infinity;
+  let upper = Infinity;
+  for (const s of withDate) {
+    lower = Math.max(lower, s.dateHeader - s.end);
+    upper = Math.min(upper, s.dateHeader + 1000 - s.start);
+  }
+
+  if (lower > upper) {
+    // Inconsistent ranges (e.g. edge servers disagree): fall back to the lowest-RTT sample with RTT/2 correction
+    const best = withDate.reduce((a, b) => (a.rtt < b.rtt ? a : b));
+    const mid = best.start + best.rtt / 2;
+    return { offset: Math.round(best.dateHeader + 500 - mid), uncertainty: Math.round(500 + best.rtt / 2) };
+  }
+  return { offset: Math.round((lower + upper) / 2), uncertainty: Math.round((upper - lower) / 2) };
 }
 
 export function ServerTimeEn() {
   const [localTime, setLocalTime] = useState<Date>(new Date());
-  const [serverResults, setServerResults] = useState<ServerTimeResult[]>([]);
+  const [siteResults, setSiteResults] = useState<SiteResult[]>([]);
   const [customUrl, setCustomUrl] = useState('');
   const [alarms, setAlarms] = useState<Alarm[]>([]);
-  const [newAlarmTime, setNewAlarmTime] = useState({ hour: 0, minute: 0, second: 0, serverUrl: null as string | null });
+  const [newAlarmTime, setNewAlarmTime] = useState({ hour: 0, minute: 0, second: 0, source: 'local' as AlarmSource });
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [reference, setReference] = useState<ReferenceClock>({ status: 'loading', offset: 0, uncertainty: 0, rtt: 0 });
 
   const baseTimeRef = useRef<{ date: number; perf: number } | null>(null);
 
@@ -101,6 +157,30 @@ export function ServerTimeEn() {
     };
   }, []);
 
+  // Reference clock: HEAD requests to this site (same origin), read Date header, compute offset vs PC clock
+  const measureReference = useCallback(async () => {
+    setReference(prev => ({ ...prev, status: 'loading' }));
+    try {
+      const samples = await takeSamples(`${window.location.origin}/`, 'same-origin', 4, 270);
+      const est = estimateOffset(samples);
+      const bestRtt = Math.round(Math.min(...samples.map(s => s.rtt)));
+      if (est) {
+        setReference({ status: 'ok', offset: est.offset, uncertainty: est.uncertainty, rtt: bestRtt });
+      } else {
+        setReference({ status: 'unavailable', offset: 0, uncertainty: 0, rtt: bestRtt });
+      }
+    } catch {
+      setReference({ status: 'unavailable', offset: 0, uncertainty: 0, rtt: 0 });
+    }
+  }, []);
+
+  useEffect(() => {
+    measureReference();
+  }, [measureReference]);
+
+  const referenceOk = reference.status === 'ok';
+  const referenceTime = new Date(localTime.getTime() + (referenceOk ? reference.offset : 0));
+
   const playAlarmSound = useCallback(() => {
     try {
       const audioContext = new (window.AudioContext || (window as typeof window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
@@ -127,36 +207,26 @@ export function ServerTimeEn() {
     }
   }, []);
 
-  // Alarm check (server time or local time based)
+  // Alarm check (PC time or reference time)
   useEffect(() => {
     setAlarms(prev => prev.map(alarm => {
       if (!alarm.enabled || alarm.triggered) return alarm;
 
-      // Determine which time to check (server time or local time)
       let checkTime: Date;
-      if (alarm.serverUrl) {
-        const serverResult = serverResults.find(r => r.url === alarm.serverUrl);
-        if (serverResult && !serverResult.error && !serverResult.loading) {
-          checkTime = getCurrentTimeFromResult(serverResult);
-        } else {
-          // No server result, skip check
-          return alarm;
-        }
+      if (alarm.source === 'reference') {
+        // Skip if the reference clock could not be read
+        if (reference.status !== 'ok') return alarm;
+        checkTime = new Date(localTime.getTime() + reference.offset);
       } else {
         checkTime = localTime;
       }
 
-      const currentH = checkTime.getHours();
-      const currentM = checkTime.getMinutes();
-      const currentS = checkTime.getSeconds();
-      const currentMs = checkTime.getMilliseconds();
-
       // Only trigger in 0~100ms of the target second (prevent duplicates)
-      if (currentMs > 100) return alarm;
+      if (checkTime.getMilliseconds() > 100) return alarm;
 
-      if (alarm.hour === currentH &&
-          alarm.minute === currentM &&
-          alarm.second === currentS) {
+      if (alarm.hour === checkTime.getHours() &&
+          alarm.minute === checkTime.getMinutes() &&
+          alarm.second === checkTime.getSeconds()) {
         if (soundEnabled) {
           playAlarmSound();
         }
@@ -164,54 +234,30 @@ export function ServerTimeEn() {
       }
       return alarm;
     }));
-  }, [localTime, soundEnabled, serverResults, playAlarmSound]);
+  }, [localTime, soundEnabled, reference, playAlarmSound]);
 
-  const measureServerTime = useCallback(async (url: string, name: string): Promise<ServerTimeResult> => {
-    const result: ServerTimeResult = {
+  // Site measurement: RTT always; Date header only when readable (same origin)
+  const measureSite = useCallback(async (url: string, name: string): Promise<SiteResult> => {
+    const result: SiteResult = {
       url,
       name,
-      serverTime: 0,
-      localTimeAtMeasure: 0,
       latency: 0,
-      offset: 0,
-      loading: true,
+      serverOffset: null,
+      serverUncertainty: null,
+      loading: false,
     };
 
     try {
-      const measurements: { rtt: number; timestamp: number }[] = [];
-
-      for (let i = 0; i < 3; i++) {
-        const startTime = performance.now();
-        const startDate = Date.now();
-
-        await fetch(url, {
-          method: 'HEAD',
-          mode: 'no-cors',
-          cache: 'no-store',
-        });
-
-        const endTime = performance.now();
-        const rtt = endTime - startTime;
-
-        measurements.push({
-          rtt,
-          timestamp: startDate + rtt / 2,
-        });
-
-        await new Promise(resolve => setTimeout(resolve, 100));
+      const sameOrigin = new URL(url).origin === window.location.origin;
+      const samples = await takeSamples(url, sameOrigin ? 'same-origin' : 'no-cors', 3, 100);
+      result.latency = Math.round(Math.min(...samples.map(s => s.rtt)));
+      const est = estimateOffset(samples);
+      if (est) {
+        result.serverOffset = est.offset;
+        result.serverUncertainty = est.uncertainty;
       }
-
-      const best = measurements.reduce((a, b) => a.rtt < b.rtt ? a : b);
-
-      result.latency = Math.round(best.rtt);
-      result.localTimeAtMeasure = Date.now();
-      result.serverTime = result.localTimeAtMeasure;
-      result.offset = Math.round(-best.rtt / 2);
-      result.loading = false;
-
     } catch {
       result.error = 'Connection failed';
-      result.loading = false;
     }
 
     return result;
@@ -225,37 +271,27 @@ export function ServerTimeEn() {
       url = 'https://' + url;
     }
 
+    let hostname: string;
     try {
-      new URL(url);
+      hostname = new URL(url).hostname;
     } catch {
       return;
     }
+    const name = hostname.replace('www.', '');
 
-    const existingIndex = serverResults.findIndex(r => r.url === url);
-
-    if (existingIndex >= 0) {
-      setServerResults(prev => {
+    setSiteResults(prev => {
+      const idx = prev.findIndex(r => r.url === url);
+      if (idx >= 0) {
         const updated = [...prev];
-        updated[existingIndex] = { ...updated[existingIndex], loading: true, error: undefined };
+        updated[idx] = { ...updated[idx], loading: true, error: undefined };
         return updated;
-      });
-    } else {
-      const hostname = new URL(url).hostname;
-      setServerResults(prev => [{
-        url,
-        name: hostname.replace('www.', ''),
-        serverTime: 0,
-        localTimeAtMeasure: 0,
-        latency: 0,
-        offset: 0,
-        loading: true,
-      }, ...prev]);
-    }
+      }
+      return [{ url, name, latency: 0, serverOffset: null, serverUncertainty: null, loading: true }, ...prev];
+    });
 
-    const hostname = new URL(url).hostname;
-    const result = await measureServerTime(url, hostname.replace('www.', ''));
+    const result = await measureSite(url, name);
 
-    setServerResults(prev => {
+    setSiteResults(prev => {
       const idx = prev.findIndex(r => r.url === url);
       if (idx >= 0) {
         const updated = [...prev];
@@ -266,27 +302,27 @@ export function ServerTimeEn() {
     });
 
     setCustomUrl('');
-  }, [customUrl, serverResults, measureServerTime]);
+  }, [customUrl, measureSite]);
 
   const addPopularSite = useCallback((domain: string) => {
     setCustomUrl(domain);
   }, []);
 
   const removeResult = useCallback((url: string) => {
-    setServerResults(prev => prev.filter(r => r.url !== url));
+    setSiteResults(prev => prev.filter(r => r.url !== url));
   }, []);
 
-  const refreshResult = useCallback(async (result: ServerTimeResult) => {
-    setServerResults(prev => prev.map(r =>
+  const refreshResult = useCallback(async (result: SiteResult) => {
+    setSiteResults(prev => prev.map(r =>
       r.url === result.url ? { ...r, loading: true, error: undefined } : r
     ));
 
-    const newResult = await measureServerTime(result.url, result.name);
+    const newResult = await measureSite(result.url, result.name);
 
-    setServerResults(prev => prev.map(r =>
+    setSiteResults(prev => prev.map(r =>
       r.url === result.url ? newResult : r
     ));
-  }, [measureServerTime]);
+  }, [measureSite]);
 
   const addAlarm = useCallback(() => {
     const newAlarm: Alarm = {
@@ -296,7 +332,7 @@ export function ServerTimeEn() {
       second: newAlarmTime.second,
       enabled: true,
       triggered: false,
-      serverUrl: newAlarmTime.serverUrl,
+      source: newAlarmTime.source,
     };
     setAlarms(prev => [...prev, newAlarm]);
   }, [newAlarmTime]);
@@ -315,9 +351,17 @@ export function ServerTimeEn() {
     playAlarmSound();
   }, [playAlarmSound]);
 
+  const pcDiffText = (offset: number) => {
+    const abs = Math.abs(offset);
+    if (abs <= reference.uncertainty) return `Your PC clock matches the reference within the error margin (±${reference.uncertainty}ms)`;
+    return offset > 0
+      ? `Your PC clock is about ${abs}ms behind the reference`
+      : `Your PC clock is about ${abs}ms ahead of the reference`;
+  };
+
   return (
     <div className="space-y-6">
-      {/* Current Time Display */}
+      {/* PC Time Display */}
       <Card variant="bordered" className="p-6 text-center bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800">
         <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">
           {formatDateFull(localTime)}
@@ -330,14 +374,54 @@ export function ServerTimeEn() {
         </div>
       </Card>
 
-      {/* Network Latency Measurement */}
+      {/* Reference Clock */}
+      <Card variant="bordered" className="p-4">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-semibold flex items-center gap-2">
+            🕰️ Reference Clock (Toolpiki server)
+          </h2>
+          {reference.status !== 'loading' && (
+            <button
+              onClick={measureReference}
+              className="text-xs text-blue-500 hover:text-blue-700"
+            >
+              Remeasure
+            </button>
+          )}
+        </div>
+
+        {reference.status === 'loading' && (
+          <div className="text-sm text-gray-500 animate-pulse">Measuring reference server time... (4 samples)</div>
+        )}
+
+        {reference.status === 'ok' && (
+          <div>
+            <div className="text-3xl md:text-4xl font-mono font-bold text-blue-600 dark:text-blue-400 mb-2">
+              {formatTimeWithMs(referenceTime)}
+            </div>
+            <div className="text-sm text-gray-600 dark:text-gray-400">
+              {pcDiffText(reference.offset)}
+            </div>
+            <div className="text-xs text-gray-400 mt-2">
+              Calculated from the Date header (whole seconds) of the server that delivers this page, corrected by RTT/2. Estimated error about ±{reference.uncertainty}ms · RTT {reference.rtt}ms
+            </div>
+          </div>
+        )}
+
+        {reference.status === 'unavailable' && (
+          <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-sm text-amber-800 dark:text-amber-300">
+            ⚠️ Could not read the reference server time. The response had no Date header or the request failed. All times and alarms on this page are based on <strong>your PC time</strong>.
+          </div>
+        )}
+      </Card>
+
+      {/* Site Network Latency */}
       <Card variant="bordered" className="p-4">
         <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          Network Latency Measurement
+          🌐 Site Network Latency
         </h2>
 
         <div className="space-y-4">
-          {/* Domain Input */}
           <div className="flex gap-2">
             <input
               type="text"
@@ -350,7 +434,6 @@ export function ServerTimeEn() {
             <Button onClick={measureCustomUrl} size="sm">Measure</Button>
           </div>
 
-          {/* Quick Sites */}
           <div className="flex flex-wrap gap-1">
             <span className="text-xs text-gray-500 mr-1">Quick:</span>
             {POPULAR_SITES.map((site) => (
@@ -364,10 +447,9 @@ export function ServerTimeEn() {
             ))}
           </div>
 
-          {/* Results */}
-          {serverResults.length > 0 && (
+          {siteResults.length > 0 && (
             <div className="space-y-3">
-              {serverResults.map((result) => (
+              {siteResults.map((result) => (
                 <div
                   key={result.url}
                   className={cn(
@@ -403,9 +485,6 @@ export function ServerTimeEn() {
                     <div className="text-sm text-red-500">{result.error}</div>
                   ) : (
                     <>
-                      <div className="text-3xl font-mono font-bold text-blue-600 dark:text-blue-400 mb-2">
-                        {formatTimeWithMs(getCurrentTimeFromResult(result))}
-                      </div>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                           <div className="text-xs text-gray-500">Round Trip Time (RTT)</div>
@@ -420,8 +499,33 @@ export function ServerTimeEn() {
                           </div>
                         </div>
                       </div>
+
+                      {result.serverOffset !== null ? (
+                        <div className="mt-3">
+                          <div className="text-xs text-gray-500">This site&apos;s server time (from Date header, error about ±{result.serverUncertainty}ms)</div>
+                          <div className="text-2xl font-mono font-bold text-blue-600 dark:text-blue-400">
+                            {formatTimeWithMs(new Date(localTime.getTime() + result.serverOffset))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="mt-3 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
+                          <div className="font-semibold mb-1">⚠️ This site&apos;s server time cannot be read</div>
+                          <div>
+                            Browser security rules (CORS) prevent this page from reading the Date header of another site&apos;s response.
+                            The time below is not this site&apos;s server time; it is{' '}
+                            {referenceOk ? 'the reference time corrected with the Toolpiki server' : 'your PC time'}.
+                          </div>
+                          <div className="mt-2 font-mono text-base text-gray-700 dark:text-gray-300">
+                            {formatTimeWithMs(referenceOk ? referenceTime : localTime)}
+                            <span className="ml-2 text-xs font-sans text-gray-500">
+                              ({referenceOk ? 'reference time' : 'PC time'})
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
                       <div className="text-xs text-gray-400 mt-2">
-                        Your click reaches server in ~{Math.round(result.latency / 2)}ms
+                        A request takes an estimated ~{Math.round(result.latency / 2)}ms to reach this site
                       </div>
                     </>
                   )}
@@ -430,7 +534,7 @@ export function ServerTimeEn() {
             </div>
           )}
 
-          {serverResults.length === 0 && (
+          {siteResults.length === 0 && (
             <div className="text-center py-8 text-gray-500 dark:text-gray-400">
               <div className="text-4xl mb-2">🎯</div>
               <div>Enter a ticketing site domain</div>
@@ -447,7 +551,6 @@ export function ServerTimeEn() {
         </h2>
 
         <div className="space-y-4">
-          {/* Sound Toggle */}
           <div className="flex items-center justify-between">
             <span className="text-sm">Alarm Sound</span>
             <div className="flex items-center gap-2">
@@ -471,7 +574,6 @@ export function ServerTimeEn() {
             </div>
           </div>
 
-          {/* Alarm Input */}
           <div className="flex items-center gap-2 flex-wrap">
             <div className="flex items-center gap-1">
               <input
@@ -508,28 +610,26 @@ export function ServerTimeEn() {
             </div>
           </div>
 
-          {/* Server Time Selection */}
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm text-gray-500">Time source:</span>
             <select
-              value={newAlarmTime.serverUrl || ''}
-              onChange={(e) => setNewAlarmTime(prev => ({ ...prev, serverUrl: e.target.value || null }))}
+              value={newAlarmTime.source}
+              onChange={(e) => setNewAlarmTime(prev => ({ ...prev, source: e.target.value as AlarmSource }))}
               className="px-3 py-1.5 border rounded-lg dark:bg-gray-800 dark:border-gray-700 text-sm"
             >
-              <option value="">My PC Time</option>
-              {serverResults.filter(r => !r.error && !r.loading).map(r => (
-                <option key={r.url} value={r.url}>🌐 {r.name} Server</option>
-              ))}
+              <option value="local">My PC Time</option>
+              <option value="reference" disabled={!referenceOk}>
+                Reference time (Toolpiki server){referenceOk ? '' : ' - unavailable'}
+              </option>
             </select>
-            {newAlarmTime.serverUrl && (
+            {newAlarmTime.source === 'reference' && (
               <span className="text-xs text-blue-500">
-                ※ Alarm based on server time
+                ※ Alarm uses the Toolpiki reference time (not the ticketing site&apos;s server time)
               </span>
             )}
             <Button onClick={addAlarm} size="sm">Add Alarm</Button>
           </div>
 
-          {/* Quick Presets */}
           <div className="flex flex-wrap gap-2">
             {[
               { label: 'On the hour', s: 0 },
@@ -557,7 +657,6 @@ export function ServerTimeEn() {
             ))}
           </div>
 
-          {/* Alarm List */}
           {alarms.length > 0 && (
             <div className="space-y-2">
               {alarms.map((alarm) => (
@@ -593,10 +692,11 @@ export function ServerTimeEn() {
                         {alarm.minute.toString().padStart(2, '0')}:
                         {alarm.second.toString().padStart(2, '0')}
                       </span>
-                      {alarm.serverUrl && (
-                        <span className="ml-2 text-xs text-blue-500">
-                          🌐 {serverResults.find(r => r.url === alarm.serverUrl)?.name || 'Server'}
-                        </span>
+                      <span className="ml-2 text-xs text-blue-500">
+                        {alarm.source === 'reference' ? '🕰️ Reference' : '💻 My PC'}
+                      </span>
+                      {alarm.source === 'reference' && !referenceOk && (
+                        <span className="ml-2 text-xs text-amber-600">(no reference time - waiting)</span>
                       )}
                     </div>
                     {alarm.triggered && (
@@ -620,7 +720,7 @@ export function ServerTimeEn() {
       <Card variant="bordered" className="p-4">
         <h2 className="text-lg font-semibold mb-3">Ticketing Tips</h2>
         <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-          <li><strong>Sync PC Time:</strong> Windows Settings &rarr; Time & Language &rarr; Sync now</li>
+          <li><strong>Sync PC Time:</strong> If your PC is far off the reference clock, go to Windows Settings &rarr; Time & Language &rarr; Sync now</li>
           <li><strong>Consider Latency:</strong> Click RTT/2 milliseconds early (e.g., RTT 50ms = click 25ms early)</li>
           <li><strong>Refresh Timing:</strong> Refresh 10-15 seconds before sale opens</li>
           <li><strong>Wired Connection:</strong> Ethernet is more stable than WiFi</li>
@@ -639,18 +739,21 @@ function SeoContent() {
     <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 space-y-8 text-gray-700 dark:text-gray-300">
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-          ⏱️ What is Server Time?
+          ⏱️ What is Server Time &amp; Latency?
         </h2>
         <p className="text-sm leading-relaxed">
-          <strong className="text-gray-900 dark:text-white">Server Time is a precision timing tool for ticketing, reservations, and time-sensitive events.</strong>{' '}
-          Uses <strong>performance.now() API</strong> with drift correction to minimize JavaScript timer inaccuracies.
-          Measures <strong>network round-trip time (RTT)</strong> to help you understand when your clicks reach the server.
-          <strong>Time alarm feature</strong> lets you set notifications for exact moments, perfect for ticketing preparation.
+          <strong className="text-gray-900 dark:text-white">A timing preparation tool for ticket sales, reservations, and other moments where a few seconds matter.</strong>{' '}
+          It shows your PC clock to the millisecond with <strong>performance.now()</strong> drift correction, and compares it with the
+          <strong> Toolpiki server&apos;s time (Date header)</strong> to tell you how far ahead or behind your PC clock is.
+          It also measures <strong>network round-trip time (RTT)</strong> to any site you enter and lets you set <strong>second-precision alarms</strong>.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
-          <p className="text-blue-800 dark:text-blue-300">Ticketing success depends on <strong>clicking RTT-early</strong>. Check your RTT and prepare your click in advance.</p>
+          <p className="text-blue-800 dark:text-blue-300">
+            This tool <strong>does not read the ticketing site&apos;s server clock</strong>, because browsers do not allow it.
+            Instead it checks your PC clock against a reference server and measures the delay to the site so you can plan your click.
+          </p>
         </div>
       </section>
 
@@ -668,11 +771,11 @@ function SeoContent() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Millisecond Clock</td><td>Drift-corrected via performance.now</td><td>Accurate current time</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RTT Measurement</td><td>3 samples, uses minimum</td><td>Network latency analysis</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Millisecond Clock</td><td>Your PC time, drift-corrected via performance.now</td><td>Current PC time</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Reference Clock</td><td>Toolpiki server Date header + RTT/2 correction</td><td>Check PC clock error</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RTT Measurement</td><td>3 requests to the entered site, uses minimum</td><td>Network latency analysis</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">One-way Latency</td><td>Estimated as RTT/2</td><td>Click timing calculation</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Time Alarm</td><td>Second-precision alerts</td><td>Ticket sale notifications</td></tr>
-              <tr><td className="py-2 px-2 font-medium">Server Time Sync</td><td>Alarms based on measured server</td><td>Synchronized alerts</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Time Alarm</td><td>PC time or reference time, second precision</td><td>Ticket sale notifications</td></tr>
             </tbody>
           </table>
         </div>
@@ -683,7 +786,7 @@ function SeoContent() {
           💡 Ticketing Success Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Sync PC time</strong>: Synchronize with internet time server in Windows settings</li>
+          <li><strong>Sync PC time</strong>: If your PC differs a lot from the reference clock, sync with an internet time server in your OS settings</li>
           <li><strong>Account for RTT</strong>: Click early by one-way latency (RTT 50ms = 25ms early)</li>
           <li><strong>Wired connection</strong>: Ethernet is more stable with lower latency than WiFi</li>
           <li><strong>Hard refresh</strong>: Use Ctrl+Shift+R to bypass browser cache</li>
@@ -695,10 +798,10 @@ function SeoContent() {
           🧭 How to Use
         </h2>
         <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
-          <li><strong>Set your PC clock first</strong>: The large clock at the top shows your own computer time down to the millisecond. Run your operating system&apos;s time sync before anything else so the clock itself is right.</li>
-          <li><strong>Enter a domain and measure</strong>: Type the domain of the site you plan to use, or tap one of the quick buttons, then click Measure. If you leave out http(s), https is added automatically.</li>
-          <li><strong>Read the result</strong>: After three samples, the card shows the round-trip time (RTT) and the estimated one-way latency. If your connection changes, click Remeasure to take a fresh reading.</li>
-          <li><strong>Set an alarm</strong>: Enter the hour, minute, and second, or use a preset button to fill in a time based on the next minute. Pick a time source (your PC time or a measured site) and click Add Alarm.</li>
+          <li><strong>Check your PC clock</strong>: The large clock at the top is your computer time. The reference clock card below it is measured automatically when the page opens and shows how many milliseconds your PC is ahead or behind. If the gap is large, run your OS time sync first.</li>
+          <li><strong>Enter a domain and measure</strong>: Type the domain of the site you plan to use, or tap a quick button, then click Measure. If you leave out http(s), https is added automatically.</li>
+          <li><strong>Read the result</strong>: After three samples, the card shows the round-trip time (RTT) and the estimated one-way latency. It also states that the site&apos;s server time cannot be read, and which time is shown instead (reference time or your PC time).</li>
+          <li><strong>Set an alarm</strong>: Enter the hour, minute, and second, or use a preset button. Pick a time source (your PC time or the reference time) and click Add Alarm.</li>
           <li><strong>Check the sound</strong>: Press Test to make sure you can hear the beep. When the target second arrives, the alarm beeps and is marked as Triggered in the list.</li>
         </ol>
       </section>
@@ -708,7 +811,7 @@ function SeoContent() {
           🎯 When It Helps
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Concert and sports ticket sales</strong>: See the exact second right before a sale opens and know roughly how much delay your connection adds.</li>
+          <li><strong>Concert and sports ticket sales</strong>: Verify your PC clock before a sale opens and know roughly how much delay your connection adds.</li>
           <li><strong>Class registration</strong>: Set an alarm a few seconds before enrollment opens so you do not have to stare at the clock the whole time.</li>
           <li><strong>Limited drops and first-come events</strong>: Useful for sneaker releases, giveaways, or coupon drops that open on the hour, where a few seconds can make the difference.</li>
           <li><strong>Comparing connections</strong>: Measure the same site over Ethernet and Wi-Fi, or at home and at work, to get a feel for which setup is faster and more stable.</li>
@@ -720,13 +823,17 @@ function SeoContent() {
           ⚙️ How the Measurement Works
         </h2>
         <p className="text-sm leading-relaxed">
-          When you click Measure, your browser sends a lightweight HEAD request to the address three times with caching disabled, and times each round trip with performance.now().
-          The shortest of the three is kept as the RTT, because the longer samples usually include momentary congestion. One-way latency is simply that RTT divided by two.
+          <strong>Reference clock</strong>: When the page opens, your browser sends four uncached HEAD requests to this site (same origin) and reads the Date header of each response.
+          Because the Date header only has whole-second precision, the tool combines it with when each request was sent and when the response arrived (RTT) to compute the window in which the server time must lie, then intersects the windows from all samples to narrow it down.
+          The middle of that window is used as the offset from your PC clock, and half its width is shown as the estimated error (±ms).
         </p>
         <p className="text-sm leading-relaxed mt-3">
-          Browser security rules (CORS) do not allow a page to read the response headers of another site, so this tool does not fetch the clock value of the site&apos;s server.
-          The time shown on each measured card, and any alarm tied to a site, is calculated from your own PC clock. In other words, the tool tells you your precise local time plus the network delay to that site,
-          which is why syncing your PC clock with an internet time server is the foundation of accurate timing.
+          <strong>Site RTT</strong>: When you click Measure, your browser sends a lightweight HEAD request to the address three times with caching disabled and times each round trip with performance.now().
+          The shortest sample is kept as the RTT, and one-way latency is that RTT divided by two.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Browser security rules (CORS) do not let a page read the Date header of another site&apos;s response. So the tool never displays the entered site&apos;s server time;
+          each card says so and labels the time shown instead (the reference time, or your PC time if the reference measurement failed). No external time API is used.
         </p>
       </section>
 
@@ -735,11 +842,11 @@ function SeoContent() {
           ⚠️ Limitations to Keep in Mind
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Reference time is not the ticketing site&apos;s time</strong>: The reference clock is the Toolpiki server&apos;s time. Most servers follow standard internet time, but there is no guarantee it matches the ticketing site exactly.</li>
+          <li><strong>Reference clock error</strong>: Since the Date header is in whole seconds, the error can reach a few hundred milliseconds. Check the ± value on the card; remeasuring may change the range.</li>
           <li><strong>One-way latency is an estimate</strong>: Upload and download paths can differ, so half the RTT is not guaranteed to match the true one-way time.</li>
-          <li><strong>Readings are a snapshot</strong>: Network conditions change constantly, so it is worth remeasuring shortly before the moment that matters.</li>
           <li><strong>Server processing is not included</strong>: Time spent in queues or processing after your request arrives is not part of the measurement. This is a preparation aid, not a guarantee of success.</li>
-          <li><strong>Keep the tab open</strong>: Alarms only run while this page is open and are cleared on reload. Browsers may pause or slow updates in background tabs, which can delay an alarm, so keep this tab visible.</li>
-          <li><strong>Connection failed</strong>: A mistyped address or a site that blocks the request will show a connection error. Check the spelling of the domain and try again.</li>
+          <li><strong>Keep the tab open</strong>: Alarms only run while this page is open and are cleared on reload. Browsers may slow updates in background tabs, which can delay an alarm.</li>
         </ul>
       </section>
 
@@ -747,24 +854,24 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
+            question: 'Why is the entered site\'s server time not shown?',
+            answer: 'Browser CORS rules prevent a web page from reading the Date header of another site\'s response. The tool therefore only measures RTT to that site, and shows the Toolpiki reference time (or your PC time if that failed) instead, clearly labeled on the card.',
+          },
+          {
+            question: 'How is the reference clock calculated?',
+            answer: 'The tool sends several HEAD requests to the server that delivers this page, reads the Date header, and compares it with the request and response times (RTT/2 correction) to find the offset from your PC clock. Because the Date header is in whole seconds, an estimated error in ±ms is shown alongside it.',
+          },
+          {
             question: 'What is the difference between RTT and one-way latency?',
-            answer: 'RTT (Round Trip Time) is the total time to send a request and receive a response. One-way latency is half of RTT, estimating how long your click takes to reach the server. If RTT is 50ms, one-way is approximately 25ms.',
-          },
-          {
-            question: 'Why measure 3 times?',
-            answer: 'Network conditions can fluctuate momentarily. By taking 3 measurements and using the lowest (fastest) RTT, we reduce network noise and get a more accurate latency measurement.',
-          },
-          {
-            question: 'What is drift correction?',
-            answer: 'JavaScript\'s setInterval/setTimeout accumulate timing errors over time. performance.now() is a high-precision timer without this drift, so we use it as a reference to correct Date.now() values.',
+            answer: 'RTT (Round Trip Time) is the total time to send a request and receive a response. One-way latency is half of RTT, an estimate of how long a request takes to reach the server. If RTT is 50ms, one-way is approximately 25ms.',
           },
           {
             question: 'My alarm did not go off. What should I check?',
-            answer: 'First use the Test button to confirm the alarm sound switch is on and your device volume is up. Alarms tied to a site only run after that site has been measured successfully, and an alarm that already fired can be re-armed by turning its switch off and on again.',
+            answer: 'First use the Test button to confirm the alarm sound switch is on and your device volume is up. Reference-time alarms only run after the reference clock has been measured successfully, and an alarm that already fired can be re-armed by turning its switch off and on again.',
           },
           {
-            question: 'Why does the RTT change slightly every time I measure?',
-            answer: 'Even for the same site, response time varies with line congestion, Wi-Fi signal strength, and the network route your traffic takes. Differences of a few milliseconds are normal, so remeasure a few times to get a sense of the typical range.',
+            question: 'What is drift correction?',
+            answer: 'JavaScript timers can accumulate errors over time. performance.now() is a monotonic high-precision timer, so the displayed clock is computed from it and re-anchored to Date.now() every 10 seconds.',
           },
         ]}
       />

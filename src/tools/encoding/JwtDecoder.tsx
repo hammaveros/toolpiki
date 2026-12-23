@@ -33,7 +33,9 @@ export function JwtDecoder() {
       const decodeBase64Url = (str: string): string => {
         const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
         const padding = '='.repeat((4 - (base64.length % 4)) % 4);
-        return atob(base64 + padding);
+        const binary = atob(base64 + padding);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        return new TextDecoder('utf-8').decode(bytes);
       };
 
       const header = JSON.parse(decodeBase64Url(parts[0]));

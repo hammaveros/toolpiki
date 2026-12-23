@@ -44,10 +44,11 @@ export function RegexGenerator() {
     try {
       const regex = new RegExp(currentPattern, flagString);
       const lines = testInput.split('\n');
-      return lines.map((line) => ({
-        text: line,
-        match: regex.test(line),
-      }));
+      return lines.map((line) => {
+        // g 플래그 사용 시 lastIndex가 남아 다음 줄 검사가 틀어지는 것 방지
+        regex.lastIndex = 0;
+        return { text: line, match: regex.test(line) };
+      });
     } catch {
       return [];
     }
@@ -389,7 +390,7 @@ function SeoContent() {
           { question: '정규표현식이 뭔가요?', answer: '정규표현식(Regular Expression)은 문자열에서 특정 패턴을 검색, 매칭, 치환하기 위한 문법입니다. 프로그래밍 언어 대부분에서 지원하며, 데이터 검증이나 텍스트 처리에 널리 사용됩니다.' },
           { question: '프리셋 패턴은 수정할 수 있나요?', answer: '네, 프리셋 패턴을 선택한 후 패턴 입력창에서 직접 수정할 수 있습니다. 수정된 패턴은 즉시 테스트 결과에 반영됩니다.' },
           { question: '정규식 테스트는 어떻게 하나요?', answer: '패턴을 선택하거나 직접 입력한 뒤, 아래 테스트 영역에 검증할 문자열을 줄 단위로 입력하면 실시간으로 매칭 여부가 표시됩니다. 초록색은 매칭 성공, 빨간색은 매칭 실패입니다.' },
-          { question: 'g 플래그를 켜면 맞는 값인데도 실패로 나오는 줄이 있어요.', answer: 'JavaScript 정규식은 g 플래그가 있으면 직전 매칭 위치(lastIndex)를 기억한 채 다음 검사를 이어서 하기 때문에, 바로 앞 줄이 매칭된 경우 다음 줄이 실패로 보일 수 있습니다. 한 줄씩 형식을 검증할 때는 g 플래그를 끄고 확인하는 것이 정확합니다.' },
+          { question: 'g 플래그를 켜도 줄별 테스트 결과가 정확한가요?', answer: '네. JavaScript 정규식은 g 플래그가 있으면 직전 매칭 위치(lastIndex)를 기억하지만, 이 도구는 줄마다 검사 전에 lastIndex를 0으로 초기화하므로 g 플래그 여부와 관계없이 각 줄을 독립적으로 판정합니다. 다만 직접 코드에서 g 플래그 정규식으로 test()를 반복 호출할 때는 lastIndex를 초기화해야 합니다.' },
           { question: '입력한 텍스트가 서버로 전송되나요?', answer: '아니요. 패턴 매칭은 브라우저 안에서 JavaScript로 처리되며, 입력한 패턴과 테스트 문자열을 별도로 서버에 보내지 않습니다.' },
         ]}
       />

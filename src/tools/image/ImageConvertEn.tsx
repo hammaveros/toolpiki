@@ -14,6 +14,7 @@ interface ConvertedImage {
   originalPreview: string;
   converted: string | null;
   convertedSize: number;
+  convertedFormat: ImageFormat | null;
 }
 
 const FORMAT_INFO: Record<ImageFormat, { mime: string; ext: string; label: string }> = {
@@ -29,6 +30,34 @@ export function ImageConvertEn() {
   const [bgColor, setBgColor] = useState<string>('transparent');
   const [isConverting, setIsConverting] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Bumped whenever settings change so in-flight conversions are discarded
+  const settingsVersionRef = useRef(0);
+
+  const resetResults = useCallback(() => {
+    settingsVersionRef.current += 1;
+    setImages((prev) =>
+      prev.some((img) => img.converted)
+        ? prev.map((img) => ({ ...img, converted: null, convertedSize: 0, convertedFormat: null }))
+        : prev
+    );
+  }, []);
+
+  const changeFormat = (format: ImageFormat) => {
+    if (format === targetFormat) return;
+    setTargetFormat(format);
+    resetResults();
+  };
+
+  const changeQuality = (value: number) => {
+    setQuality(value);
+    resetResults();
+  };
+
+  const changeBgColor = (color: string) => {
+    if (color === bgColor) return;
+    setBgColor(color);
+    resetResults();
+  };
 
   const handleImagesUpload = useCallback((files: File[]) => {
     const newImages: ConvertedImage[] = [];
@@ -43,6 +72,7 @@ export function ImageConvertEn() {
           originalPreview: e.target?.result as string,
           converted: null,
           convertedSize: 0,
+          convertedFormat: null,
         });
         loaded++;
         if (loaded === files.length) {
@@ -53,7 +83,12 @@ export function ImageConvertEn() {
     });
   }, []);
 
-  const convertSingle = (imageData: ConvertedImage): Promise<ConvertedImage> => {
+  const convertSingle = (
+    imageData: ConvertedImage,
+    format: ImageFormat,
+    qualityPct: number,
+    background: string
+  ): Promise<ConvertedImage> => {
     return new Promise((resolve) => {
       const canvas = canvasRef.current;
       if (!canvas) {
@@ -73,9 +108,9 @@ export function ImageConvertEn() {
         canvas.height = img.height;
 
         // Fill transparent areas (JPEG has no alpha → fill white)
-        const supportsAlpha = targetFormat !== 'jpeg';
+        const supportsAlpha = format !== 'jpeg';
         const fillColor =
-          bgColor === 'transparent' ? (supportsAlpha ? null : '#ffffff') : bgColor;
+          background === 'transparent' ? (supportsAlpha ? null : '#ffffff') : background;
         if (fillColor) {
           ctx.fillStyle = fillColor;
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -83,8 +118,8 @@ export function ImageConvertEn() {
 
         ctx.drawImage(img, 0, 0);
 
-        const formatInfo = FORMAT_INFO[targetFormat];
-        const qualityValue = targetFormat === 'png' ? 1 : quality / 100;
+        const formatInfo = FORMAT_INFO[format];
+        const qualityValue = format === 'png' ? 1 : qualityPct / 100;
         const converted = canvas.toDataURL(formatInfo.mime, qualityValue);
 
         const base64Length = converted.split(',')[1].length;
@@ -94,6 +129,7 @@ export function ImageConvertEn() {
           ...imageData,
           converted,
           convertedSize,
+          convertedFormat: format,
         });
       };
       img.src = imageData.originalPreview;
@@ -105,28 +141,31 @@ export function ImageConvertEn() {
 
     setIsConverting(true);
 
-    const convertedImages: ConvertedImage[] = [];
+    const version = settingsVersionRef.current;
+    const format = targetFormat;
+    const results = new Map<string, ConvertedImage>();
     for (const image of images) {
-      const converted = await convertSingle(image);
-      convertedImages.push(converted);
+      const converted = await convertSingle(image, format, quality, bgColor);
+      results.set(image.id, converted);
     }
 
-    setImages(convertedImages);
+    // Settings changed mid-conversion: drop stale results
+    if (version === settingsVersionRef.current) {
+      setImages((prev) => prev.map((img) => results.get(img.id) ?? img));
+    }
     setIsConverting(false);
   };
 
   const handleDownloadAll = async () => {
-    const convertedImages = images.filter((img) => img.converted);
+    const convertedImages = images.filter((img) => img.converted && img.convertedFormat);
     if (convertedImages.length === 0) return;
-
-    const formatInfo = FORMAT_INFO[targetFormat];
 
     // Single file: direct download
     if (convertedImages.length === 1) {
       const img = convertedImages[0];
       const originalName = img.originalFile.name.replace(/\.[^/.]+$/, '');
       const link = document.createElement('a');
-      link.download = `${originalName}.${formatInfo.ext}`;
+      link.download = `${originalName}.${FORMAT_INFO[img.convertedFormat!].ext}`;
       link.href = img.converted!;
       link.click();
       return;
@@ -139,20 +178,21 @@ export function ImageConvertEn() {
     convertedImages.forEach((img) => {
       const originalName = img.originalFile.name.replace(/\.[^/.]+$/, '');
       const base64Data = img.converted!.split(',')[1];
-      zip.file(`${originalName}.${formatInfo.ext}`, base64Data, { base64: true });
+      zip.file(`${originalName}.${FORMAT_INFO[img.convertedFormat!].ext}`, base64Data, { base64: true });
     });
 
     const blob = await zip.generateAsync({ type: 'blob' });
     const link = document.createElement('a');
     link.download = `converted_images.zip`;
-    link.href = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+    link.href = url;
     link.click();
-    URL.revokeObjectURL(link.href);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleDownloadSingle = (img: ConvertedImage) => {
-    if (!img.converted) return;
-    const formatInfo = FORMAT_INFO[targetFormat];
+    if (!img.converted || !img.convertedFormat) return;
+    const formatInfo = FORMAT_INFO[img.convertedFormat];
     const originalName = img.originalFile.name.replace(/\.[^/.]+$/, '');
     const link = document.createElement('a');
     link.download = `${originalName}.${formatInfo.ext}`;
@@ -183,6 +223,7 @@ export function ImageConvertEn() {
   };
 
   const allConverted = images.length > 0 && images.every((img) => img.converted);
+  const resultFormat = images.find((img) => img.convertedFormat)?.convertedFormat ?? targetFormat;
 
   return (
     <div className="space-y-2">
@@ -217,7 +258,7 @@ export function ImageConvertEn() {
                     key={format}
                     variant={targetFormat === format ? 'primary' : 'secondary'}
                     size="sm"
-                    onClick={() => setTargetFormat(format)}
+                    onClick={() => changeFormat(format)}
                   >
                     {FORMAT_INFO[format].label}
                   </Button>
@@ -233,21 +274,21 @@ export function ImageConvertEn() {
                 <Button
                   variant={bgColor === 'transparent' ? 'primary' : 'secondary'}
                   size="sm"
-                  onClick={() => setBgColor('transparent')}
+                  onClick={() => changeBgColor('transparent')}
                 >
                   Keep transparent
                 </Button>
                 <Button
                   variant={bgColor === '#ffffff' ? 'primary' : 'secondary'}
                   size="sm"
-                  onClick={() => setBgColor('#ffffff')}
+                  onClick={() => changeBgColor('#ffffff')}
                 >
                   White
                 </Button>
                 <Button
                   variant={bgColor === '#000000' ? 'primary' : 'secondary'}
                   size="sm"
-                  onClick={() => setBgColor('#000000')}
+                  onClick={() => changeBgColor('#000000')}
                 >
                   Black
                 </Button>
@@ -261,7 +302,7 @@ export function ImageConvertEn() {
                   <input
                     type="color"
                     value={bgColor === 'transparent' ? '#ffffff' : bgColor}
-                    onChange={(e) => setBgColor(e.target.value)}
+                    onChange={(e) => changeBgColor(e.target.value)}
                     className="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0"
                   />
                   Custom
@@ -284,7 +325,7 @@ export function ImageConvertEn() {
                   min="10"
                   max="100"
                   value={quality}
-                  onChange={(e) => setQuality(Number(e.target.value))}
+                  onChange={(e) => changeQuality(Number(e.target.value))}
                   className="w-full"
                 />
               </div>
@@ -298,7 +339,7 @@ export function ImageConvertEn() {
             </Button>
             {allConverted && (
               <Button variant="secondary" onClick={handleDownloadAll}>
-                Download All (.{FORMAT_INFO[targetFormat].ext})
+                Download All (.{FORMAT_INFO[resultFormat].ext})
               </Button>
             )}
           </div>
@@ -320,9 +361,9 @@ export function ImageConvertEn() {
                     <p className="text-sm font-medium truncate">{img.originalFile.name}</p>
                     <p className="text-xs text-gray-500">
                       {getOriginalFormat(img.originalFile)} • {formatSize(img.originalFile.size)}
-                      {img.converted && (
+                      {img.converted && img.convertedFormat && (
                         <span className="text-green-600 dark:text-green-400">
-                          {' → '}{FORMAT_INFO[targetFormat].ext.toUpperCase()} • {formatSize(img.convertedSize)}
+                          {' → '}{FORMAT_INFO[img.convertedFormat].ext.toUpperCase()} • {formatSize(img.convertedSize)}
                         </span>
                       )}
                     </p>

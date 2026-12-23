@@ -8,6 +8,44 @@ import { Card } from '@/components/ui/Card';
 import { FileUpload } from '@/components/ui/FileUpload';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+const MIME_EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/pjpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+  'image/svg+xml': 'svg',
+  'image/bmp': 'bmp',
+  'image/x-ms-bmp': 'bmp',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico',
+};
+
+function sniffBase64Extension(base64: string): string {
+  const b64 = base64.replace(/\s/g, '');
+  if (b64.startsWith('iVBOR')) return 'png';
+  if (b64.startsWith('/9j/')) return 'jpg';
+  if (b64.startsWith('R0lGOD')) return 'gif';
+  // RIFF....WEBP
+  if (b64.startsWith('UklGR')) {
+    try {
+      const head = atob(b64.slice(0, 16));
+      if (head.slice(8, 12) === 'WEBP') return 'webp';
+    } catch {
+      // ignore
+    }
+  }
+  return 'png';
+}
+
+function getExtensionFromDataUrl(dataUrl: string): string {
+  const match = /^data:([^;,]+)[^,]*,([\s\S]*)$/.exec(dataUrl.trim());
+  if (!match) return sniffBase64Extension(dataUrl.trim());
+  const mime = match[1].toLowerCase();
+  return MIME_EXTENSIONS[mime] ?? sniffBase64Extension(match[2]);
+}
+
 export function Base64Image() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [image, setImage] = useState<string | null>(null);
@@ -75,7 +113,7 @@ export function Base64Image() {
     if (!decodedImage) return;
 
     const link = document.createElement('a');
-    link.download = 'decoded_image.png';
+    link.download = `decoded_image.${getExtensionFromDataUrl(decodedImage)}`;
     link.href = decodedImage;
     link.click();
   };
@@ -384,8 +422,8 @@ function SeoContent() {
             answer: '문자열 일부가 잘렸거나, 복사 과정에서 따옴표·변수명 같은 다른 텍스트가 섞인 경우가 흔합니다. 앞뒤 불필요한 문자를 지우고 전체 값을 다시 붙여 넣어 보세요. 접두사의 MIME 타입이 실제 형식과 다른지도 확인해 보면 좋습니다.',
           },
           {
-            question: '다운로드한 파일 이름이 항상 .png인 이유는 뭔가요?',
-            answer: '다운로드 파일명은 decoded_image.png로 고정되어 있지만 내용은 입력한 데이터 그대로입니다. JPEG나 WebP 데이터였다면 파일 확장자를 원래 형식에 맞게 바꿔 주면 됩니다.',
+            question: '다운로드한 파일 확장자는 어떻게 정해지나요?',
+            answer: 'Data URL의 MIME 타입(image/jpeg, image/webp, image/svg+xml 등)을 보고 jpg, png, gif, webp, svg, bmp, ico 확장자를 자동으로 붙입니다. 접두사가 없으면 데이터 앞부분으로 PNG/JPEG/GIF/WebP를 판별하고, 알 수 없으면 png로 저장합니다.',
           },
         ]}
       />

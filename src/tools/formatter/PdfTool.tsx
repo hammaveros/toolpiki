@@ -59,6 +59,17 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+function isPdfFile(file: File): boolean {
+  return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+}
+
+function isJpgOrPngFile(file: File): boolean {
+  return (
+    ['image/jpeg', 'image/jpg', 'image/png'].includes(file.type) ||
+    /\.(jpe?g|png)$/i.test(file.name)
+  );
+}
+
 function parsePageRange(input: string, maxPage: number): [number, number] {
   const trimmed = input.trim();
   const rangeMatch = /^(\d+)\s*-\s*(\d+)$/.exec(trimmed);
@@ -104,6 +115,8 @@ export function PdfTool() {
   const [isConverting, setIsConverting] = useState(false);
   const [convertError, setConvertError] = useState('');
 
+  const [isDragging, setIsDragging] = useState(false);
+
   // 언마운트 시 이미지 미리보기 URL 정리
   useEffect(() => {
     return () => {
@@ -114,11 +127,8 @@ export function PdfTool() {
 
   // ── 병합 ──────────────────────────────────────────
 
-  const handleMergeFilesUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-
-    Array.from(files).forEach((file) => {
+  const addMergeFiles = useCallback((files: File[]) => {
+    files.forEach((file) => {
       const id = makeId();
       setPdfItems((prev) => [...prev, { id, file, pageCount: null, error: null }]);
 
@@ -141,9 +151,15 @@ export function PdfTool() {
           );
         });
     });
-
-    e.target.value = '';
   }, []);
+
+  const handleMergeFilesUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) addMergeFiles(Array.from(e.target.files));
+      e.target.value = '';
+    },
+    [addMergeFiles]
+  );
 
   const removePdfItem = (id: string) => {
     setPdfItems((prev) => prev.filter((p) => p.id !== id));
@@ -195,11 +211,7 @@ export function PdfTool() {
 
   // ── 분할 ──────────────────────────────────────────
 
-  const handleSplitFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    const file = files[0];
+  const loadSplitFile = useCallback((file: File) => {
     const id = makeId();
     setSplitFile({ id, file, pageCount: null, error: null });
     setSplitResults([]);
@@ -224,9 +236,16 @@ export function PdfTool() {
           prev && prev.id === id ? { ...prev, error: friendlyPdfError(err) } : prev
         );
       });
-
-    e.target.value = '';
   }, []);
+
+  const handleSplitFileUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) loadSplitFile(file);
+      e.target.value = '';
+    },
+    [loadSplitFile]
+  );
 
   const clearSplitFile = () => {
     setSplitFile(null);
@@ -299,19 +318,60 @@ export function PdfTool() {
 
   // ── 이미지 → PDF ──────────────────────────────────
 
-  const handleImageFilesUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
+  const addImageFiles = useCallback((files: File[]) => {
+    if (files.length === 0) return;
 
-    const newItems: ImageFileItem[] = Array.from(files).map((file) => ({
+    const newItems: ImageFileItem[] = files.map((file) => ({
       id: makeId(),
       file,
       previewUrl: URL.createObjectURL(file),
     }));
 
     setImageItems((prev) => [...prev, ...newItems]);
-    e.target.value = '';
   }, []);
+
+  const handleImageFilesUpload = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) addImageFiles(Array.from(e.target.files));
+      e.target.value = '';
+    },
+    [addImageFiles]
+  );
+
+  // ── 드래그 앤 드롭 ────────────────────────────────
+
+  const handleDragOver = (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLElement>) => {
+    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const dropped = Array.from(e.dataTransfer.files);
+
+    if (mode === 'merge') {
+      const pdfs = dropped.filter(isPdfFile);
+      if (pdfs.length > 0) addMergeFiles(pdfs);
+    } else if (mode === 'split') {
+      const pdf = dropped.find(isPdfFile);
+      if (pdf) loadSplitFile(pdf);
+    } else {
+      addImageFiles(dropped.filter(isJpgOrPngFile));
+    }
+  };
+
+  const dropzoneClass = `border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+    isDragging
+      ? 'border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-900/20'
+      : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
+  }`;
 
   const removeImageItem = (id: string) => {
     setImageItems((prev) => {
@@ -421,8 +481,14 @@ export function PdfTool() {
       {mode === 'merge' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">📎</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   클릭하거나 PDF 파일을 드래그하세요
@@ -509,8 +575,14 @@ export function PdfTool() {
       {mode === 'split' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">✂️</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   클릭하거나 PDF 파일을 드래그하세요
@@ -630,8 +702,14 @@ export function PdfTool() {
       {mode === 'images' && (
         <div className="space-y-4">
           <Card variant="bordered" className="p-6">
-            <label className="block cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+            <label
+              className="block cursor-pointer"
+              onDragEnter={handleDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <div className={dropzoneClass}>
                 <div className="text-4xl mb-2">🖼️</div>
                 <p className="text-gray-600 dark:text-gray-400 mb-1">
                   클릭하거나 이미지 파일을 드래그하세요
@@ -773,7 +851,7 @@ function SeoContent() {
             <h3 className="font-semibold text-gray-900 dark:text-white mb-1">📎 PDF 병합</h3>
             <ol className="list-decimal list-inside space-y-1">
               <li>상단 탭에서 <strong>병합</strong>을 선택합니다.</li>
-              <li>업로드 영역을 클릭해 PDF 파일을 고릅니다. 여러 개를 한 번에 선택할 수 있고, 나중에 더 추가해도 목록 뒤에 이어 붙습니다.</li>
+              <li>업로드 영역을 클릭하거나 PDF 파일을 끌어다 놓습니다. 여러 개를 한 번에 선택할 수 있고, 나중에 더 추가해도 목록 뒤에 이어 붙습니다.</li>
               <li>목록에서 파일별 크기와 페이지 수를 확인하고, ↑↓ 버튼으로 합칠 순서를 맞춥니다. 필요 없는 파일은 삭제 버튼으로 뺍니다.</li>
               <li><strong>병합해서 다운로드</strong>를 누르면 위에서부터 차례대로 이어 붙인 PDF가 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">merged_3files.pdf</code>처럼 파일 개수가 들어간 이름으로 저장됩니다.</li>
             </ol>

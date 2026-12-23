@@ -6,26 +6,87 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// new Date('YYYY-MM-DD') parses as UTC and can shift a day in some time zones, so parse into local parts instead
+type YMD = { y: number; m: number; d: number }; // m: 0-11
+
+function daysInMonth(y: number, m: number): number {
+  const date = new Date(0);
+  date.setUTCFullYear(y, m + 1, 0);
+  return date.getUTCDate();
+}
+
+function parseYMD(str: string): YMD | null {
+  const match = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(str);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]) - 1;
+  const d = Number(match[3]);
+  if (m < 0 || m > 11 || d < 1 || d > daysInMonth(y, m)) return null;
+  return { y, m, d };
+}
+
+function toLocalDate({ y, m, d }: YMD): Date {
+  const date = new Date(2000, 0, 1);
+  date.setFullYear(y, m, d); // setFullYear keeps years 0-99 from mapping to 19xx
+  return date;
+}
+
+function formatYMD(date: Date): string {
+  const y = String(date.getFullYear()).padStart(4, '0');
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function todayString(): string {
+  return formatYMD(new Date());
+}
+
+// Day serial number, unaffected by daylight saving time
+function dayNumber({ y, m, d }: YMD): number {
+  const date = new Date(0);
+  date.setUTCFullYear(y, m, d);
+  return Math.round(date.getTime() / 86400000);
+}
+
+// Same day n months later, clamped to the last day of the target month
+function addMonthsClamped({ y, m, d }: YMD, n: number): YMD {
+  const total = y * 12 + m + n;
+  const ty = Math.floor(total / 12);
+  const tm = total - ty * 12;
+  return { y: ty, m: tm, d: Math.min(d, daysInMonth(ty, tm)) };
+}
+
+// Calendar difference in years/months/days (from <= to)
+function calendarDiff(from: YMD, to: YMD): { years: number; months: number; days: number } {
+  let totalMonths = (to.y - from.y) * 12 + (to.m - from.m);
+  if (totalMonths > 0 && dayNumber(addMonthsClamped(from, totalMonths)) > dayNumber(to)) {
+    totalMonths -= 1;
+  }
+  if (totalMonths < 0) totalMonths = 0;
+  const anchor = addMonthsClamped(from, totalMonths);
+  return {
+    years: Math.floor(totalMonths / 12),
+    months: totalMonths % 12,
+    days: dayNumber(to) - dayNumber(anchor),
+  };
+}
+
 export function DateCalculatorEn() {
-  const [startDate, setStartDate] = useState(
-    new Date().toISOString().split('T')[0]
-  );
+  const [startDate, setStartDate] = useState(todayString);
   const [endDate, setEndDate] = useState('');
   const [addDays, setAddDays] = useState('');
   const [mode, setMode] = useState<'diff' | 'add'>('diff');
 
   const dateDiff = useMemo(() => {
-    if (!startDate || !endDate) return null;
+    const start = parseYMD(startDate);
+    const end = parseYMD(endDate);
+    if (!start || !end) return null;
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const diffTime = end.getTime() - start.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
+    const diffDays = dayNumber(end) - dayNumber(start);
     const absDays = Math.abs(diffDays);
-    const years = Math.floor(absDays / 365);
-    const months = Math.floor((absDays % 365) / 30);
-    const days = absDays % 30;
+    const { years, months, days } =
+      diffDays >= 0 ? calendarDiff(start, end) : calendarDiff(end, start);
     const weeks = Math.floor(absDays / 7);
 
     return {
@@ -41,16 +102,18 @@ export function DateCalculatorEn() {
   }, [startDate, endDate]);
 
   const addResult = useMemo(() => {
-    if (!startDate) return null;
+    const base = parseYMD(startDate);
+    if (!base) return null;
 
     const days = addDays === '' ? 0 : parseInt(addDays, 10);
     if (isNaN(days)) return null;
 
-    const date = new Date(startDate);
+    const date = toLocalDate(base);
     date.setDate(date.getDate() + days);
+    if (isNaN(date.getTime())) return null;
 
     return {
-      date: date.toISOString().split('T')[0],
+      date: formatYMD(date),
       formatted: date.toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
@@ -62,7 +125,7 @@ export function DateCalculatorEn() {
   }, [startDate, addDays]);
 
   const setToday = () => {
-    setStartDate(new Date().toISOString().split('T')[0]);
+    setStartDate(todayString());
   };
 
   return (
@@ -276,7 +339,7 @@ function SeoContent() {
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
           <p className="text-blue-800 dark:text-blue-300">
             <strong>Total days, weeks, and hours</strong> are based on the real calendar, so leap years and months of different lengths are counted correctly.
-            The <strong>years/months/days breakdown</strong>, however, is an <strong>approximation</strong> that divides the total by 365-day years and 30-day months. When precision matters, rely on the total day count.
+            The <strong>years/months/days breakdown</strong> is also calendar-based: it steps through real months, so March 1 to June 1 shows exactly &quot;0y 3m 0d&quot;.
           </p>
         </div>
       </section>
@@ -320,12 +383,12 @@ function SeoContent() {
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Total Days</td><td className="py-2 px-2">End date minus start date (calendar-based)</td><td className="py-2 px-2">92 days</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Total Weeks</td><td className="py-2 px-2">Total days divided by 7, rounded down</td><td className="py-2 px-2">13 weeks</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Total Hours</td><td className="py-2 px-2">Total days times 24</td><td className="py-2 px-2">2208 hours</td></tr>
-              <tr><td className="py-2 px-2 font-medium">Breakdown</td><td className="py-2 px-2">Approximation using 365-day years and 30-day months</td><td className="py-2 px-2">0y 3m 2d</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Breakdown</td><td className="py-2 px-2">Whole calendar years and months stepped from the start date, plus the remaining days</td><td className="py-2 px-2">0y 3m 0d</td></tr>
             </tbody>
           </table>
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-          On a calendar this span is exactly three months, but the breakdown splits 92 days into 30-day blocks and shows &quot;3m 2d&quot;. Keep that gap in mind when you need an exact month count.
+          If the start day does not exist in a later month (for example, January 31 plus one month), it is clamped to that month&apos;s last day. So January 31 to March 1 in a non-leap year shows &quot;0y 1m 1d&quot;.
         </p>
       </section>
 
@@ -402,7 +465,7 @@ function SeoContent() {
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>No holiday or weekend handling</strong>: Every day counts the same, so adjust manually if you need working days.</li>
-          <li><strong>Approximate breakdown</strong>: Years/months/days uses 365-day and 30-day units and can differ from a calendar month count by a few days.</li>
+          <li><strong>Month-end clamping</strong>: When the start date falls on the 29th to 31st, shorter months are clamped to their last day, so the breakdown may differ by a day from other counting conventions.</li>
           <li><strong>Whole days only</strong>: There is no time-of-day input. Total hours is total days times 24 and ignores daylight saving time changes.</li>
           <li><strong>Gregorian calendar only</strong>: Lunar or other calendar systems are not supported.</li>
         </ul>
@@ -424,8 +487,8 @@ function SeoContent() {
             answer: 'The calculator still works. Total days is shown as a positive number, and the message below the results states in red that the end date is that many days before the start date.',
           },
           {
-            question: 'Why does the years/months/days breakdown differ from counting on a calendar?',
-            answer: 'The breakdown divides the total by 365-day years and 30-day months, so months with 31 days or February can shift it by a few days. Use the total day count when you need an exact figure.',
+            question: 'How is the years/months/days breakdown calculated?',
+            answer: 'It steps forward from the start date one calendar month at a time, finds the largest number of whole months that does not pass the end date, and shows what is left as days. Leap years and month lengths are fully accounted for, and a day that does not exist in a month (such as the 31st) is clamped to that month\'s last day.',
           },
           {
             question: 'Can I calculate dates many years ahead?',

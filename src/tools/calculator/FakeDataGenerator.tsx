@@ -118,10 +118,15 @@ export function FakeDataGenerator() {
     setFields(prev => prev.filter(f => f.key !== key));
   };
 
+  // RFC 4180: 쉼표·따옴표·줄바꿈이 있으면 큰따옴표로 감싸고 내부 따옴표는 두 번
+  const escapeCsv = (value: string) =>
+    /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const toCsvRow = (values: string[]) => values.map(escapeCsv).join(',');
+
   const output = format === 'json'
     ? JSON.stringify(data, null, 2)
     : data.length > 0
-      ? [Object.keys(data[0]).join(','), ...data.map(row => Object.values(row).join(','))].join('\n')
+      ? [toCsvRow(Object.keys(data[0])), ...data.map(row => toCsvRow(Object.values(row)))].join('\n')
       : '';
 
   const downloadData = () => {
@@ -367,7 +372,7 @@ function SeoContent() {
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>실제 연락처와 겹칠 수 있음</strong> — 전화번호와 이메일은 형식만 맞춘 무작위 값이라 우연히 실제 사용 중인 번호·주소와 같을 수 있습니다. 생성한 값으로 실제 문자나 메일을 보내지 마세요.</li>
           <li><strong>부정 사용 금지</strong> — 가짜 정보로 실제 서비스에 가입하거나, 본인 인증·이벤트 참여·후기 작성 등을 하는 것은 서비스 약관 위반이며 경우에 따라 법적 책임이 따를 수 있습니다. 이 도구는 개발·테스트·디자인 용도로만 사용하세요.</li>
-          <li><strong>CSV는 단순 쉼표 구분</strong> — 값에 따옴표 처리를 하지 않으므로, 쉼표가 들어간 값을 직접 추가해 붙여 쓸 때는 열이 밀리지 않는지 확인하세요.</li>
+          <li><strong>CSV 따옴표 처리</strong> — 주소처럼 쉼표·따옴표·줄바꿈이 들어간 값은 RFC 4180 규칙에 따라 큰따옴표로 감싸서 내보내므로 엑셀 등에서 열이 밀리지 않습니다. 다만 CSV를 직접 이어 붙이거나 손으로 고칠 때는 따옴표가 깨지지 않도록 주의하세요.</li>
         </ul>
       </section>
 

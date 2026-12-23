@@ -21,7 +21,10 @@ export function RandomDecisionMaker() {
   const [history, setHistory] = useState<string[]>([]);
   const [stats, setStats] = useState({ yes: 0, no: 0, heads: 0, tails: 0 });
 
+  const isRangeInvalid = numberMin > numberMax;
+
   const makeDecision = () => {
+    if (type === 'number' && isRangeInvalid) return;
     setIsAnimating(true);
     setResult(null);
 
@@ -200,7 +203,24 @@ export function RandomDecisionMaker() {
               onChange={(e) => setNumberMax(parseInt(e.target.value) || 0)}
               className="w-24 px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700"
             />
+            {isRangeInvalid && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setNumberMin(numberMax);
+                  setNumberMax(numberMin);
+                }}
+              >
+                ⇄ 바꾸기
+              </Button>
+            )}
           </div>
+          {isRangeInvalid && (
+            <p className="mt-2 text-sm text-red-600 dark:text-red-400">
+              최솟값이 최댓값보다 클 수 없습니다. 값을 수정하거나 바꾸기 버튼을 눌러주세요.
+            </p>
+          )}
         </Card>
       )}
 
@@ -221,7 +241,11 @@ export function RandomDecisionMaker() {
         </div>
         <Button
           onClick={makeDecision}
-          disabled={isAnimating || (type === 'custom' && !customOptions.trim())}
+          disabled={
+            isAnimating ||
+            (type === 'custom' && !customOptions.trim()) ||
+            (type === 'number' && isRangeInvalid)
+          }
           size="lg"
           className="px-8"
         >

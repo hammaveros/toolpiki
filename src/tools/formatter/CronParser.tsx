@@ -121,33 +121,40 @@ export function CronParser() {
     const months = parseCronField(month, 1, 12);
     const daysOfWeek = parseCronField(dayOfWeek, 0, 6);
 
+    const monthSet = new Set(months);
+    const daySet = new Set(days);
+    // 7 is an alias for Sunday (0)
+    const dowSet = new Set(daysOfWeek.map((d) => (d === 7 ? 0 : d)));
+    // Vixie cron: if both day-of-month and day-of-week are restricted (not starting with '*'),
+    // a day matches when EITHER field matches (OR). Otherwise both must match (AND).
+    const domRestricted = !dayOfMonth.startsWith('*');
+    const dowRestricted = !dayOfWeek.startsWith('*');
+
     const results: Date[] = [];
     const now = new Date();
-    const current = new Date(now);
-    current.setSeconds(0);
-    current.setMilliseconds(0);
+    const startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const maxIterations = 10000;
-    let iterations = 0;
+    // Iterate day by day, then by matching hour/minute. ~4 years cap covers Feb 29 schedules.
+    const maxDays = 366 * 4 + 1;
 
-    while (results.length < count && iterations < maxIterations) {
-      iterations++;
-      current.setMinutes(current.getMinutes() + 1);
+    for (let i = 0; i < maxDays && results.length < count; i++) {
+      const day = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + i);
+      if (!monthSet.has(day.getMonth() + 1)) continue;
 
-      const m = current.getMinutes();
-      const h = current.getHours();
-      const d = current.getDate();
-      const mo = current.getMonth() + 1;
-      const dow = current.getDay();
+      const domMatch = daySet.has(day.getDate());
+      const dowMatch = dowSet.has(day.getDay());
+      const dayMatches = domRestricted && dowRestricted ? domMatch || dowMatch : domMatch && dowMatch;
+      if (!dayMatches) continue;
 
-      if (
-        minutes.includes(m) &&
-        hours.includes(h) &&
-        days.includes(d) &&
-        months.includes(mo) &&
-        (dayOfWeek === '*' || daysOfWeek.includes(dow))
-      ) {
-        results.push(new Date(current));
+      for (const h of hours) {
+        for (const m of minutes) {
+          const run = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+          // Skip times that do not exist locally (e.g. DST gaps)
+          if (run.getHours() !== h || run.getMinutes() !== m) continue;
+          if (run.getTime() <= now.getTime()) continue;
+          results.push(run);
+          if (results.length >= count) return results;
+        }
       }
     }
 
@@ -417,8 +424,8 @@ function SeoContent() {
           🔍 이 도구의 한계
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>미리보기 범위</strong>: 다음 실행 시각은 현재 시각부터 약 7일(10,000분) 안에서만 찾습니다. 매월 1일처럼 드물게 도는 일정은 목록이 5개보다 적거나 비어 보일 수 있지만, 표현식이 틀렸다는 뜻은 아닙니다.</li>
-          <li><strong>일·요일 동시 지정</strong>: 미리보기는 일과 요일을 둘 다 만족하는 시각(AND)만 보여줍니다. 표준 cron의 OR 동작과 다르므로 두 필드를 함께 쓸 때는 결과를 그대로 믿지 마세요.</li>
+          <li><strong>미리보기 범위</strong>: 다음 실행 시각은 현재 시각부터 약 4년 안에서 찾습니다. 매월·매년 일정은 물론 2월 29일 같은 윤년 일정도 표시되며, 0 0 30 2 *처럼 존재하지 않는 날짜는 목록이 비어 보입니다.</li>
+          <li><strong>일·요일 동시 지정</strong>: 일과 요일이 둘 다 *가 아니면 표준(Vixie) cron처럼 둘 중 하나만 맞아도 실행되는 OR 조건으로 계산합니다. 한쪽이 *이면 나머지 필드만 기준이 됩니다.</li>
           <li><strong>확장 문법 미지원</strong>: 6필드 표현식, MON·JAN 같은 영문 이름, L·W·#·? 같은 Quartz 문법은 해석하지 않습니다.</li>
         </ul>
       </section>

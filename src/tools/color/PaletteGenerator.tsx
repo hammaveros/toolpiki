@@ -7,6 +7,14 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { Input } from '@/components/ui/Input';
 import { FaqSection } from '@/components/ui/FaqItem';
 
+// #RGB / #RRGGBB (with or without '#', case-insensitive) -> '#RRGGBB', or null if invalid
+const normalizeHex = (input: string): string | null => {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(input.trim());
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  return `#${h}`;
+};
+
 interface Color {
   hex: string;
   rgb: { r: number; g: number; b: number };
@@ -19,7 +27,9 @@ export function PaletteGenerator() {
   const [paletteType, setPaletteType] = useState<PaletteType>('complementary');
   const [palette, setPalette] = useState<Color[]>([]);
 
-  const hexToHsl = (hex: string): { h: number; s: number; l: number } => {
+  const hexToHsl = (input: string): { h: number; s: number; l: number } | null => {
+    const hex = normalizeHex(input);
+    if (!hex) return null;
     const r = parseInt(hex.slice(1, 3), 16) / 255;
     const g = parseInt(hex.slice(3, 5), 16) / 255;
     const b = parseInt(hex.slice(5, 7), 16) / 255;
@@ -74,6 +84,7 @@ export function PaletteGenerator() {
 
   const generatePalette = useCallback(() => {
     const hsl = hexToHsl(baseColor);
+    if (!hsl) return;
     const colors: Color[] = [];
 
     const addColor = (h: number, s: number, l: number) => {
@@ -153,7 +164,7 @@ export function PaletteGenerator() {
             <div className="flex gap-2">
               <input
                 type="color"
-                value={baseColor}
+                value={normalizeHex(baseColor) ?? '#000000'}
                 onChange={(e) => setBaseColor(e.target.value.toUpperCase())}
                 className="w-12 h-10 rounded cursor-pointer"
               />
