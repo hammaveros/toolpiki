@@ -560,9 +560,28 @@ function SeoContent() {
           <p className="font-semibold text-violet-900 dark:text-violet-200 mb-1">🔒 Privacy first</p>
           <p className="text-violet-800 dark:text-violet-300">
             Your video and photos are <strong>never uploaded anywhere.</strong> The camera stream stops immediately
-            when you finish shooting or leave the page, and all filtering and compositing happens inside your browser.
+            when you click &quot;Stop Camera&quot; or leave the page, and all filtering and compositing happens inside your browser.
+            The tool never asks for microphone access, so no audio is used at all.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Start the camera</strong>: Click &quot;Start Camera&quot; and your browser will ask for permission. Choose &quot;Allow&quot; and the live preview appears.</li>
+          <li><strong>Pick a filter</strong>: Choose Original, Grayscale, Sepia, Invert, Blur, Bright, or Vintage. The preview updates instantly, and the same filter is applied to the saved photo.</li>
+          <li><strong>Choose a capture mode</strong>: Use &quot;Single Shot&quot; for one photo, or &quot;4-Cut Booth&quot; for a vertical strip of four photos. In 4-cut mode you can pick one of six frame colors: White, Black, Pink, Mint, Yellow, or Blue.</li>
+          <li><strong>Set your options</strong>: Toggle Mirror mode and the 3-2-1 countdown. With the countdown off, the photo is taken the moment you click.</li>
+          <li><strong>Shoot and save</strong>: Your result appears below the camera. Click &quot;Download PNG&quot; to save it to your device, or &quot;Retake&quot; to try again.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          In 4-cut mode the countdown repeats before every shot, and a small counter in the top-right corner shows which shot
+          you are on. Thumbnails of finished shots appear as you go, and once all four are taken they are automatically
+          combined into a single strip with &quot;TOOLPIKI PHOTO BOOTH&quot; printed at the bottom.
+        </p>
       </section>
 
       <section>
@@ -598,7 +617,45 @@ function SeoContent() {
           <li><strong>Mirror mode</strong>: Keeps the mirrored view you see saved as-is. Turn it off if your background has text.</li>
           <li><strong>3-2-1 countdown</strong>: Great for group shots so everyone has time to pose.</li>
           <li><strong>4-cut booth</strong>: Takes 4 shots 0.7 seconds apart and merges them into one vertical strip image.</li>
-          <li><strong>Lighting</strong>: Light from in front of your face makes filter effects look more vivid.</li>
+          <li><strong>Lighting</strong>: Light from in front of your face makes filter effects look more vivid. Sitting with a bright window behind you leaves your face in shadow, so face the window or place a lamp behind your monitor instead.</li>
+          <li><strong>Camera angle</strong>: Laptop webcams usually sit below eye level, which creates an unflattering upward angle. Stack a few books under your laptop so the lens is at or slightly above eye level.</li>
+          <li><strong>Distance and background</strong>: Sitting about an arm&apos;s length away keeps your face from looking distorted. If the room behind you is cluttered, try the Blur filter or sit in front of a plain wall.</li>
+          <li><strong>Clean the lens</strong>: Fingerprints and dust on a webcam lens make every photo look hazy. A quick wipe with a soft cloth helps a lot.</li>
+          <li><strong>Plan your four poses</strong>: The gap between strip shots is short, so deciding on four poses in advance keeps the sequence smooth.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔧 Allowing Camera Access and Troubleshooting
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          If the camera won&apos;t start, it is almost always a permission issue. Here is where to look in each browser
+          (menu names can vary slightly between versions):
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Chrome and Edge</strong>: Click the site information icon on the left side of the address bar, set Camera to &quot;Allow&quot;, then reload the page.</li>
+          <li><strong>Safari on Mac</strong>: Open Safari &gt; Settings &gt; Websites &gt; Camera and set this site to &quot;Allow&quot;.</li>
+          <li><strong>iPhone and iPad</strong>: Open the Settings app &gt; Safari &gt; Camera and choose &quot;Ask&quot; or &quot;Allow&quot;.</li>
+          <li><strong>Firefox</strong>: Click the camera icon in the address bar, remove the blocked permission, and try again.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          If the browser already allows it, check your operating system too. On Windows, go to Settings &gt; Privacy &amp;
+          security &gt; Camera; on macOS, go to System Settings &gt; Privacy &amp; Security &gt; Camera, and make sure your
+          browser is allowed. Another app such as a video call tool may also be holding the camera, so close it and click
+          &quot;Try Again&quot;. Finally, browsers only allow camera access on pages served over HTTPS.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎉 Ways to Use It
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>A photo strip at home</strong>: Make a classic four-frame strip with friends, family, or your partner without visiting a photo booth.</li>
+          <li><strong>Remote team or class keepsakes</strong>: Have everyone shoot with the same filter and frame color, then collect the strips for a matching set.</li>
+          <li><strong>Profile pictures</strong>: A Grayscale or Vintage single shot makes a quick, stylish avatar for chat apps and social profiles.</li>
+          <li><strong>Webcam check before a call</strong>: Confirm your camera works and your lighting and angle look right before joining a video meeting.</li>
         </ul>
       </section>
 
@@ -610,8 +667,12 @@ function SeoContent() {
             answer: 'No. The camera feed and captured photos are processed entirely in your browser. Nothing is uploaded or stored externally — only the file you choose to download stays on your device.',
           },
           {
-            question: 'I allowed camera access but the video doesn’t show up.',
-            answer: 'Another app (like a video call tool) may already be using your camera. Close that app or re-check camera permissions in your browser’s site settings, then click "Try Again".',
+            question: 'What format and resolution are the saved photos?',
+            answer: 'Photos are saved as PNG files at the same resolution your camera provides to the browser. A 4-cut strip is a tall image made of four same-sized photos plus padding and a caption area at the bottom.',
+          },
+          {
+            question: 'Does it work on my phone?',
+            answer: 'Yes, in any recent mobile browser that supports camera access (getUserMedia). It requests the front-facing camera for selfies; there is no option to switch to the rear camera.',
           },
           {
             question: 'How does the 4-cut booth combine photos into one image?',

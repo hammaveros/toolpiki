@@ -220,6 +220,38 @@ function SeoContent() {
           An essential <strong>accessibility</strong> tool for web designers, app developers, and graphic designers to ensure
           content is <strong>readable for everyone</strong>, regardless of color vision.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Unlike checkers that compare a handful of hex codes, this tool converts an <strong>entire finished image</strong>.
+          Colors that look distinct in a palette can still blend together in a real layout, where thin lines, small text,
+          and neighboring areas sit side by side. Those problems only show up when you look at the whole result, so the
+          original and the simulated version are displayed next to each other for a direct comparison.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use It
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Click the upload area and choose an image. PNG, JPG, WebP, and other formats your browser can open will work.</li>
+          <li>The <strong>Deuteranopia</strong> (green-blind) simulation is applied right away by default.</li>
+          <li>Pick Protanopia, Tritanopia, or Achromatopsia to re-render the same image for that type.</li>
+          <li>Compare the original on one side with the simulation on the other and check whether legends, status colors, and highlights are still distinguishable.</li>
+          <li>Click <strong>Download Simulated Image</strong> to save the result as a PNG and share it with your team.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖼️ When to Test With a Real Image
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Charts and dashboards</strong> — do bar or pie segments still match their legend, or do two series with similar brightness merge into one?</li>
+          <li><strong>Maps and heatmaps</strong> — does the low-to-high color scale still read in order, and do region borders stay visible?</li>
+          <li><strong>Infographics and slides</strong> — are color-coded groups and highlighted callouts still recognizable?</li>
+          <li><strong>UI screenshots</strong> — can error and success messages, on/off toggles, and the active tab be told apart without relying on hue?</li>
+          <li><strong>Product photos</strong> — can shoppers distinguish color variants, or do the options need written color names?</li>
+        </ul>
       </section>
 
       <section>
@@ -231,6 +263,39 @@ function SeoContent() {
           <li><strong className="text-gray-900 dark:text-white">Blue-Yellow</strong> — <strong>Tritanopia</strong>. Hard to tell blue/yellow apart. Less common than red-green</li>
           <li><strong className="text-gray-900 dark:text-white">Complete</strong> — <strong>Achromatopsia</strong>. No color perception at all, everything in grayscale. Very rare</li>
         </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          With protanopia, reds tend to look darker, so red text on a dark background can almost disappear. With
+          deuteranopia, brightness is mostly preserved, but red, orange, and green shift toward similar brownish-yellow
+          tones. Because the achromatopsia mode keeps only lightness, it also works as a quick test of whether your
+          design has enough contrast without any color at all.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Common Problems in Real Designs
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Most issues come from <strong>putting meaning into color alone</strong>. These patterns are common and easy to fix:
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Element</th>
+                <th className="text-left py-2 px-2">Problem</th>
+                <th className="text-left py-2 px-2">Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Form errors</td><td>Only the border turns red</td><td>Add an icon and an error message</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Status badges</td><td>Green = OK, red = down</td><td>Show a text label as well</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Line charts</td><td>Series differ only by color</td><td>Solid/dashed lines and marker shapes</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Price changes</td><td>Red and green arrows</td><td>Use up/down symbols plus the value</td></tr>
+              <tr><td className="py-1.5 px-2">Required fields</td><td>A red asterisk only</td><td>Write &quot;Required&quot; in text</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
@@ -242,6 +307,8 @@ function SeoContent() {
           <li>Use <strong>blue-orange</strong> instead of red-green for better distinction</li>
           <li>Add <strong>dashed lines or markers</strong> in charts and graphs</li>
           <li>Ensure contrast ratio of <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">4.5:1</code> minimum (WCAG)</li>
+          <li>Label data <strong>directly next to the lines or bars</strong> instead of relying on a separate color legend</li>
+          <li>Give each step of a map or heatmap scale a <strong>different lightness</strong> so the order survives even in grayscale</li>
         </ul>
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Accessibility check</p>
@@ -251,13 +318,21 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📏 Limitations of the Simulation
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>Each pixel&apos;s RGB value is multiplied by a fixed conversion matrix. This is a <strong>simplified model</strong>, so the output is an approximation rather than an exact reproduction of perception.</li>
+          <li>The modes represent complete loss of one cone type. People with milder <strong>anomalous trichromacy</strong> (weakened rather than missing cones) usually see something less extreme than the result.</li>
+          <li>Monitor calibration, screen brightness, and room lighting all change how colors appear, even for the same viewer.</li>
+          <li>Treat the result as a design review aid for spotting risky areas early. For important products, also gather feedback from real users with color vision deficiency.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
-          {
-            question: 'How common is color blindness?',
-            answer: 'About 8% of males (1 in 12) and 0.5% of females (1 in 200) worldwide have some form of color vision deficiency. Red-green color blindness is the most prevalent type.',
-          },
           {
             question: 'Can this simulator diagnose color blindness?',
             answer: 'No, this tool simulates how color-blind individuals see images. For diagnosis, please consult an eye doctor who can perform tests like the Ishihara color test.',
@@ -265,6 +340,18 @@ function SeoContent() {
           {
             question: 'Are my uploaded images safe?',
             answer: 'Yes, all image processing is done locally in your browser. No images are uploaded to any server, ensuring complete privacy.',
+          },
+          {
+            question: 'Which type should I check first?',
+            answer: 'Start with Protanopia and Deuteranopia. Red-green deficiencies account for the large majority of cases, so a design that works in both modes covers most users.',
+          },
+          {
+            question: 'What format is the downloaded file?',
+            answer: 'The result is saved as a PNG at the same pixel dimensions as the original, with the selected type in the file name (for example colorblind-deuteranopia.png). Even a JPG input is exported as PNG.',
+          },
+          {
+            question: 'Does it work with transparent PNGs?',
+            answer: 'Yes. Only the color values are converted and the alpha channel is left untouched, so logos and icons with transparent backgrounds stay transparent in the result.',
           },
         ]}
       />

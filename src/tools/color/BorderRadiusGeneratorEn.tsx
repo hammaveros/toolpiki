@@ -340,6 +340,74 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Start from a preset</strong>: Click None, Small (4), Medium (12), Large (24), Full (50), Pill (100), Drop, or Leaf to fill all four corner values at once.</li>
+          <li><strong>Pick a unit</strong>: Use the dropdown at the top right to switch between <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">px</code> and <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">%</code>. Inputs range from 0 to 150 in px mode and 0 to 50 in % mode.</li>
+          <li><strong>Link or unlink corners</strong>: With Link checked, changing any corner sets all four to the same value. Uncheck it to control top left, top right, bottom right, and bottom left independently.</li>
+          <li><strong>Adjust values</strong>: Type numbers into the fields at the corners of the dashed box, or drag the sliders below it. The dashed outline and the preview update immediately.</li>
+          <li><strong>Test at a realistic size</strong>: Change the preview width and height (50 to 300px) and the background color to see how the shape looks on a wide, short button versus a square avatar.</li>
+          <li><strong>Copy the code</strong>: Press the copy button in the CSS Code panel to grab a single <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">border-radius</code> declaration. The preview width, height, and color are only for testing and are not included in the output.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 How Rounded Corners Are Drawn
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Each border-radius value is the radius of a circle (or ellipse) that replaces the sharp corner. A value of 12px means the corner follows a quarter of a circle with a 12px radius.
+          Percentages work differently: the horizontal radius is measured against the element&apos;s width and the vertical radius against its height. On a rectangle, that produces two different radii, so a percentage value bends each corner into an elliptical curve rather than a circular one.
+          Pixel values keep the same curvature no matter how large the element becomes, which makes them more predictable for cards and buttons whose size changes with content or screen width.
+        </p>
+        <p className="text-sm leading-relaxed">
+          This also explains the common 9999px trick for pill shapes. When the radii would be larger than the sides they sit on, the browser scales every corner down by the same factor until they fit. The result is a radius equal to half of the shorter side, which gives perfectly round ends.
+          The Pill preset in this tool (100px) produces the same effect on any element that is 200px tall or shorter.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 Real-World Use Cases
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">UI Element</th>
+                <th className="text-left py-2 px-2">Typical Value</th>
+                <th className="text-left py-2 px-2">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Inputs, small buttons</td><td className="py-2 px-2">4 to 8px</td><td className="py-2 px-2">Softens hard edges while keeping a crisp, tidy look</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Cards, modals</td><td className="py-2 px-2">12 to 24px</td><td className="py-2 px-2">Larger surfaces usually look better with a slightly larger radius</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Tags, badges, chips</td><td className="py-2 px-2">9999px</td><td className="py-2 px-2">Pill shape with fully rounded ends</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Profile avatars</td><td className="py-2 px-2">50%</td><td className="py-2 px-2">Turns a square image into a circle</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Chat bubbles</td><td className="py-2 px-2">One corner at 0</td><td className="py-2 px-2">A single sharp corner hints at who is speaking (similar to the Drop preset)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          These are common conventions, not rules. Picking a small set of values that match your product&apos;s overall style and reusing them everywhere matters more for consistency than any single number.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Notes and Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Shorthand output</strong>: The generated code is automatically condensed to one, two, three, or four values depending on the pattern. Use the syntax table above to read the shortened form.</li>
+          <li><strong>One unit at a time</strong>: All four corners share the selected unit. If you need to mix px and % across corners, edit the copied code by hand.</li>
+          <li><strong>No slash syntax in the editor</strong>: Separate horizontal and vertical radii (the slash form) cannot be built here, so add them to your stylesheet manually if needed.</li>
+          <li><strong>Presets fill numbers only</strong>: Presets do not change the unit. Clicking Pill while in % mode sets every corner to 100%, which is above the 50 input limit, so check the unit first if the result looks off.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -354,6 +422,14 @@ function SeoContent() {
           {
             question: 'How do I create elliptical corners?',
             answer: 'Use a slash (/) in border-radius to specify different horizontal/vertical radii. For example, border-radius: 50% / 25%; creates elliptical corners.',
+          },
+          {
+            question: 'Why does an image inside a rounded container still show square corners?',
+            answer: 'border-radius only rounds the element\'s own background and border. To clip child content to the same shape, add overflow: hidden to the parent, or give the child image a matching radius.',
+          },
+          {
+            question: 'How do I use these values with Tailwind CSS?',
+            answer: 'Use the rounded utility classes. With the default config, rounded-md is 6px, rounded-lg is 8px, rounded-xl is 12px, and rounded-full is 9999px. If your value does not match a built-in class, use the arbitrary value syntax such as rounded-[10px].',
           },
         ]}
       />

@@ -364,6 +364,99 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 모드별 사용 방법
+        </h2>
+        <div className="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">타이머 (카운트다운)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>상단에서 <strong>타이머</strong> 모드를 선택합니다.</li>
+              <li>분(0~99)과 초(0~59)를 직접 입력하거나, 1·3·5·10·15·30분 빠른 설정 버튼을 누릅니다.</li>
+              <li><strong>시작</strong>을 누르면 남은 시간이 1초씩 줄어듭니다. 1시간이 넘는 설정은 시:분:초 형식으로 표시됩니다.</li>
+              <li>중간에 <strong>일시정지</strong>와 <strong>계속</strong>으로 멈췄다 이어갈 수 있고, <strong>초기화</strong>를 누르면 입력 화면으로 돌아갑니다.</li>
+              <li>0이 되면 짧은 알림음이 한 번 울리고 타이머가 멈춥니다.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">스톱워치 (카운트업)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li><strong>시작</strong>을 누르면 1/100초 단위로 경과 시간이 올라갑니다.</li>
+              <li>달리는 중에 <strong>랩</strong>을 누르면 그 순간의 누적 시간이 목록 맨 위에 기록됩니다.</li>
+              <li><strong>일시정지</strong> 후 다시 <strong>계속</strong>을 누르면 멈춘 시점부터 이어서 잽니다.</li>
+              <li>멈춘 상태에서만 <strong>초기화</strong> 버튼이 나타나며, 누르면 시간과 랩 기록이 모두 지워집니다.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">뽀모도로</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li><strong>시작</strong>을 누르면 25분 집중 시간이 시작됩니다. 현재 단계는 색으로 구분됩니다(집중: 빨강, 짧은 휴식: 초록, 긴 휴식: 파랑).</li>
+              <li>집중 시간이 끝나면 완료 횟수가 1 올라가고 바로 다음 단계가 이어서 진행됩니다.</li>
+              <li><strong>초기화</strong>를 누르면 단계와 완료 횟수가 처음 상태로 돌아갑니다.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔄 뽀모도로 한 사이클 흐름 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 완료한 집중 횟수가 4의 배수가 될 때마다 긴 휴식을 넣습니다. 처음부터 시작하면 흐름은 다음과 같습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">순서</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">단계</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">시간</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">누적 경과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1</td><td className="py-2 px-2">집중 1</td><td className="py-2 px-2">25분</td><td className="py-2 px-2">25분</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">2</td><td className="py-2 px-2">짧은 휴식</td><td className="py-2 px-2">5분</td><td className="py-2 px-2">30분</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">3~6</td><td className="py-2 px-2">집중 2·3 + 짧은 휴식</td><td className="py-2 px-2">각 25분 / 5분</td><td className="py-2 px-2">1시간 30분</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">7</td><td className="py-2 px-2">집중 4</td><td className="py-2 px-2">25분</td><td className="py-2 px-2">1시간 55분</td></tr>
+              <tr><td className="py-2 px-2">8</td><td className="py-2 px-2">긴 휴식</td><td className="py-2 px-2">15분</td><td className="py-2 px-2">2시간 10분</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          즉 한 사이클은 약 2시간 10분이고, 그중 순수 집중 시간은 100분입니다. 하루 목표를 &quot;뽀모도로 8회&quot;처럼 횟수로 잡으면 작업량을 가늠하기 쉽습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🏃 실제 활용 사례
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>요리</strong>: 라면 3분, 반숙 달걀 6~7분처럼 시간이 결과를 좌우하는 조리에 타이머를 맞춰 둡니다.</li>
+          <li><strong>발표 연습</strong>: 스톱워치로 전체 발표를 재면서 슬라이드가 넘어갈 때마다 랩을 눌러 어느 구간이 길어지는지 확인합니다.</li>
+          <li><strong>달리기·수영</strong>: 한 바퀴마다 랩을 눌러 누적 기록을 남기고, 이웃한 두 기록의 차이로 구간 페이스를 계산합니다.</li>
+          <li><strong>시험 대비</strong>: 실제 시험 시간에 맞춰 타이머를 설정하고 문제를 풀어 시간 배분 감각을 익힙니다.</li>
+          <li><strong>업무 견적</strong>: 반복되는 작업을 스톱워치로 몇 번 재 두면 다음 일정 산정의 근거가 됩니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 동작 특성과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>랩은 누적 시간</strong>: 랩 목록에 표시되는 값은 시작부터의 총 경과 시간입니다. 구간 기록이 필요하면 바로 아래 랩과의 차이를 계산하세요.</li>
+          <li><strong>스톱워치는 실제 시각 기준</strong>: 시작 시각과 현재 시각의 차이로 계산하므로, 탭을 잠시 벗어났다 돌아와도 경과 시간 자체는 정확하게 표시됩니다.</li>
+          <li><strong>타이머·뽀모도로는 1초 단위 감소 방식</strong>: 브라우저가 숨겨진 탭의 작업을 늦추면 남은 시간이 실제보다 천천히 줄어들 수 있습니다.</li>
+          <li><strong>뽀모도로 단계 전환은 무음</strong>: 알림음은 타이머 모드 종료 시에만 재생됩니다. 뽀모도로를 쓸 때는 화면을 가끔 확인하세요.</li>
+          <li><strong>최대 설정 시간</strong>: 타이머는 99분 59초까지 입력할 수 있습니다. 더 긴 시간은 나눠서 설정해야 합니다.</li>
+          <li><strong>저장되지 않음</strong>: 모든 시간과 기록은 브라우저 메모리에만 있으며, 새로고침하면 처음 상태로 돌아갑니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 효과적인 시간 관리 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -437,8 +530,8 @@ function SeoContent() {
             answer: '현재 버전은 표준 25/5/15분 사이클로 고정되어 있습니다. 표준 시간이 가장 널리 검증된 구성이며, 다른 길이를 원하면 일반 타이머 모드를 활용해 직접 설정할 수 있습니다.',
           },
           {
-            question: '백그라운드 탭에서 타이머가 부정확한 이유는?',
-            answer: '브라우저는 보이지 않는 탭의 setInterval 정확도를 줄여 배터리를 아낍니다. 정확한 마감이 필요한 작업은 화면에 탭을 켜둔 상태로 사용하는 것이 좋습니다.',
+            question: '타이머를 켜둔 채 다른 모드로 바꿔도 되나요?',
+            answer: '네, 모드 버튼은 보이는 화면만 바꿀 뿐이라 실행 중인 타이머·스톱워치·뽀모도로는 계속 진행됩니다. 예를 들어 뽀모도로를 돌리면서 스톱워치로 특정 작업 시간을 따로 잴 수 있습니다.',
           },
         ]}
       />

@@ -354,6 +354,41 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          상단의 <strong>숫자 추첨</strong>과 <strong>리스트 추첨</strong> 중 하나를 고른 뒤 아래 순서대로 진행하면 됩니다.
+          모드를 바꾸면 이전 추첨 기록은 초기화됩니다.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>숫자 추첨</strong>: 최소값과 최대값을 입력하고 뽑을 개수를 정합니다. 같은 숫자가 다시 나와도 되면 &quot;중복 허용&quot;을 체크합니다.</li>
+          <li><strong>빠른 설정</strong>: 로또(1~45, 6개), 1~100, 1~10 버튼을 누르면 범위와 개수가 한 번에 채워집니다.</li>
+          <li><strong>리스트 추첨</strong>: 이름이나 항목을 한 줄에 하나씩 붙여넣고 뽑을 개수를 입력합니다. 앞뒤 공백과 빈 줄은 자동으로 제외됩니다.</li>
+          <li><strong>추첨하기</strong>를 누르면 약 0.5초 뒤 결과가 표시되고, 가장 최근 결과는 파란 테두리로 강조됩니다.</li>
+          <li>이전 결과는 최대 10개까지 아래에 쌓이며, <strong>기록 삭제</strong> 버튼으로 한 번에 지울 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 무작위 추첨은 어떻게 이뤄지나
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 브라우저의 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">crypto.getRandomValues()</code>로
+          32비트 정수를 하나 받은 뒤 2의 32제곱으로 나눠 0 이상 1 미만의 값을 만듭니다. 이 값을 범위 크기에 곱해 정수로 내리는 방식으로 숫자를 고릅니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>중복 불허</strong>: 범위 안의 모든 숫자로 목록을 만든 다음 <strong>피셔-예이츠(Fisher-Yates) 셔플</strong>로 섞고 앞에서부터 필요한 개수만 가져옵니다. 결과는 보기 쉽게 오름차순으로 정렬됩니다.</li>
+          <li><strong>중복 허용</strong>: 매번 범위 전체에서 독립적으로 하나씩 뽑기 때문에 같은 숫자가 연달아 나올 수 있습니다. 결과는 뽑힌 순서 그대로 표시됩니다.</li>
+          <li><strong>리스트 추첨</strong>: 입력한 항목 전체를 같은 방식으로 섞은 뒤 앞에서부터 꺼냅니다. 정렬하지 않으므로 표시 순서 자체를 &quot;뽑힌 순서&quot;로 써도 됩니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          피셔-예이츠 셔플은 모든 배열 순서가 같은 확률로 나오는 표준 알고리즘이라, 앞쪽에 입력한 사람이 유리하거나 불리해지는 일이 없습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🔐 Math.random()과 뭐가 다른가
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -411,6 +446,21 @@ function SeoContent() {
           <li><strong>팀 순서</strong>: 팀원 이름을 리스트에 입력하고 발표 순서 결정</li>
           <li><strong>경품 추첨</strong>: 참가자 명단 입력 후 당첨자 수만큼 추첨</li>
           <li><strong>과제 배분</strong>: 과제 목록 입력 후 랜덤 배분</li>
+          <li><strong>발표·청소 당번</strong>: 리스트 추첨에서 개수를 전체 인원수로 넣으면 모든 사람이 한 번씩 등장하는 무작위 순서표가 됩니다</li>
+          <li><strong>주사위 대용</strong>: 1~6, 1개, 중복 허용으로 설정하면 주사위를 굴린 것과 같은 결과를 얻을 수 있습니다</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 사용 시 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>결과가 안 나올 때</strong> — 최소값이 최대값보다 크거나, 중복 불허 상태에서 추첨 개수가 범위보다 많으면(예: 1~10에서 11개) 버튼을 눌러도 결과가 생기지 않습니다. 입력값을 다시 확인하세요.</li>
+          <li><strong>소수점 입력</strong> — 숫자 칸은 정수로만 해석되며 소수점 이하는 버려집니다. 빈칸으로 두면 최소값은 1, 최대값은 100으로 처리됩니다.</li>
+          <li><strong>너무 넓은 범위</strong> — 중복 불허 모드는 범위 안의 숫자를 모두 목록으로 만든 뒤 섞기 때문에, 수백만 단위의 범위를 넣으면 브라우저가 느려질 수 있습니다.</li>
+          <li><strong>리스트의 중복 항목</strong> — 같은 이름을 두 줄 입력하면 별개의 항목으로 취급되어 당첨 확률이 두 배가 됩니다. 응모 횟수에 따라 가중치를 줄 때는 이 점을 활용할 수 있지만, 의도치 않은 중복은 미리 지워두세요.</li>
+          <li><strong>리스트 추첨 개수 초과</strong> — 입력한 항목보다 많은 개수를 넣으면 항목 수만큼만 뽑힙니다.</li>
         </ul>
       </section>
 
@@ -418,20 +468,16 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '랜덤 결과가 정말 무작위인가요?',
-            answer: 'crypto.getRandomValues() API를 사용하여 암호학적으로 안전한 진정한 난수를 생성합니다. Math.random()보다 예측 불가능하고 공정한 결과를 제공합니다.',
+            question: '숫자 결과는 왜 작은 수부터 정렬돼서 나오나요?',
+            answer: '중복 불허 모드에서는 로또 번호처럼 확인하기 쉽도록 뽑힌 숫자를 오름차순으로 정렬해 보여줍니다. 중복 허용 모드와 리스트 추첨은 정렬하지 않고 뽑힌 순서대로 표시합니다.',
           },
           {
-            question: '같은 숫자가 여러 번 나올 수 있나요?',
-            answer: '숫자 모드에서 "중복 허용" 옵션을 체크하면 같은 숫자가 여러 번 나올 수 있습니다. 체크하지 않으면 모든 숫자가 고유합니다.',
+            question: '이미 당첨된 사람을 빼고 다시 뽑으려면 어떻게 하나요?',
+            answer: '리스트 추첨은 한 번 누를 때마다 전체 목록에서 새로 뽑기 때문에 이전 당첨자가 다시 나올 수 있습니다. 당첨자 이름을 목록에서 지운 뒤 다시 추첨하거나, 처음부터 필요한 인원수만큼 한 번에 뽑으면 한 회차 안에서는 같은 사람이 두 번 뽑히지 않습니다.',
           },
           {
             question: '추첨 기록은 어디에 저장되나요?',
             answer: '추첨 기록은 브라우저 메모리에만 저장됩니다. 페이지를 새로고침하면 기록이 삭제되며, 서버에 전송되지 않습니다.',
-          },
-          {
-            question: '경품 추첨에 사용해도 공정한가요?',
-            answer: '난수 자체는 암호학적으로 안전한 방식이라 충분히 공정합니다. 다만 신뢰를 얻으려면 참가자 명단을 먼저 확정·공개하고, 추첨 과정을 화면 공유나 녹화로 남기는 것이 좋습니다.',
           },
           {
             question: '참가자 명단이 서버로 전송되나요?',

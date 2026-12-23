@@ -313,6 +313,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 연봉 계산기 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong className="text-gray-900 dark:text-white">연봉(세전) 입력</strong>: 계약서에 적힌 연간 총급여를 숫자로 입력합니다. 쉼표는 자동으로 붙습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">비과세 금액(연간) 입력</strong>: 식대처럼 비과세로 처리되는 금액이 있다면 1년치 합계를 넣습니다. 월 20만원이라면 240만원을 입력하면 됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">부양가족 수 선택</strong>: 본인을 포함한 인원을 1~11명 중에서 고릅니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">8~20세 자녀 수 선택</strong>: 자녀세액공제 대상 자녀 수를 0~7명 중에서 고릅니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">결과 확인</strong>: 입력과 동시에 월 실수령액, 항목별 공제 금액, 연 실수령액과 연 공제 합계가 바로 갱신됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 2026년 4대보험 요율
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -400,6 +413,84 @@ function SeoContent() {
         <p className="text-xs text-gray-500 mt-2">※ 위 금액은 2026년 4대보험 요율 + 간이세액 기준 추정치이며, 정확한 금액은 위 계산기를 이용하세요.</p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧾 공제 항목은 이렇게 계산됩니다
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 계산기는 세전 연봉을 12로 나눈 월 급여에서, 월 비과세 금액을 뺀 <strong>월 과세 급여</strong>를 기준으로 각 항목을 계산합니다. 모든 금액은 근로자 본인이 부담하는 몫만 보여줍니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong className="text-gray-900 dark:text-white">국민연금</strong>: 월 과세 급여에 4.75%를 곱합니다. 다만 기준소득월액 하한(40만원)과 상한(637만원)이 적용되어, 월 과세 급여가 637만원을 넘어도 보험료는 상한 기준에서 더 늘지 않습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">건강보험</strong>: 월 과세 급여에 3.595%를 곱합니다. 이 계산기에서는 별도 상한을 두지 않습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">장기요양보험</strong>: 급여가 아니라 <strong>건강보험료</strong>에 13.14%를 곱해 계산합니다. 그래서 건강보험료가 오르면 함께 오릅니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">고용보험</strong>: 월 과세 급여에 0.9%를 곱합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">소득세</strong>: 연간 과세 급여에서 부양가족 1인당 150만원을 뺀 금액에 6%~45% 누진세율을 적용하고, 자녀세액공제를 차감한 뒤 12로 나눠 월 금액을 구합니다. 실제 간이세액표를 단순화한 근사치입니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">지방소득세</strong>: 위에서 구한 소득세의 10%입니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 계산 흐름 예시 (연봉 3,600만원)
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          연봉 3,600만원, 비과세 0원인 경우 4대보험이 어떻게 나오는지 단계별로 따라가 보면 다음과 같습니다. (원 단위 반올림)
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">단계</th>
+                <th className="text-left py-2 px-2">계산식</th>
+                <th className="text-left py-2 px-2">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">월 급여</td><td className="font-mono">36,000,000 ÷ 12</td><td className="font-mono">3,000,000원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">국민연금</td><td className="font-mono">3,000,000 × 4.75%</td><td className="font-mono">142,500원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">건강보험</td><td className="font-mono">3,000,000 × 3.595%</td><td className="font-mono">107,850원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">장기요양보험</td><td className="font-mono">107,850 × 13.14%</td><td className="font-mono">14,171원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">고용보험</td><td className="font-mono">3,000,000 × 0.9%</td><td className="font-mono">27,000원</td></tr>
+              <tr><td className="py-2 px-2 font-medium">4대보험 합계</td><td className="font-mono">위 4개 항목 합산</td><td className="font-mono">291,521원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          여기에 소득세와 지방소득세를 더한 값이 공제 합계가 되고, 월 급여에서 공제 합계를 뺀 금액이 월 실수령액입니다. 소득세는 부양가족 수와 자녀 수에 따라 달라지므로 위 계산기에 직접 입력해 확인하는 것이 가장 빠릅니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📈 같은 연봉인데 실수령액이 다른 이유
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong className="text-gray-900 dark:text-white">비과세 금액</strong>: 비과세 금액은 4대보험과 소득세 계산 기준에서 빠지기 때문에, 같은 연봉이라도 비과세가 클수록 공제액이 줄어듭니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">부양가족 수</strong>: 부양가족이 늘수록 과세표준이 줄어 소득세와 지방소득세가 낮아집니다. 4대보험료에는 영향이 없습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">자녀 수</strong>: 8~20세 자녀가 있으면 계산된 세액에서 자녀세액공제가 차감됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">연봉 구간</strong>: 소득세는 누진세율 구조라 연봉이 오를수록 공제 비율도 함께 커집니다. 반대로 국민연금은 상한이 있어 고연봉 구간에서는 비중이 줄어듭니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">급여 지급 방식</strong>: 상여금을 특정 달에 몰아서 받거나 연봉에 퇴직금이 포함된 계약이라면, 매달 받는 금액이 계산 결과와 다르게 보일 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 계산 결과를 볼 때 주의할 점
+        </h2>
+        <div className="rounded-lg bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-100 dark:border-yellow-900 p-4 text-sm leading-relaxed space-y-2">
+          <p className="text-yellow-900 dark:text-yellow-200">
+            이 계산기의 결과는 <strong>참고용 추정치</strong>입니다. 소득세는 국세청 간이세액표를 그대로 옮긴 것이 아니라 누진세율로 단순화한 근사 계산이므로, 실제 급여명세서의 원천징수 금액과 차이가 날 수 있습니다.
+          </p>
+          <p className="text-yellow-900 dark:text-yellow-200">
+            4대보험 요율과 국민연금 기준소득월액 상하한은 매년(또는 매년 7월) 조정되며, 회사의 보험료 정산 시점이나 원천징수 비율 선택에 따라서도 월 공제액이 달라집니다. 정확한 금액은 회사 급여 담당자나 급여명세서로 확인하세요.
+          </p>
+          <p className="text-yellow-900 dark:text-yellow-200">
+            또한 연말정산 결과(환급 또는 추가 납부)는 이 계산에 포함되지 않습니다. 신용카드 사용액, 의료비, 교육비 등 개인별 공제는 연말정산에서 별도로 반영됩니다.
+          </p>
+        </div>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -414,6 +505,14 @@ function SeoContent() {
           {
             question: '부양가족 수에는 누가 포함되나요?',
             answer: '본인, 배우자, 직계존속(부모님), 직계비속(자녀), 형제자매 중 연 소득 100만원 이하인 사람이 포함됩니다. 부양가족이 많을수록 소득세가 줄어듭니다.',
+          },
+          {
+            question: '상여금이나 성과급이 있으면 어떻게 입력하나요?',
+            answer: '상여금을 포함한 연간 총액을 연봉에 입력하면 됩니다. 다만 이 계산기는 연봉을 12개월로 균등하게 나눠 계산하므로, 상여금이 특정 달에 지급되는 경우 실제 월별 수령액과는 차이가 있습니다.',
+          },
+          {
+            question: '회사가 내는 4대보험료도 포함되나요?',
+            answer: '아니요. 결과에 표시되는 4대보험료는 근로자 본인 부담분만 계산한 금액입니다. 회사가 별도로 부담하는 사업주 몫은 실수령액에 영향을 주지 않으므로 계산에 넣지 않습니다.',
           },
         ]}
       />

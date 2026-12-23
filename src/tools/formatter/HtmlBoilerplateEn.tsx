@@ -318,6 +318,92 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Enter a page <strong>title</strong> and <strong>description</strong> under Basic Settings. They are written straight into the {'<title>'} element and the description meta tag.</li>
+          <li>Pick a <strong>language</strong> (English, Korean, Japanese, Chinese, Spanish, French, or German). It becomes the {'<html lang="...">'} attribute. The charset is always UTF-8.</li>
+          <li>Under <strong>Options</strong>, tick only what you need: Viewport, Favicon links, Open Graph, Twitter Card, and Google Analytics.</li>
+          <li>Under <strong>Libraries</strong>, choose a CSS option (Tailwind, Bootstrap 5, or CSS Reset) and a JavaScript option (jQuery or Alpine.js).</li>
+          <li>Review the <strong>Generated HTML</strong> panel, click the copy button, and save the result as index.html or paste it into your project.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          The output updates instantly every time you change a setting, so toggling options one at a time is also a quick way to see exactly which tags each feature adds.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Understanding the Generated Structure
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The output is split into two parts. The {'<head>'} holds information read by browsers, search engines, and social platforms, while the {'<body>'} holds visible content and scripts.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Tag</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<!DOCTYPE html>'}</td>
+                <td className="px-3 py-2">Tells the browser to render in standards mode. Without it, pages may fall back to quirks mode.</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<meta charset>'}</td>
+                <td className="px-3 py-2">Declares the character encoding. It should appear early in the {'<head>'} to avoid garbled text.</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<meta name="viewport">'}</td>
+                <td className="px-3 py-2">Makes mobile browsers use the device width instead of shrinking a desktop-sized layout.</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<link rel="icon">'}</td>
+                <td className="px-3 py-2">Points to the browser tab icon (favicon.ico) and the iOS home screen icon (apple-touch-icon.png).</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">og:* / twitter:*</td>
+                <td className="px-3 py-2">Title, description, and image used for link preview cards when the page is shared.</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono text-xs">{'<script>'}</td>
+                <td className="px-3 py-2">jQuery, Alpine.js, Bootstrap JS, and Analytics are placed at the end of the {'<body>'} so they do not block the first render.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Common Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Quick prototypes</strong> — Spin up a single HTML file with Tailwind or Bootstrap from a CDN and start sketching a layout right away.</li>
+          <li><strong>Landing and event pages</strong> — Enable Open Graph and Twitter Card to prepare sharing meta tags in one step.</li>
+          <li><strong>Learning HTML</strong> — Turn options on and off to see how a standard document is structured and what each meta tag does.</li>
+          <li><strong>Multilingual pages</strong> — Set the correct lang attribute for content written in one of the seven supported languages.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ What to Check After Copying
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>og:url, og:image, and twitter:image use <strong>example.com placeholder URLs</strong>. Replace them with your real domain and image paths.</li>
+          <li>The Google Analytics ID <strong>G-XXXXXXXXXX</strong> is a placeholder. No data will be collected until you swap in your own measurement ID.</li>
+          <li>The favicon links assume /favicon.ico and /apple-touch-icon.png exist at your site root, so you need to provide those files.</li>
+          <li>Double quotes (&quot;) in the title or description can break the attribute value. Replace them with &amp;quot; if needed.</li>
+          <li>The Alpine.js script uses a 3.x.x version range. Pin an exact version for production so updates cannot change behavior unexpectedly.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
         <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Pro Tip</p>
         <p className="text-blue-800 dark:text-blue-300">
@@ -340,6 +426,14 @@ function SeoContent() {
           {
             question: 'Where should I put Google Analytics code?',
             answer: 'Traditionally placed before </body>, but Google recommends placing it in <head>. This tool generates it just before the closing body tag; adjust manually if needed.',
+          },
+          {
+            question: 'Do I need to add Bootstrap JavaScript separately?',
+            answer: 'No. When you select Bootstrap 5, the CSS link is added to the head and bootstrap.bundle.min.js is added near the end of the body automatically. The bundle build already includes Popper for dropdowns and tooltips.',
+          },
+          {
+            question: 'Why does the lang attribute matter?',
+            answer: 'Screen readers use it to choose the right pronunciation rules, and browsers and search engines use it to detect the page language for translation prompts and indexing. Setting it is also an accessibility best practice.',
           },
         ]}
       />

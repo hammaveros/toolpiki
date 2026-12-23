@@ -168,6 +168,49 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>생성 개수 입력</strong>: 한 번에 1개부터 최대 100개까지 지정할 수 있습니다. 범위를 벗어난 값은 자동으로 1~100 사이로 맞춰집니다.</li>
+          <li><strong>형식 선택</strong>: 기본(소문자 + 하이픈), 대문자, 하이픈 제거 중 하나를 고릅니다. 형식은 생성 시점에 적용되므로, 바꾼 뒤에는 다시 생성 버튼을 눌러야 합니다.</li>
+          <li><strong>UUID 생성 클릭</strong>: 버튼을 누를 때마다 새로운 목록으로 교체됩니다. 이전 결과는 저장되지 않으니 필요한 값은 먼저 복사해 두세요.</li>
+          <li><strong>복사</strong>: 각 줄 오른쪽 복사 버튼으로 하나씩 복사하거나, 2개 이상 생성했다면 전체 복사 버튼으로 줄바꿈 구분된 목록을 한 번에 가져올 수 있습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          생성은 모두 브라우저 안에서 이뤄지며, 만들어진 값이 서버로 전송되지 않습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧾 출력 형식 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          같은 UUID라도 형식 옵션에 따라 다음처럼 표기가 달라집니다. 값 자체의 의미는 동일합니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">형식</th>
+                <th className="text-left py-2 px-2">예시</th>
+                <th className="text-left py-2 px-2">길이</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">기본</td><td className="font-mono">3f2b8c1e-9d4a-4e7b-a1c2-5f6e7d8c9b0a</td><td>36자</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">대문자</td><td className="font-mono">3F2B8C1E-9D4A-4E7B-A1C2-5F6E7D8C9B0A</td><td>36자</td></tr>
+              <tr><td className="py-2 px-2 font-medium">하이픈 제거</td><td className="font-mono">3f2b8c1e9d4a4e7ba1c25f6e7d8c9b0a</td><td>32자</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          기본 형식은 8-4-4-4-12 자리로 끊긴 16진수 32자에 하이픈 4개가 더해진 구조입니다. 대부분의 언어와 데이터베이스는 기본 형식을 표준으로 받아들이며, 하이픈 없는 32자 형식은 파일명이나 길이 제한이 있는 필드에 넣을 때 주로 씁니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 UUID 버전 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -198,6 +241,19 @@ function SeoContent() {
           <li><strong>대문자/소문자</strong>: 스펙상 대소문자 구분 없음, 일관성 유지 권장</li>
           <li><strong>하이픈 제거</strong>: 32자 연속 문자열이 필요할 때 사용</li>
           <li><strong>URL 안전</strong>: UUID는 URL에 안전하게 포함 가능</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 실제 활용 사례
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>테스트 데이터 준비</strong>: 시드 데이터나 목(mock) 응답을 만들 때 ID 컬럼에 넣을 값을 여러 개 한 번에 뽑아 전체 복사로 붙여 넣습니다.</li>
+          <li><strong>설정 파일의 고유 키</strong>: 플러그인 ID, 프로젝트 식별자, 기기 등록 키처럼 한 번 정하면 바꾸지 않는 값을 수동으로 지정할 때 유용합니다.</li>
+          <li><strong>요청 추적 ID</strong>: API 호출이나 메시지 큐 이벤트에 상관관계 ID를 붙이면 여러 서비스의 로그를 하나의 요청 단위로 묶어 볼 수 있습니다.</li>
+          <li><strong>업로드 파일명 충돌 방지</strong>: 사용자가 올린 파일을 원래 이름 대신 하이픈 제거 UUID로 저장하면 같은 이름 덮어쓰기 문제가 사라집니다.</li>
+          <li><strong>멱등성 키</strong>: 결제나 주문 API에서 같은 요청이 두 번 처리되지 않도록 요청마다 고유한 키를 붙이는 용도로 쓰입니다.</li>
         </ul>
       </section>
 
@@ -268,12 +324,12 @@ function SeoContent() {
             answer: 'UUID v4의 충돌 확률은 2^122분의 1로, 1초에 10억 개씩 85년간 생성해야 50% 확률입니다. 실질적으로 중복은 발생하지 않습니다.',
           },
           {
-            question: 'GUID와 UUID의 차이는 뭔가요?',
-            answer: 'GUID(Globally Unique Identifier)는 Microsoft의 용어로, UUID와 동일한 개념입니다. 형식과 생성 방식이 같습니다.',
+            question: 'UUID v4인지 어떻게 구분하나요?',
+            answer: 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx 형식에서 세 번째 묶음의 첫 글자가 버전을 나타냅니다. 4면 v4이고, 네 번째 묶음의 첫 글자 y는 8, 9, a, b 중 하나입니다.',
           },
           {
-            question: 'UUID 형식은 어떻게 되나요?',
-            answer: 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx 형식입니다. 4는 버전(v4)을 나타내고, y는 8, 9, a, b 중 하나입니다.',
+            question: '이 도구로 v1이나 v7 UUID도 만들 수 있나요?',
+            answer: '아니요. 이 도구는 브라우저의 crypto.randomUUID()를 사용하므로 v4만 생성합니다. 시간순 정렬이 필요한 v7은 사용하는 언어나 데이터베이스의 라이브러리로 생성해야 합니다.',
           },
           {
             question: 'DB 기본키로 UUID를 쓰면 성능이 나빠지지 않나요?',

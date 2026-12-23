@@ -375,11 +375,84 @@ function SeoContent() {
       </section>
 
       <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🛠️ How to use it</h2>
+        <p className="text-sm leading-relaxed mb-2"><strong className="text-gray-900 dark:text-white">Raw decode</strong></p>
+        <ol className="text-sm space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400 mb-4">
+          <li>Paste the binary as a hex or Base64 string. Hex may be separated by spaces, colons, or commas; Base64 may be URL-safe (- and _) and may omit the = padding.</li>
+          <li>Leave the input format on &quot;Auto detect&quot; in most cases. Input made only of hex digits with an even length is treated as hex; anything else is treated as Base64.</li>
+          <li>The field list appears as you type. Each card shows the field number, the wire type, and every plausible interpretation of the value.</li>
+          <li>Values that parse as a nested message expand into an indented sub-list, so you can judge whether the inferred structure makes sense.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mb-2"><strong className="text-gray-900 dark:text-white">Schema based</strong></p>
+        <ol className="text-sm space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li>Paste your .proto text. Every message type it defines, including nested types, is listed automatically.</li>
+          <li>Choose the message type and the direction (decode or encode).</li>
+          <li>Decode turns binary into pretty-printed JSON; encode turns JSON into Hex or Base64 output.</li>
+          <li>Use the copy button to drop the result into a test, a fixture file, or a request body.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔍 Walking through the example bytes</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The &quot;Load example&quot; hex <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">0a05416c696365107b1a076140782e636f6d</code> is
+          a Person message with name=&quot;Alice&quot;, id=123, and emails=[&quot;a@x.com&quot;]. Split into pieces, it reads like this:
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Bytes</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Meaning</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-600 dark:text-gray-400">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">0a</td>
+                <td className="px-3 py-2">Tag: field 1, wire type 2 (1 × 8 + 2 = 10)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">05 416c696365</td>
+                <td className="px-3 py-2">Length 5 bytes, content &quot;Alice&quot;</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">10 7b</td>
+                <td className="px-3 py-2">Tag: field 2, wire type 0 (varint) / value 0x7b = 123</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono">1a 07 6140782e636f6d</td>
+                <td className="px-3 py-2">Tag: field 3, wire type 2 / length 7 bytes, content &quot;a@x.com&quot;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Notice that none of the 18 bytes contain a field name. Only numbers travel over the wire, which keeps messages small, but the receiver needs the .proto to know that field 1 means &quot;name&quot;.
+          Each tag equals (field number × 8) + wire type. A varint stores 7 bits of the value per byte and uses the top bit as a &quot;more bytes follow&quot; flag.
+          The sint types store negative numbers compactly with zigzag encoding, which is why Raw decode adds a zigzag reading next to the unsigned one whenever that reading would be negative.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">💼 Typical use cases</h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">Debugging gRPC</strong> — check whether message bytes captured by a proxy or written to a log contain the values you expect.</li>
+          <li><strong className="text-gray-900 dark:text-white">Inspecting caches and queues</strong> — pull a protobuf-serialized value out of Redis, Kafka, or similar storage as hex/Base64 and see what is inside.</li>
+          <li><strong className="text-gray-900 dark:text-white">Building test fixtures</strong> — encode JSON into real binary with the schema mode and use it in unit tests or mock server responses.</li>
+          <li><strong className="text-gray-900 dark:text-white">Checking schema compatibility</strong> — after adding or removing fields, see how older binary data reads against the new .proto.</li>
+        </ul>
+      </section>
+
+      <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ Good to know</h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
           <li><strong className="text-gray-900 dark:text-white">It is not encryption.</strong> Like Base64, it is just an encoding — anyone with the bytes can read the structure. Sensitive data needs separate encryption.</li>
           <li><strong className="text-gray-900 dark:text-white">proto2 vs proto3</strong> differ in default handling and optional semantics. This tool parses both syntaxes via protobufjs.</li>
           <li><strong className="text-gray-900 dark:text-white">64-bit integers</strong> are emitted as strings to avoid JavaScript number precision loss for int64/uint64.</li>
+          <li><strong className="text-gray-900 dark:text-white">Raw results are guesses.</strong> The same bytes can be valid as a string, raw bytes, and a nested message at once, and packed repeated fields may show up as bytes or as a misleading nested message. Negative int32/int64 values take 10 bytes as a varint, so they appear as very large unsigned numbers.</li>
+          <li><strong className="text-gray-900 dark:text-white">Groups are not supported.</strong> Data containing the deprecated proto2 group wire types (3 and 4) is reported as an error.</li>
+          <li><strong className="text-gray-900 dark:text-white">Imports must be inlined.</strong> Only the text you paste is parsed, so if your schema imports types from other files, paste those definitions too.</li>
+          <li><strong className="text-gray-900 dark:text-white">Auto detect can misfire.</strong> A short Base64 string such as &quot;abcd&quot; that happens to contain only hex digits and has an even length is read as hex. If the output looks wrong, set the input format explicitly.</li>
         </ul>
       </section>
 
@@ -390,6 +463,7 @@ function SeoContent() {
           { question: 'Can I decode without a .proto file?', answer: 'Use Raw decode mode to infer field numbers, wire types, and values without a schema. However, field names are not stored in the binary, so they cannot be recovered, and accurate type interpretation requires the .proto.' },
           { question: 'Can I paste a raw gRPC request body?', answer: 'gRPC prefixes each message with 5 bytes (a 1-byte compression flag plus a 4-byte length). Strip that prefix and paste only the message bytes for accurate parsing; with the prefix attached, the first field will look corrupted.' },
           { question: 'Is my data sent to a server?', answer: 'No. Parsing and conversion happen entirely in your browser. Your .proto and binary data never leave your device.' },
+          { question: 'Why does decoded JSON show 0 or empty strings for fields that were never set?', answer: 'Schema-based decoding is configured to include default values in the JSON. In proto3, ordinary fields without the optional keyword do not write default values (0, empty string, false) to the wire at all, so an unset field and a field explicitly set to its default look identical. Enums are shown by name, and bytes fields are shown as Base64 strings.' },
         ]}
       />
     </div>

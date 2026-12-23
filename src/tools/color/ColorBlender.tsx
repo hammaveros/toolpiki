@@ -268,6 +268,68 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>색상 1</strong>과 <strong>색상 2</strong>를 정합니다. 색상 선택기로 고르거나, 옆 입력칸에 <code className="px-1 rounded bg-gray-100 dark:bg-gray-800">#3B82F6</code>처럼 6자리 HEX 코드를 직접 붙여넣으면 됩니다.</li>
+          <li>방향을 바꾸고 싶다면 <strong>↔ 색상 교체</strong> 버튼을 눌러 시작색과 끝색을 맞바꿉니다. 결과 목록과 CSS 변수 순서도 함께 뒤집힙니다.</li>
+          <li><strong>단계</strong> 칸에 1~20 사이 숫자를 입력합니다. 이 숫자는 두 색 사이에 끼워 넣을 중간색 개수이고, 결과에는 양 끝 색까지 포함되어 단계 수 + 2개의 색이 나옵니다.</li>
+          <li><strong>중간색</strong> 카드에서 두 색의 정확한 50% 지점 색을 확인하고 복사 버튼으로 가져옵니다.</li>
+          <li><strong>블렌딩 결과</strong>의 그라데이션 막대에서 원하는 칸을 클릭하면 해당 HEX 코드가 클립보드에 복사됩니다. 전체가 필요하면 <strong>모두 복사</strong>로 쉼표로 구분된 목록을 받을 수 있습니다.</li>
+          <li><strong>CSS 변수</strong> 영역의 <code className="px-1 rounded bg-gray-100 dark:bg-gray-800">--blend-0</code>부터 시작하는 선언을 복사해 스타일시트에 붙여넣으면 바로 쓸 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔬 계산 원리: RGB 선형 보간
+        </h2>
+        <p className="text-sm leading-relaxed">
+          이 도구는 위 비교표 중 <strong>RGB 선형 보간</strong> 방식으로 계산합니다. 각 색을 빨강(R), 초록(G), 파랑(B) 세 채널의 0~255 값으로 나눈 뒤,
+          비율 t에 대해 <strong>결과 = 시작값 + (끝값 − 시작값) × t</strong>를 채널마다 적용하고 소수점은 반올림해 다시 HEX로 바꿉니다.
+          t는 0부터 1까지 (단계 수 + 1)등분한 값이라 모든 색 사이 간격이 일정합니다.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          예를 들어 기본값인 <strong>#3B82F6</strong>(R 59, G 130, B 246)과 <strong>#EF4444</strong>(R 239, G 68, B 68)의 중간색은
+          R (59+239)/2 = 149, G (130+68)/2 = 99, B (246+68)/2 = 157이 되어 <strong>#95639D</strong>가 됩니다.
+          파랑과 빨강 사이에 보라 계열이 나오지만 양 끝보다 채도가 낮아 보이는데, 이것이 RGB 보간의 전형적인 특징입니다.
+        </p>
+        <div className="overflow-x-auto text-sm mt-4">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">단계 입력</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">결과 색 개수</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">색 사이 간격(t)</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">어울리는 용도</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">1</td><td className="py-2 px-2">3개</td><td className="py-2 px-2">50%</td><td className="py-2 px-2">두 색의 중간 한 가지만 필요할 때</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">3</td><td className="py-2 px-2">5개</td><td className="py-2 px-2">25%</td><td className="py-2 px-2">버튼 상태색, 간단한 강조 단계</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">5 (기본)</td><td className="py-2 px-2">7개</td><td className="py-2 px-2">약 16.7%</td><td className="py-2 px-2">차트 범례, 그라데이션 stop</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">9</td><td className="py-2 px-2">11개</td><td className="py-2 px-2">10%</td><td className="py-2 px-2">50~950 형태의 톤 스케일 초안</td></tr>
+              <tr><td className="py-2 px-2">20 (최대)</td><td className="py-2 px-2">22개</td><td className="py-2 px-2">약 4.8%</td><td className="py-2 px-2">아주 촘촘한 단계가 필요한 경우</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>보간 방식은 RGB 하나</strong>입니다. 비교표의 HSL·LAB·HCL 보간은 개념 설명용이며, 이 도구에서 선택할 수는 없습니다. 보색끼리 섞어 중간이 탁해진다면 두 색 사이에 원하는 중간색을 직접 정해 두 구간으로 나눠 블렌딩하는 방법을 쓸 수 있습니다.</li>
+          <li><strong>6자리 HEX만 인식</strong>합니다. #FFF 같은 3자리 축약형, 투명도가 포함된 8자리 HEX, rgb() 표기는 해석되지 않으며, 인식되지 않는 값은 검정(#000000)으로 계산됩니다. 결과가 갑자기 검정 쪽으로 쏠린다면 입력값을 먼저 확인하세요.</li>
+          <li><strong>투명도(알파)는 다루지 않습니다.</strong> 반투명 레이어를 겹친 결과를 흉내 내야 한다면 배경색과 전경색을 직접 넣고 비율에 맞는 단계를 골라 근사하는 방식으로 활용할 수 있습니다.</li>
+          <li>RGB 값은 정수로 반올림되므로, 두 색이 아주 비슷하고 단계가 많으면 <strong>인접한 칸이 같은 HEX 코드</strong>로 나올 수 있습니다.</li>
+          <li>결과 색이 화면에서 어떻게 보이는지는 모니터와 색 프로필에 따라 다를 수 있습니다. 인쇄물에 쓸 색이라면 실제 출력물로 한 번 더 확인하는 것이 안전합니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -286,6 +348,10 @@ function SeoContent() {
           {
             question: '같은 두 색인데 결과가 매번 다른가요?',
             answer: '아닙니다. 블렌딩은 결정론적이라 입력과 단계가 같으면 항상 동일한 출력이 나옵니다. 결과가 다르게 보인다면 모니터 캘리브레이션이나 다크/라이트 모드 차이일 가능성이 큽니다.',
+          },
+          {
+            question: '입력한 색이 서버로 전송되나요?',
+            answer: '아니요. 색상 계산은 모두 브라우저 안에서 이뤄지며, 입력한 HEX 값을 따로 저장하거나 전송하지 않습니다. 페이지를 새로고침하면 기본 색상으로 돌아갑니다.',
           },
         ]}
       />

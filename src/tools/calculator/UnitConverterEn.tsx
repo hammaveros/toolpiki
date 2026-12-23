@@ -272,13 +272,81 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Pick a category at the top: <strong>Length, Weight, Temperature, Area, Volume, or Data</strong>. Switching categories preselects the first two units in that list.</li>
+          <li>Type a number into <strong>Value to convert</strong> and choose the unit it is currently in from the dropdown below it.</li>
+          <li>Choose the target unit on the right. The <strong>Result</strong> field updates instantly as you type; there is no convert button to press.</li>
+          <li>Click the <strong>↔ button</strong> to swap the source and target units and check the conversion in the opposite direction.</li>
+          <li>Use the <strong>Quick Conversion</strong> panel to see the same value expressed in every other unit of the category at once, rounded to four significant digits.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📏 Metric vs. Imperial: How the Systems Differ
+        </h2>
+        <p className="text-sm leading-relaxed">
+          The <strong>metric system (SI)</strong> is built on powers of ten, so moving from millimeters to centimeters to meters to kilometers is just a matter of shifting the decimal point.
+          The <strong>US customary and imperial systems</strong> use irregular steps instead: 12 inches make a foot, 3 feet make a yard, 1,760 yards make a mile, and 16 ounces make a pound.
+          Since the 1959 international agreement, these units have been defined in metric terms, which is why 1 inch is exactly 2.54 cm, 1 mile is exactly 1,609.344 m, and 1 pound is exactly 0.45359237 kg.
+          That fixed relationship means conversions between the two systems are precise rather than approximate, and the factors used here follow those definitions.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ Everyday Conversion Examples
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Situation</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Conversion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Height of 6 ft</td><td className="py-2 px-2 font-mono">182.88 cm</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Half / full marathon</td><td className="py-2 px-2 font-mono">about 13.1 mi / about 26.2 mi</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Body weight 70 kg</td><td className="py-2 px-2 font-mono">about 154.3 lb</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1 pound</td><td className="py-2 px-2 font-mono">16 oz (about 453.6 g)</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1,000 sq ft apartment</td><td className="py-2 px-2 font-mono">about 92.9 m²</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1 acre / 1 hectare</td><td className="py-2 px-2 font-mono">43,560 sq ft / 10,000 m² (about 2.47 ac)</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1 US fluid ounce</td><td className="py-2 px-2 font-mono">about 29.57 ml</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Oven at 350°F</td><td className="py-2 px-2 font-mono">about 176.7°C</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Water freezes / boils</td><td className="py-2 px-2 font-mono">0°C = 32°F = 273.15 K / 100°C = 212°F</td></tr>
+              <tr><td className="py-2 px-2">100 Mbit internet plan</td><td className="py-2 px-2 font-mono">12.5 MB per second</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Unit Conversion Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Cooking</strong>: Cup, tablespoon, milliliter conversions (1 cup = 240ml)</li>
+          <li><strong>Cooking</strong>: Cup, fluid ounce, and milliliter conversions (1 cup = 240ml)</li>
           <li><strong>Fitness</strong>: Miles to kilometers for running (5K = 3.1 miles)</li>
           <li><strong>Travel</strong>: Celsius to Fahrenheit for weather (20°C = 68°F)</li>
           <li><strong>Storage</strong>: GB/TB for drives (1TB = 1,024GB binary)</li>
+          <li><strong>Shipping</strong>: Turn package weights listed in pounds and ounces into kilograms and grams when comparing international carriers.</li>
+          <li><strong>Home projects</strong>: Convert room measurements between square feet and square meters when reading floor plans from another country.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Watch Out For
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Gallons, quarts, and pints are US liquid measures.</strong> One US gallon is about 3.785 L, while a UK imperial gallon is about 4.546 L, roughly 20% larger.</li>
+          <li><strong>The cup is set to 240 ml.</strong> This matches the US nutrition-label cup; a traditional US customary cup (8 fl oz) is about 236.6 ml, and metric cups used in Australia and elsewhere are 250 ml. Check which cup your recipe assumes.</li>
+          <li><strong>Ounces and fluid ounces are different things.</strong> The ounce (oz) under Weight measures mass, while the fluid ounce (fl oz) under Volume measures space. They only line up for water-like liquids, and even then not exactly.</li>
+          <li><strong>Bits and bytes differ by a factor of eight.</strong> Internet speeds are usually quoted in megabits per second, while file sizes are shown in megabytes, so convert before estimating download times.</li>
+          <li><strong>Temperature scales have different zero points.</strong> They are not simple multiples of each other; Celsius and Fahrenheit happen to meet at −40, and Kelvin is always Celsius plus 273.15.</li>
         </ul>
       </section>
 
@@ -296,6 +364,14 @@ function SeoContent() {
           {
             question: 'Why is KB/MB/GB based on 1,024 instead of 1,000?',
             answer: 'Computers use binary (base 2), so 2^10=1,024 is the natural unit. However, storage manufacturers often use 1,000 (SI units), which is why drives appear smaller than advertised.',
+          },
+          {
+            question: 'Why does the result sometimes look like 1.234567e-7?',
+            answer: 'Values smaller than 0.0001 or larger than 10 million are shown in scientific notation. The e-7 part means multiply by 10 to the power of -7, so 1.234567e-7 equals 0.0000001234567. Values in between are shown as regular numbers with up to 10 significant digits.',
+          },
+          {
+            question: 'Is the ton a US ton or a metric ton?',
+            answer: 'It is the metric ton (tonne) of exactly 1,000 kg. A US short ton is 2,000 lb (about 907.2 kg) and a UK long ton is 2,240 lb (about 1,016 kg), so for those enter the weight in pounds instead.',
           },
         ]}
       />

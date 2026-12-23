@@ -389,6 +389,45 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Add your images</strong> — Drag files onto the upload area or click to browse. You can pick several at once and add more later.</li>
+          <li><strong>Choose an output format</strong> — Select PNG, JPEG, or WebP. The chosen format applies to every image in the list.</li>
+          <li><strong>Pick a background</strong> — For images with transparent areas, choose Keep transparent, White, Black, or a custom color. JPEG always gets a white fill when Keep transparent is selected.</li>
+          <li><strong>Adjust quality</strong> — The quality slider (10-100%) only appears for JPEG and WebP. Lower values produce smaller files with more visible compression.</li>
+          <li><strong>Convert and download</strong> — Click Convert All. Each item then shows its original size next to the converted size. Download files one by one, or use Download All to get every image bundled in a single ZIP. File names stay the same; only the extension changes.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How Does the Conversion Work?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          The converter uses the Canvas feature built into your browser. Each image is drawn onto a canvas with exactly the same pixel
+          width and height as the original, then re-encoded in the format you selected. That means the resolution does not change; only
+          the way the pixels are compressed and stored is different. Input can be almost any image your browser can open, while output is
+          always PNG, JPEG, or WebP. Because the actual encoding is done by your browser, the same quality setting may produce slightly
+          different file sizes in different browsers. Nothing is sent to a server at any point, so the tool also works for images you
+          would rather not upload anywhere.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Common Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Lighter images for blogs and stores</strong> — Turn heavy PNG photos into JPEG or WebP so pages load faster.</li>
+          <li><strong>Meeting upload requirements</strong> — Some forms and apps only accept JPG; convert before uploading.</li>
+          <li><strong>Editing downloaded WebP files</strong> — If your editing software will not open a WebP image, convert it to PNG or JPEG first.</li>
+          <li><strong>Flattening transparent logos</strong> — Fill a transparent PNG logo with white or a brand color before placing it in documents or slides.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 Image Format Comparison
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -408,6 +447,52 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📊 Same Photo, Different File Sizes
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Approximate sizes for one 1920×1080 landscape photo saved in each format. Actual results vary with image content and browser,
+          but the pattern explains why switching formats alone can noticeably change page load times.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Format</th>
+                <th className="text-left py-2 px-2">Approx. Size</th>
+                <th className="text-left py-2 px-2">vs PNG</th>
+                <th className="text-left py-2 px-2">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">PNG</td><td>~2.5 MB</td><td>100%</td><td>Inefficient for photos</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">JPEG 90</td><td>~600 KB</td><td>~24%</td><td>Hard to tell apart visually</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">JPEG 80</td><td>~350 KB</td><td>~14%</td><td>Typical web quality</td></tr>
+              <tr><td className="py-2 px-2 font-medium">WebP 80</td><td>~250 KB</td><td>~10%</td><td>Smallest at similar quality</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The reverse is true for <strong>logos, icons, and screenshots</strong> with few colors and sharp edges: PNG is usually smaller there,
+          and saving them as JPEG creates blotchy halos around text (ringing artifacts).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Lossy to lossy loses more detail</strong> — Converting a JPEG to WebP cannot bring back detail that was already discarded. Convert from the original whenever possible.</li>
+          <li><strong>Transparency is filled for JPEG</strong> — Transparent areas become the background color you choose (white by default). Use PNG or WebP to keep transparency.</li>
+          <li><strong>Animated GIFs become a single frame</strong> — Only the first frame is converted, so the animation is lost.</li>
+          <li><strong>Metadata is not kept</strong> — EXIF data such as camera details and location is removed during conversion. Keep the original if you need it.</li>
+          <li><strong>No resizing</strong> — The pixel dimensions stay the same. Use a resize tool first if you need smaller dimensions.</li>
+          <li><strong>Very large batches can be slow</strong> — Everything runs in your device memory, so many high-resolution images at once may take a while. Converting in smaller groups is more reliable.</li>
+        </ul>
       </section>
 
       <section>
@@ -443,6 +528,14 @@ function SeoContent() {
           {
             question: 'Why is there no quality setting for PNG?',
             answer: 'PNG uses lossless compression with no quality loss. It always maintains original quality without a quality setting.',
+          },
+          {
+            question: 'Do I need to convert again after changing settings?',
+            answer: 'Yes. After changing the output format, quality, or background color, click Convert All again so the new settings are applied to the results.',
+          },
+          {
+            question: 'Can converting make a file larger?',
+            answer: 'Yes. Converting a photo to PNG stores it losslessly, which can make it several times larger than the original JPEG. Photos usually fit JPEG or WebP better, while logos and icons fit PNG.',
           },
         ]}
       />

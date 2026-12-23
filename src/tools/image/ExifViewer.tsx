@@ -554,6 +554,41 @@ function SeoContent() {
           스마트폰으로 찍은 사진이라면 <strong>정확한 GPS 위치 좌표</strong>까지 함께 저장됩니다.
           이 도구는 서버 업로드 없이 브라우저 안에서만 EXIF를 읽고 지웁니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          EXIF(Exchangeable Image File Format)는 디지털카메라와 스마트폰이 사진을 저장할 때 함께 기록하는
+          표준 메타데이터 형식입니다. 사진 자체의 픽셀과는 별도의 영역에 저장되기 때문에 이미지를 열어
+          보는 것만으로는 알 수 없고, 전용 도구로 파일을 열어봐야 확인할 수 있습니다. 사진 촬영 설정을
+          공부하거나, 언제 어디서 찍은 사진인지 확인하거나, 공유 전에 개인정보가 들어 있는지 점검할 때
+          유용합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="list-decimal list-inside space-y-2 text-sm leading-relaxed">
+          <li>
+            <strong className="text-gray-900 dark:text-white">JPEG 사진 선택</strong> — 업로드 영역을 클릭하거나
+            파일을 끌어다 놓습니다. .jpg, .jpeg 파일만 지원합니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">메타데이터 확인</strong> — 이미지 크기와 함께 파일에
+            저장된 EXIF 항목이 표로 나옵니다. 파일에 없는 항목은 표시되지 않습니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">GPS 경고 확인</strong> — 위치 정보가 있으면 노란색
+            경고와 함께 위도·경도가 표시되고, &apos;지도에서 보기&apos; 링크로 실제 위치를 확인할 수 있습니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">메타데이터 제거</strong> — 버튼을 누르면 EXIF가 빠진
+            새 JPEG 이미지가 만들어지고 미리보기와 용량이 표시됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">다운로드</strong> — 원본 파일명 뒤에 _clean이 붙은
+            파일로 저장됩니다. 원본 파일은 그대로 남아 있습니다.
+          </li>
+        </ol>
       </section>
 
       <section>
@@ -581,13 +616,88 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 이 도구가 보여주는 EXIF 항목 해설
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">항목</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">의미</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">읽는 법</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">제조사 / 모델명</td>
+                <td className="py-2 px-2">사진을 찍은 카메라나 스마트폰 기종</td>
+                <td className="py-2 px-2">어떤 기기로 찍었는지 알 수 있음</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">렌즈 모델</td>
+                <td className="py-2 px-2">촬영에 사용한 렌즈 이름</td>
+                <td className="py-2 px-2">기기에 따라 기록되지 않기도 함</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">조리개 값</td>
+                <td className="py-2 px-2">렌즈가 빛을 받아들이는 구멍의 크기 (f/숫자)</td>
+                <td className="py-2 px-2">숫자가 작을수록 많이 열려 배경이 흐려지기 쉬움</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">노출 시간</td>
+                <td className="py-2 px-2">셔터가 열려 있던 시간 (셔터 속도)</td>
+                <td className="py-2 px-2">1/1000s처럼 짧으면 움직임이 멈춰 보이고, 길면 흔들림이 생기기 쉬움</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">ISO</td>
+                <td className="py-2 px-2">센서의 빛 감도</td>
+                <td className="py-2 px-2">높을수록 어두운 곳에서 밝게 찍히지만 노이즈가 늘어남</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">초점 거리</td>
+                <td className="py-2 px-2">렌즈의 초점 거리 (mm)</td>
+                <td className="py-2 px-2">작을수록 넓게, 클수록 좁고 크게 담김 (실제 렌즈 기준 값)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">촬영 날짜 / 수정 날짜</td>
+                <td className="py-2 px-2">셔터를 누른 시각과 파일이 마지막으로 저장된 시각</td>
+                <td className="py-2 px-2">기기에 설정된 시간 기준이라 실제와 다를 수 있음</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">방향 / 소프트웨어</td>
+                <td className="py-2 px-2">사진을 돌려서 보여줘야 하는 방향, 저장·편집에 쓰인 프로그램</td>
+                <td className="py-2 px-2">세로 사진이 &apos;시계방향 90도 회전&apos;으로 나오는 것은 정상</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-2 font-medium whitespace-nowrap">GPS 위도 / 경도</td>
+                <td className="py-2 px-2">촬영 위치 좌표 (소수점 6자리까지 표시)</td>
+                <td className="py-2 px-2">건물 단위까지 위치를 특정할 수 있을 만큼 정밀함</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🛡️ 왜 사진에서 메타데이터를 지워야 할까?
         </h2>
         <p className="text-sm leading-relaxed mb-3">
           스마트폰으로 찍은 사진을 그대로 SNS, 중고거래 플랫폼, 부동산 매물 사진 등으로 올리면
           <strong> 집 주소나 자주 가는 장소의 정확한 좌표가 그대로 노출</strong>될 수 있습니다.
-          많은 플랫폼이 업로드 시 자동으로 EXIF를 제거해주지만, 이메일·메신저·클라우드로 원본 파일을
+          일부 플랫폼은 업로드 시 EXIF를 정리하지만, 이메일·메신저·클라우드로 원본 파일을
           직접 전달할 때는 메타데이터가 그대로 남아있는 경우가 많습니다.
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-sm leading-relaxed mb-3">
+          <li>집 안에서 찍은 사진 여러 장의 좌표가 같으면 거주지를 추정할 수 있습니다.</li>
+          <li>촬영 시각과 위치를 함께 보면 출퇴근 경로나 생활 패턴이 드러날 수 있습니다.</li>
+          <li>아이 사진, 중고 물품 사진처럼 일상적인 사진일수록 위치 정보를 놓치기 쉽습니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mb-3">
+          대처 방법은 두 가지입니다. 이미 찍은 사진은 공유 전에 이 도구로 GPS 포함 여부를 확인하고
+          메타데이터를 제거한 파일을 보내면 됩니다. 앞으로 찍을 사진은 휴대폰 카메라 앱 설정에서 위치
+          태그 저장을 끄면 GPS 좌표가 처음부터 기록되지 않습니다. 설정 메뉴 이름은 기종과 OS 버전마다
+          다르니 카메라 설정이나 위치 권한 항목을 확인해 보세요.
         </p>
         <div className="mt-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 p-4 text-sm">
           <p className="font-semibold text-emerald-900 dark:text-emerald-200 mb-1">💡 안전한 습관</p>
@@ -595,6 +705,41 @@ function SeoContent() {
             타인에게 원본 사진 파일을 직접 전달하기 전에는 항상 메타데이터를 확인하고 제거하는 습관을 들이세요.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📱 SNS에 올리면 메타데이터는 어떻게 될까?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          SNS나 메신저가 사진의 EXIF를 어떻게 처리하는지는 서비스마다 다르고, 같은 서비스라도
+          전송 방식(일반 사진 전송, 원본 화질 전송, 파일 첨부)이나 정책 변경에 따라 달라질 수 있습니다.
+          업로드 과정에서 메타데이터를 지우는 경우도 있지만, 서비스 내부에는 보관하거나 원본 파일을
+          그대로 전달하는 경우도 있습니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          따라서 &apos;어차피 플랫폼이 지워준다&apos;고 가정하기보다는, 위치가 민감한 사진이라면 올리기 전에
+          직접 정리하는 편이 확실합니다. 받은 사진의 메타데이터가 남아 있는지 궁금하다면 해당 파일을
+          저장한 뒤 이 도구에 다시 올려 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💻 브라우저 안에서 처리하는 방식
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 외부 라이브러리 없이 JPEG 파일의 EXIF 영역(APP1 세그먼트)을 브라우저에서 직접 읽어
+          표로 보여줍니다. 메타데이터 제거는 이미지를 캔버스에 다시 그린 뒤 새 JPEG로 저장하는
+          방식이라, 픽셀 정보만 남고 EXIF는 따라오지 않습니다. 사진이 인터넷으로 나가지 않으므로
+          아래와 같은 경우에 특히 적합합니다.
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-sm leading-relaxed">
+          <li>신분증, 계약서, 집 내부처럼 외부 서버에 올리기 꺼려지는 사진을 점검할 때</li>
+          <li>중고거래 글을 올리기 전에 물품 사진 몇 장의 위치 정보를 빠르게 지울 때</li>
+          <li>회원가입이나 앱 설치 없이 촬영 설정(조리개, 셔터, ISO)만 확인하고 싶을 때</li>
+          <li>회사나 학교처럼 외부 업로드가 제한된 환경에서 사진을 확인할 때</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -606,11 +751,19 @@ function SeoContent() {
           },
           {
             question: 'GPS 정보가 없다고 나오는데 정말 안전한가요?',
-            answer: '이 도구가 표시하는 것은 파일에 실제로 저장된 EXIF GPS 태그입니다. 태그가 없으면 해당 파일에는 위치 정보가 없는 것이 맞습니다. 다만 카카오톡, 인스타그램 등으로 이미 한 번 전송된 사진은 플랫폼이 자체적으로 EXIF를 제거했을 수 있습니다.',
+            answer: '이 도구가 표시하는 것은 파일에 실제로 저장된 EXIF GPS 태그입니다. 태그가 없으면 해당 파일에는 위치 정보가 없는 것이 맞습니다. 다만 메신저나 SNS로 이미 한 번 전송된 사진은 플랫폼이 자체적으로 EXIF를 제거했을 수 있습니다.',
           },
           {
             question: '메타데이터를 제거하면 화질이 나빠지나요?',
             answer: '캔버스로 다시 인코딩(품질 95%)하는 방식이라 육안으로 차이를 느끼기 어렵습니다. 다만 원본과 픽셀 단위로 100% 동일하지는 않은 손실 압축 과정을 한 번 더 거치게 됩니다.',
+          },
+          {
+            question: 'PNG나 HEIC 사진도 확인할 수 있나요?',
+            answer: '현재는 JPEG(.jpg, .jpeg) 파일만 지원합니다. 아이폰의 HEIC 사진은 JPEG로 변환하거나 내보낸 뒤 올려주세요.',
+          },
+          {
+            question: '정리된 파일 용량이 원본과 다른 이유는 무엇인가요?',
+            answer: '메타데이터가 빠지고 이미지가 품질 95%로 다시 압축되기 때문입니다. 원본의 압축률에 따라 용량이 줄어들 수도, 오히려 조금 늘어날 수도 있습니다.',
           },
         ]}
       />

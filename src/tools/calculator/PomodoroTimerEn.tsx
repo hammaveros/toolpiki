@@ -300,15 +300,32 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">The Pomodoro Technique alternates 25-minute focus sessions with 5-minute breaks.</strong>{' '}
-          Created by <strong>Francesco Cirillo</strong> in the 1980s—the name comes from his tomato-shaped kitchen timer.
+          Created by <strong>Francesco Cirillo</strong> in the late 1980s—the name comes from his tomato-shaped kitchen timer.
           Customize <strong>focus time, short breaks, and long breaks</strong>, with a <strong>circular progress display</strong> to visualize progress.
           After <strong>4 completed cycles</strong>, it automatically switches to a long break (15 min) for sustainable focus.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
-          <p className="text-blue-800 dark:text-blue-300">Short intervals <strong>reduce mental fatigue</strong> and use deadline pressure to keep your focus sharp.</p>
+          <p className="text-blue-800 dark:text-blue-300">Short intervals build a rhythm of <strong>resting before you burn out</strong>, and a fixed end point gives each session a sense of urgency.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use This Timer
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Set your durations</strong> — Enter the focus, short break, and long break lengths in minutes, plus the interval (how many focus sessions before a long break). The defaults of 25/5/15 minutes and 4 cycles are a good place to start.</li>
+          <li><strong>Pick one task</strong> — Before pressing Start, decide exactly what you will work on during this session. Writing it down helps.</li>
+          <li><strong>Start the timer</strong> — The circular progress ring fills as time passes and the remaining time is shown in the center. Use Pause for a brief stop, or Reset to restart the current phase from the beginning.</li>
+          <li><strong>Take the break</strong> — When time is up, a notification sound plays and the timer switches to the next phase (short or long break). It does not start on its own, so press Start again when you are ready.</li>
+          <li><strong>Repeat and track</strong> — Each finished focus session adds a tomato to the counter below. Once you reach the interval you set, the next break is a long one.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          You can also jump to any phase directly with the Focus Time, Short Break, and Long Break buttons.
+          If you change a setting mid-session, select the mode again or press Reset to apply the new duration.
+        </p>
       </section>
 
       <section>
@@ -335,6 +352,36 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📜 Origin and Core Idea
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Pomodoro is the Italian word for tomato. In the late 1980s, Francesco Cirillo was a university student struggling to concentrate on his studies.
+          He challenged himself to focus on a single task for just a few minutes at a time, using a tomato-shaped kitchen timer to keep himself honest.
+          He refined the approach over the following years and later shared it through a book and workshops. That is why a single focus session is still called
+          &quot;one pomodoro&quot;.
+        </p>
+        <p className="text-sm leading-relaxed">
+          The original method is simple: choose a task, set the timer, work on that task alone until it rings, take a short break, and after four pomodoros take
+          a longer break of roughly 15 to 30 minutes. The real point is to turn time from something you race against into <strong>small units you can count</strong>.
+          Another part of the method is how it handles stray thoughts: if an unrelated to-do pops into your head, you jot it down and deal with it later instead of
+          switching tasks on the spot.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧠 Why 25 Minutes?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          There is nothing scientifically special about 25 minutes. It is simply the length Cirillo settled on with his kitchen timer. What matters is having a
+          <strong> short block with a visible end</strong>. &quot;Just work on this for 25 minutes&quot; is far easier to begin than &quot;finish the whole project
+          today&quot;, and a fixed end point keeps a task from stretching out indefinitely. Because breaks are part of the plan, you can rest without guilt, and
+          because each session is countable, you get a concrete picture of how much focused work you actually did in a day.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Tips for Maximum Effectiveness
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -342,6 +389,51 @@ function SeoContent() {
           <li><strong>Block distractions</strong>: Disable notifications, enable focus mode</li>
           <li><strong>Honor breaks</strong>: Look away from screens during short breaks</li>
           <li><strong>Track progress</strong>: Monitor completed pomodoros to gauge productivity</li>
+          <li><strong>Split big tasks</strong>: If something will take more than four pomodoros, break it into smaller steps with a clear goal for each session</li>
+          <li><strong>Batch small tasks</strong>: Group quick items like replying to emails or checking messages into a single pomodoro</li>
+          <li><strong>Park new ideas</strong>: Keep a notepad nearby and write down anything that pops up so you can return to it during a break</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔄 Popular Variations
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Since every duration and the long break interval can be edited, you can run any of the variations below with this timer.
+          No single combination is best for everyone, so try one for a few days and keep whatever fits your work.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Style</th>
+                <th className="text-left py-2 px-2">Focus / Break</th>
+                <th className="text-left py-2 px-2">Good For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Warm-up</td><td>15 / 3 min</td><td>Days when starting is hard or focus keeps slipping</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Classic</td><td>25 / 5 min</td><td>Studying, paperwork, and most everyday tasks</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Extended</td><td>50 / 10 min</td><td>Coding, writing, and work that takes time to get into</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Block</td><td>90 / 20 min</td><td>A few large focus blocks per day</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          With longer sessions it usually makes sense to lower the long break interval, for example to 2 or 3 cycles when using 50/10.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ When Pomodoro May Not Fit
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Interrupt-driven roles</strong> — Customer support or live monitoring rarely allows a fixed block. Use pomodoros only in the gaps between requests.</li>
+          <li><strong>Meeting-heavy days</strong> — If your calendar is already chopped into short slots, fitting in one or two pomodoros where you can is enough.</li>
+          <li><strong>Deep flow</strong> — Sometimes the alarm costs more than it saves. If you regularly lose momentum at the bell, set a longer focus duration.</li>
+          <li><strong>Timer anxiety</strong> — If watching the countdown makes you tense, try the warm-up style or another way of managing your time altogether.</li>
         </ul>
       </section>
 
@@ -349,16 +441,20 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
-            question: 'Can I adjust the 25-minute focus time?',
-            answer: 'Yes, you can freely customize focus and break durations in the settings above. Beginners may start with 15 minutes and gradually increase.',
-          },
-          {
             question: 'What if I get interrupted during a pomodoro?',
             answer: 'For short interruptions (under 2 min), continue your session. For longer interruptions, void the pomodoro and restart fresh.',
           },
           {
             question: 'How many pomodoros per day is ideal?',
-            answer: 'Typically 8-12 pomodoros (4-6 hours) is a realistic goal. Start with 4 and gradually increase as you build the habit.',
+            answer: 'There is no fixed number; it depends heavily on your type of work and how many meetings you have. Aim for around 4 at first, then use your completed count to find a pace that is sustainable for you.',
+          },
+          {
+            question: 'I cannot hear the notification sound. What should I check?',
+            answer: 'Check your device volume and silent mode, and make sure the browser tab is not muted. The sound plays in the same tab where you pressed Start.',
+          },
+          {
+            question: 'Does the timer keep running if I switch tabs or refresh?',
+            answer: 'It keeps running while you use other tabs or windows, although some browsers slow down background tabs to save power, which can delay the countdown. Closing or refreshing the tab resets your settings and completed count, so keep the tab open.',
           },
         ]}
       />

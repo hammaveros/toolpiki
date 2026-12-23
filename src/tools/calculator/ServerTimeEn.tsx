@@ -690,6 +690,59 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Set your PC clock first</strong>: The large clock at the top shows your own computer time down to the millisecond. Run your operating system&apos;s time sync before anything else so the clock itself is right.</li>
+          <li><strong>Enter a domain and measure</strong>: Type the domain of the site you plan to use, or tap one of the quick buttons, then click Measure. If you leave out http(s), https is added automatically.</li>
+          <li><strong>Read the result</strong>: After three samples, the card shows the round-trip time (RTT) and the estimated one-way latency. If your connection changes, click Remeasure to take a fresh reading.</li>
+          <li><strong>Set an alarm</strong>: Enter the hour, minute, and second, or use a preset button to fill in a time based on the next minute. Pick a time source (your PC time or a measured site) and click Add Alarm.</li>
+          <li><strong>Check the sound</strong>: Press Test to make sure you can hear the beep. When the target second arrives, the alarm beeps and is marked as Triggered in the list.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 When It Helps
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Concert and sports ticket sales</strong>: See the exact second right before a sale opens and know roughly how much delay your connection adds.</li>
+          <li><strong>Class registration</strong>: Set an alarm a few seconds before enrollment opens so you do not have to stare at the clock the whole time.</li>
+          <li><strong>Limited drops and first-come events</strong>: Useful for sneaker releases, giveaways, or coupon drops that open on the hour, where a few seconds can make the difference.</li>
+          <li><strong>Comparing connections</strong>: Measure the same site over Ethernet and Wi-Fi, or at home and at work, to get a feel for which setup is faster and more stable.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How the Measurement Works
+        </h2>
+        <p className="text-sm leading-relaxed">
+          When you click Measure, your browser sends a lightweight HEAD request to the address three times with caching disabled, and times each round trip with performance.now().
+          The shortest of the three is kept as the RTT, because the longer samples usually include momentary congestion. One-way latency is simply that RTT divided by two.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Browser security rules (CORS) do not allow a page to read the response headers of another site, so this tool does not fetch the clock value of the site&apos;s server.
+          The time shown on each measured card, and any alarm tied to a site, is calculated from your own PC clock. In other words, the tool tells you your precise local time plus the network delay to that site,
+          which is why syncing your PC clock with an internet time server is the foundation of accurate timing.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>One-way latency is an estimate</strong>: Upload and download paths can differ, so half the RTT is not guaranteed to match the true one-way time.</li>
+          <li><strong>Readings are a snapshot</strong>: Network conditions change constantly, so it is worth remeasuring shortly before the moment that matters.</li>
+          <li><strong>Server processing is not included</strong>: Time spent in queues or processing after your request arrives is not part of the measurement. This is a preparation aid, not a guarantee of success.</li>
+          <li><strong>Keep the tab open</strong>: Alarms only run while this page is open and are cleared on reload. Browsers may pause or slow updates in background tabs, which can delay an alarm, so keep this tab visible.</li>
+          <li><strong>Connection failed</strong>: A mistyped address or a site that blocks the request will show a connection error. Check the spelling of the domain and try again.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -704,6 +757,14 @@ function SeoContent() {
           {
             question: 'What is drift correction?',
             answer: 'JavaScript\'s setInterval/setTimeout accumulate timing errors over time. performance.now() is a high-precision timer without this drift, so we use it as a reference to correct Date.now() values.',
+          },
+          {
+            question: 'My alarm did not go off. What should I check?',
+            answer: 'First use the Test button to confirm the alarm sound switch is on and your device volume is up. Alarms tied to a site only run after that site has been measured successfully, and an alarm that already fired can be re-armed by turning its switch off and on again.',
+          },
+          {
+            question: 'Why does the RTT change slightly every time I measure?',
+            answer: 'Even for the same site, response time varies with line congestion, Wi-Fi signal strength, and the network route your traffic takes. Differences of a few milliseconds are normal, so remeasure a few times to get a sense of the typical range.',
           },
         ]}
       />

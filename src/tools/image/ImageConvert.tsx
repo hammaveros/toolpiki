@@ -389,6 +389,43 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 올리기</strong> — 업로드 영역에 파일을 끌어다 놓거나 클릭해서 고릅니다. 여러 장을 한 번에 선택해도 되고, 나중에 더 추가할 수도 있습니다.</li>
+          <li><strong>변환 형식 고르기</strong> — PNG, JPEG, WebP 중 하나를 선택합니다. 선택한 형식이 목록의 모든 이미지에 똑같이 적용됩니다.</li>
+          <li><strong>배경색 정하기</strong> — 투명 영역이 있는 이미지라면 투명 유지, 흰색, 검정, 직접 선택 중에서 채울 색을 고릅니다. JPEG는 투명 유지를 골라도 흰색으로 채워집니다.</li>
+          <li><strong>품질 조절</strong> — JPEG·WebP를 골랐을 때만 품질 슬라이더(10~100%)가 나타납니다. 숫자가 낮을수록 용량이 작아지고 압축 흔적은 늘어납니다.</li>
+          <li><strong>전체 변환 후 다운로드</strong> — 변환이 끝나면 각 항목에 원본 용량과 변환 후 용량이 함께 표시됩니다. 한 장씩 받거나, 여러 장이면 전체 다운로드로 ZIP 파일 하나에 묶어 받습니다. 파일명은 원래 이름을 유지하고 확장자만 바뀝니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 변환은 어떻게 이뤄지나요?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          이 도구는 브라우저에 내장된 캔버스(Canvas) 기능을 사용합니다. 올린 이미지를 원본과 같은 가로·세로 픽셀 크기의 캔버스에 그린 뒤,
+          선택한 형식으로 다시 인코딩해 저장하는 방식입니다. 그래서 해상도는 바뀌지 않고, 저장 방식(압축 알고리즘)만 달라집니다.
+          입력은 브라우저가 열 수 있는 이미지라면 대부분 가능하지만, 결과물은 PNG·JPEG·WebP 세 가지로 저장됩니다.
+          실제 인코딩은 사용 중인 브라우저가 담당하기 때문에, 같은 품질 값이라도 브라우저에 따라 결과 용량이 조금씩 다를 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 이럴 때 유용해요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>블로그·쇼핑몰 이미지 경량화</strong> — 용량이 큰 PNG 사진을 JPEG나 WebP로 바꿔 페이지 로딩 부담을 줄일 때.</li>
+          <li><strong>업로드 형식 제한 대응</strong> — 사이트나 앱이 JPG만 받는 경우처럼 특정 형식이 요구될 때.</li>
+          <li><strong>WebP 이미지를 편집하기</strong> — 웹에서 받은 WebP 파일이 편집 프로그램에서 열리지 않을 때 PNG나 JPEG로 바꿔 사용.</li>
+          <li><strong>투명 배경 정리</strong> — 투명 PNG 로고를 흰색이나 브랜드 색 배경으로 채워 문서·슬라이드에 넣을 때.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 이미지 형식 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -452,6 +489,8 @@ function SeoContent() {
           <li><strong>애니메이션 GIF는 첫 프레임만 변환</strong> — 움직임을 유지하려면 애니메이션을 지원하는 포맷이 필요합니다.</li>
           <li><strong>인쇄용은 무손실 유지</strong> — 인쇄물은 확대 배율이 커서 압축 흔적이 드러납니다. PNG나 원본 포맷을 쓰세요.</li>
           <li><strong>EXIF는 유지되지 않음</strong> — 변환 과정에서 촬영 정보·위치 정보가 제거됩니다. 원본 정보가 필요하면 따로 보관하세요.</li>
+          <li><strong>크기 조절은 하지 않음</strong> — 해상도는 원본 그대로입니다. 픽셀 크기를 줄여야 한다면 리사이즈 도구를 먼저 거치세요.</li>
+          <li><strong>아주 큰 이미지는 느릴 수 있음</strong> — 처리가 기기 메모리 안에서 이뤄지므로, 고해상도 이미지를 한꺼번에 많이 넣으면 변환이 오래 걸리거나 브라우저가 버벅일 수 있습니다. 나눠서 변환하는 편이 안정적입니다.</li>
         </ul>
       </section>
 
@@ -478,8 +517,8 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '여러 이미지를 한 번에 변환할 수 있나요?',
-            answer: '네, 파일 선택 시 여러 이미지를 한꺼번에 선택할 수 있습니다. 변환 후 ZIP 파일로 일괄 다운로드됩니다.',
+            question: '형식이나 품질을 바꾸면 다시 변환해야 하나요?',
+            answer: '네, 변환 형식·품질·배경색을 바꾼 뒤에는 전체 변환 버튼을 다시 눌러야 새 설정이 결과에 반영됩니다.',
           },
           {
             question: 'JPEG 품질 설정은 어떻게 하나요?',
@@ -492,10 +531,6 @@ function SeoContent() {
           {
             question: 'WebP는 모든 브라우저에서 보이나요?',
             answer: '크롬, 사파리, 엣지, 파이어폭스 등 현재 주요 브라우저에서 모두 지원합니다. 아주 오래된 브라우저까지 고려해야 한다면 JPEG나 PNG를 함께 제공하는 방식이 안전합니다.',
-          },
-          {
-            question: 'PNG를 JPEG로 바꿨더니 배경이 검게 변했어요.',
-            answer: 'JPEG는 투명도를 저장할 수 없어서 투명 영역이 단색으로 채워지기 때문입니다. 투명 배경을 유지하려면 PNG나 WebP로 변환하세요.',
           },
           {
             question: '변환하면 원본보다 용량이 커질 수도 있나요?',

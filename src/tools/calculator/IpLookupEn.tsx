@@ -130,8 +130,25 @@ function SeoContent() {
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
-          <p className="text-blue-800 dark:text-blue-300">If your <strong>IP and location change</strong> when you toggle a VPN, it's working. If they don't, you may have a leak.</p>
+          <p className="text-blue-800 dark:text-blue-300">If your <strong>IP and location change</strong> when you toggle a VPN, it&apos;s working. If they don&apos;t, you may have a leak.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Open the page</strong> — the lookup runs automatically. There is nothing to type; your current public IP and location details load as soon as the page opens.</li>
+          <li><strong>Copy your IP</strong> — click the copy button next to the large IP address to put it on your clipboard.</li>
+          <li><strong>Read the details</strong> — city, region, country, coordinates, ISP/organization, and timezone appear as separate fields. Any field the lookup service has no data for is simply hidden.</li>
+          <li><strong>Change networks, then press Refresh</strong> — after switching a VPN on or off, or moving from Wi-Fi to mobile data, refresh to compare the new result with the old one.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          The request goes straight from your browser to ipinfo.io. If an ad blocker or privacy extension blocks third-party requests,
+          or the lookup service is temporarily unavailable, you will see an error message instead. Wait a moment and try again,
+          or allow the request in your blocker.
+        </p>
       </section>
 
       <section>
@@ -157,6 +174,100 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The ISP/organization field usually reads as an <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">AS number + company name</code>.
+          An AS (Autonomous System) number identifies the network operator, such as an ISP or cloud provider, whose network
+          your traffic leaves through. The timezone is shown in the &quot;Region/City&quot; format, for example{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">America/New_York</code>, and like the
+          location fields it is estimated from the IP address.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🏠 Public vs. Private IP Addresses
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          This tool shows your <strong>public IP</strong>: the address the rest of the internet sees. At home, your router
+          usually receives one public address and shares it with every device on the network. The address you see in your
+          computer&apos;s network settings, such as{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">192.168.1.10</code>, is a{' '}
+          <strong>private IP</strong> that only works inside your local network. That is why the two numbers differ.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Range</th>
+                <th className="text-left py-2 px-2">Type</th>
+                <th className="text-left py-2 px-2">Commonly Seen On</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">192.168.0.0 – 192.168.255.255</td><td>Private</td><td>Home routers</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">10.0.0.0 – 10.255.255.255</td><td>Private</td><td>Corporate networks</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">172.16.0.0 – 172.31.255.255</td><td>Private</td><td>Docker, office networks</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">127.0.0.1</td><td>Loopback</td><td>Your own computer</td></tr>
+              <tr><td className="py-1.5 px-2">Everything else</td><td>Public</td><td>Addresses visible on the internet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          To reach a device at home from outside, you typically need your <strong>public IP plus port forwarding</strong> on the router.
+          Most residential connections use a <strong>dynamic IP</strong> that can change over time, so people often pair port
+          forwarding with a DDNS service that keeps a hostname pointed at the current address.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 IPv4 vs. IPv6
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          <strong>IPv4</strong> addresses are 32 bits long and written as four numbers separated by dots. That allows roughly
+          4.3 billion addresses, which is why the free pool has essentially run out. <strong>IPv6</strong> uses 128-bit addresses
+          written in hexadecimal groups separated by colons, giving an address space so large that exhaustion is not a practical concern.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Aspect</th>
+                <th className="text-left py-2 px-2">IPv4</th>
+                <th className="text-left py-2 px-2">IPv6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">Length</td><td>32 bits</td><td>128 bits</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">Example</td><td className="font-mono">203.0.113.25</td><td className="font-mono">2001:db8::1</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">Total addresses</td><td>About 4.3 billion</td><td>About 3.4 × 10^38</td></tr>
+              <tr><td className="py-1.5 px-2 font-medium">Sharing</td><td>Router shares one address via NAT</td><td>Each device can get its own public address</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          If both your ISP and your device support IPv6, this tool may display an IPv6 address. Seeing IPv4 on one network and
+          IPv6 on another with the same device is normal.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📍 Why the Location May Be Wrong
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          An IP address does not contain a location. Lookup services estimate it from registration and routing data about which
+          provider uses an address block and where. As a result, you will often see:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>A city tens of miles away</strong> — the estimate may point to your ISP&apos;s hub or a data center.</li>
+          <li><strong>Very rough results on mobile data</strong> — carriers often route traffic through central gateways, so the location reflects the gateway rather than you.</li>
+          <li><strong>Head office locations on corporate networks</strong> — if a branch office connects through headquarters, the headquarters location shows up.</li>
+          <li><strong>The VPN server location</strong> — this is expected. If your real location still appears, the VPN is not routing your traffic.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Treat the result as <strong>city-level reference information</strong> at best. An IP address alone cannot pinpoint a street address or identify a person.
+        </p>
       </section>
 
       <section>
@@ -168,6 +279,7 @@ function SeoContent() {
           <li><strong>Router setup</strong>: Public IP needed for port forwarding and DDNS</li>
           <li><strong>Security audit</strong>: Compare suspicious login IPs with your own</li>
           <li><strong>Remote access</strong>: Know your IP for connecting from outside</li>
+          <li><strong>Allowlisting</strong>: Share your current public IP when a server, database, or admin panel only accepts connections from approved addresses</li>
         </ul>
       </section>
 
@@ -175,16 +287,20 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
-            question: 'Does my IP address show my exact location?',
-            answer: 'IP-based geolocation is based on ISP data center locations, showing only approximate city/region level. Actual location can differ by tens of kilometers from the displayed location.',
-          },
-          {
             question: 'Is it dangerous if my IP address is exposed?',
             answer: 'An IP address alone cannot reveal your exact address or personal information. However, it could be targeted for DDoS attacks, so avoid sharing it in untrusted places.',
           },
           {
-            question: 'What is the difference between IPv4 and IPv6?',
-            answer: 'IPv4 uses 32-bit addresses like 192.168.0.1, while IPv6 uses 128-bit addresses like 2001:db8::1. Due to IPv4 exhaustion, the internet is transitioning to IPv6, and most ISPs support both.',
+            question: 'Why does my IP address keep changing?',
+            answer: 'Most home connections use dynamic IPs, so the address can change after a router restart or after a period of time. If you need a fixed address, ask your ISP about a static IP or use a DDNS service.',
+          },
+          {
+            question: 'Do all devices on the same Wi-Fi have the same IP?',
+            answer: 'Their public IPv4 address is usually the same, because the router shares one public address and hands out private addresses internally. Opening this tool on your phone and laptop on the same Wi-Fi typically shows the same public IP.',
+          },
+          {
+            question: 'Is my lookup result stored anywhere?',
+            answer: 'This tool does not store the result. To get location details, your browser sends a request directly to ipinfo.io, a third-party service, which may keep its own request logs.',
           },
         ]}
       />

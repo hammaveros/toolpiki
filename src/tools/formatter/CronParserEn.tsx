@@ -286,6 +286,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use It
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Type an expression</strong>: enter five space-separated fields in the order minute, hour, day of month, month, day of week. The box starts with <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'0 9 * * 1-5'}</code> as an example.</li>
+          <li><strong>Or start from a preset</strong>: ten buttons cover the usual suspects, such as every minute, every hour, daily midnight, weekdays at 9 AM, and every 5 minutes. Picking the closest preset and tweaking one number is less error-prone than writing from scratch.</li>
+          <li><strong>Read the description</strong>: pause typing for a moment and the tool spells out each field in plain English, for example &quot;at minute 0 at 9:00 on weekdays&quot;.</li>
+          <li><strong>Check the next runs</strong>: up to five upcoming run times are listed with date and weekday. Confirm that the days and hours match what you actually intended.</li>
+          <li><strong>Copy it</strong>: use the copy button next to the input to grab the expression for your crontab, workflow file, or manifest.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 The Five Fields at a Glance
         </h2>
         <div className="text-sm">
@@ -309,6 +322,24 @@ function SeoContent() {
             </table>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔣 How the Four Operators Work
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Once a minute, cron compares the current time against all five fields and runs the job only if every field matches. Each field is really just a list of allowed numbers, and the special characters are shorthand for building that list.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong className="text-gray-900 dark:text-white">* (asterisk)</strong>: every value in the field. In the minute field it means minutes 0 through 59.</li>
+          <li><strong className="text-gray-900 dark:text-white">, (comma)</strong>: a list of values. <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'0 9,18 * * *'}</code> runs at 9:00 and 18:00 every day.</li>
+          <li><strong className="text-gray-900 dark:text-white">- (hyphen)</strong>: an inclusive range. 9-18 in the hour field means every hour from 9 through 18.</li>
+          <li><strong className="text-gray-900 dark:text-white">/ (slash)</strong>: a step. */10 gives minutes 0, 10, 20 and so on; combined with a range, 5-59/15 gives 5, 20, 35, and 50.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          A step that does not divide evenly into the field range produces uneven gaps. With */7 the job runs at minute 56 and then again at minute 0 of the next hour, only four minutes later. The slash means &quot;multiples of N within the field&quot;, not &quot;N minutes after the last run&quot;.
+        </p>
       </section>
 
       <section>
@@ -354,6 +385,44 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 Syntax Differences Between Platforms
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          &quot;Cron&quot; is not one single format. Field counts and supported syntax vary by platform, and this tool reads the classic 5-field crontab form. For other dialects, paste only the five standard fields. The table below is a general reference; check each service&apos;s official documentation for the details.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">
+                <th className="text-left py-2 px-2">Platform</th>
+                <th className="text-left py-2 px-2">Fields</th>
+                <th className="text-left py-2 px-2">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">Linux crontab</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Uses the host&apos;s system timezone</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">GitHub Actions</td><td className="py-2 px-2">5</td><td className="py-2 px-2">UTC, 5-minute minimum interval, runs may be delayed under load</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">Kubernetes CronJob</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Timezone can be set with spec.timeZone</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">AWS EventBridge</td><td className="py-2 px-2">6 (adds year)</td><td className="py-2 px-2">Day of month or day of week must be ?</td></tr>
+              <tr><td className="py-2 px-2">Spring / Quartz</td><td className="py-2 px-2">6 (seconds first)</td><td className="py-2 px-2">Supports extensions such as L, W, and #</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Known Limitations of This Tool
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Preview window</strong>: next run times are searched within roughly seven days (10,000 minutes) from now. Infrequent schedules such as the 1st of each month may show fewer than five entries or none at all, which does not mean the expression is wrong.</li>
+          <li><strong>Day of month plus day of week</strong>: the preview only lists times that satisfy both fields (AND). That differs from the OR behavior of classic cron, so do not rely on the preview when you set both.</li>
+          <li><strong>No extended syntax</strong>: 6-field expressions, names like MON or JAN, and Quartz tokens such as L, W, #, and ? are not interpreted.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900 p-4 text-sm">
         <p className="font-semibold text-amber-900 dark:text-amber-200 mb-1">⚠️ Timezone Checklist</p>
         <p className="text-amber-800 dark:text-amber-300">
@@ -380,6 +449,10 @@ function SeoContent() {
           {
             question: 'Whose timezone is used for the "next run" preview here?',
             answer: 'Your browser&apos;s local timezone. If you are previewing a cron that will deploy to a UTC server, mentally subtract your offset—or temporarily switch your OS clock to UTC for an exact match.',
+          },
+          {
+            question: 'Does it understand shortcuts like @daily or @hourly?',
+            answer: 'No. The parser only reads numeric 5-field expressions. @daily is equivalent to 0 0 * * *, @hourly to 0 * * * *, and @weekly to 0 0 * * 0, so enter the numeric form to preview those schedules.',
           },
         ]}
       />

@@ -297,15 +297,53 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">Screen Ruler measures on-screen areas by dragging to get pixel dimensions.</strong>{' '}
-          Converts to <strong>mm and inches</strong> based on your <strong>DPI (dots per inch)</strong> setting.
-          Essential for <strong>UI/UX design, web development, and checking image sizes</strong>.
-          <strong>Measure multiple areas</strong> simultaneously and keep a record of measurements.
+          It also converts each measurement to <strong>millimeters</strong> based on your <strong>DPI (dots per inch)</strong> setting.
+          Useful for <strong>UI/UX design, web development, and checking image sizes</strong>.
+          <strong>Measure multiple areas</strong> one after another and keep a record to compare them.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
           <p className="text-blue-800 dark:text-blue-300">No standalone ruler app needed—<strong>measure right in the browser</strong>. Instantly review design specs or margins.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Click <strong>Start Measuring</strong>. The cursor turns into a crosshair over the measurement area.</li>
+          <li>Press the mouse button inside the area and drag. Width, height, and diagonal length update live while you drag.</li>
+          <li>Release the button to lock the rectangle. It is saved to the <strong>measurement history</strong> with both px and mm values. Tiny clicks of 5px or less in both directions are ignored.</li>
+          <li>Delete a single measurement with the ✕ on its corner or the <strong>Remove</strong> button in the list, or wipe everything with <strong>Clear All</strong>.</li>
+          <li>To make the mm values match real-world length, enter a calibrated number in the <strong>DPI field</strong> (see the calibration steps below).</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          The top and left rulers show a tick every 10px and a label every 100px, and the background grid uses the same 10px spacing.
+          The history is not saved, so it disappears when you reload the page. Copy down any values you need.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💳 Calibrating DPI with a Credit Card
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          On load, the DPI field is filled by measuring one inch as the browser defines it. Because CSS defines 1 inch as exactly 96px, this almost always gives <strong>96</strong>,
+          regardless of how large your monitor physically is. The most reliable way to get true millimeters is to calibrate against an object of known size.
+          Credit cards, debit cards, and most ID cards follow <strong>ISO/IEC 7810 ID-1 (85.60 × 53.98 mm)</strong>, which makes them a handy reference.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Reset browser zoom to 100%.</li>
+          <li>Hold the card against the measurement area and drag a rectangle that matches its long edge.</li>
+          <li>Divide the recorded width in px by 3.370 (85.60 mm ÷ 25.4). For example, a width of 340px gives 340 ÷ 3.370 ≈ 101.</li>
+          <li>Type that number into the DPI field, then measure the card again and check that it reads close to 85–86 mm.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Strictly speaking, the result is not your panel&apos;s physical PPI. It is <strong>the number of CSS pixels that fit into one real inch at your current scaling and zoom</strong>.
+          If you change OS display scaling or browser zoom, calibrate again.
+        </p>
       </section>
 
       <section>
@@ -334,10 +372,97 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 CSS Pixels vs. Device Pixels
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          When a measurement looks wrong, the usual cause is that <strong>&quot;pixel&quot; has two meanings</strong>.
+          The pixel used on the web (the CSS pixel) is not always the same as a physical dot on the panel (the device pixel).
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Setup</th>
+                <th className="text-left py-2 px-2">Scale (DPR)</th>
+                <th className="text-left py-2 px-2">Device pixels for 100 CSS px</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Standard monitor</td><td className="font-mono">1x</td><td className="font-mono">100px</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Windows scaling 125%</td><td className="font-mono">1.25x</td><td className="font-mono">125px</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Mac Retina</td><td className="font-mono">2x</td><td className="font-mono">200px</td></tr>
+              <tr><td className="py-1.5 px-2">Recent smartphones</td><td className="font-mono">3x</td><td className="font-mono">300px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          If a design file was exported <strong>@2x</strong>, a 200px element in the mockup is 100 CSS px on screen.
+          When your measurement is exactly half the mockup value, this is almost certainly why.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Accuracy Limits
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>px values are CSS pixels</strong>: On a 2x Retina screen, the panel uses twice as many physical pixels as the number shown.</li>
+          <li><strong>mm values depend entirely on DPI</strong>: mm is calculated as (px ÷ DPI) × 25.4. If the DPI is 10% off, every mm value is 10% off too.</li>
+          <li><strong>Scaling and zoom change the result</strong>: The same monitor at 100% and 150% OS scaling fits a different number of CSS pixels into a real inch.</li>
+          <li><strong>Drag precision</strong>: Placing endpoints by mouse can add an error of 1–2px. Calibrating on the long edge of the card keeps the relative error small.</li>
+          <li><strong>Limited area</strong>: Measuring only works inside the on-page area, which is about 320px tall, so larger objects need to be measured in parts.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Converting px, mm, and Inches
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          One inch is exactly 25.4 mm, so <strong>mm = px ÷ DPI × 25.4</strong> and <strong>inches = px ÷ DPI</strong>.
+          Here are common values at the default 96 DPI.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">px (96 DPI)</th>
+                <th className="text-left py-2 px-2">mm</th>
+                <th className="text-left py-2 px-2">Inches</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">1px</td><td className="font-mono">≈ 0.26 mm</td><td className="font-mono">≈ 0.0104 in</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">≈ 3.78px</td><td className="font-mono">1 mm</td><td className="font-mono">≈ 0.039 in</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">96px</td><td className="font-mono">25.4 mm</td><td className="font-mono">1 in</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">100px</td><td className="font-mono">≈ 26.5 mm</td><td className="font-mono">≈ 1.04 in</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          In CSS, 1pt equals 1/72 inch, so at 96 DPI 1pt ≈ 1.33px. That is why 12pt text in a print document corresponds to 16px on screen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Practical Uses
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Checking buttons and icons</strong>: Confirm that tap targets are at least 44–48px and icons follow fixed sizes such as 24px.</li>
+          <li><strong>Getting a feel for spacing</strong>: Use the 10px background grid to see what 8px, 16px, and 24px gaps actually look like.</li>
+          <li><strong>Rough real-world lengths</strong>: After card calibration, hold a small part or label against the screen to estimate it in mm. For precise work, use a physical ruler.</li>
+          <li><strong>Comparing elements</strong>: Measure similar items one after another and compare the history to spot sizes that are slightly off.</li>
+          <li><strong>Spacing consistency</strong>: Odd gaps like 13px or 17px often signal a broken spacing scale. Rounding to multiples of 4 or 8 keeps layouts tidy.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Screen Measurement Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Check DPI</strong>: Find your monitor DPI in specs for accurate mm measurements</li>
+          <li><strong>Check DPI</strong>: Calibrate with a card or use your monitor specs for accurate mm measurements</li>
           <li><strong>Watch scaling</strong>: Windows/Mac display scaling affects pixel calculations</li>
           <li><strong>Design review</strong>: Verify margins and button sizes match design specs</li>
           <li><strong>Responsive testing</strong>: Measure element sizes across different resolutions</li>
@@ -348,16 +473,24 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
-            question: 'How do I find my monitor DPI?',
-            answer: 'Check your monitor specifications, or divide horizontal resolution by screen width in inches. Example: 1920px / 23.8 inches ≈ 81 DPI. The default 96 DPI is a rough approximation.',
+            question: 'Why does the DPI field always start at 96?',
+            answer: 'Browsers define one CSS inch as exactly 96px, so the automatic value is almost always 96. It does not reflect your physical screen size, so calibrate with a card if you need accurate millimeters.',
           },
           {
-            question: 'Is it accurate when browser is zoomed?',
-            answer: 'No. Browser zoom (Ctrl+scroll) affects pixel calculations. Use 100% zoom level for accurate measurements.',
+            question: 'Can I calculate DPI from my monitor specs instead?',
+            answer: 'Yes. Divide the diagonal pixel count (the square root of width² + height²) by the diagonal size in inches to get physical PPI. A 23.8-inch 1920×1080 monitor is about 92.6 PPI. If OS scaling is not 100%, divide by the scaling factor as well to get the CSS-pixel value this tool uses.',
+          },
+          {
+            question: 'Is it accurate when the browser is zoomed?',
+            answer: 'No. Browser zoom (Ctrl+scroll) changes the size of a CSS pixel. Measure at 100% zoom, or recalibrate at the zoom level you plan to keep.',
           },
           {
             question: 'Can I measure elements in other apps?',
-            answer: 'This tool only works within the browser measurement area. For full-screen measurements, use your OS screenshot tools or dedicated screen measurement applications.',
+            answer: 'This tool only works within the measurement area on this page. For other programs or the whole screen, use your OS screenshot tools or a dedicated screen measurement application.',
+          },
+          {
+            question: 'Does it work on phones and tablets?',
+            answer: 'It is built around mouse dragging, so a desktop or laptop is recommended. Touch devices may not register measurements correctly.',
           },
         ]}
       />

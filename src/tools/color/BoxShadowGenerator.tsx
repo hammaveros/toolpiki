@@ -327,6 +327,41 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>프리셋 선택</strong>: 기본, 소프트, 하드, 네온, 인셋, 레이어드 중 원하는 느낌과 가장 가까운 것을 눌러 출발점을 잡습니다. 프리셋을 누르면 현재 그림자 목록이 프리셋 값으로 바뀝니다.</li>
+          <li><strong>값 조절</strong>: 각 그림자 카드에서 X/Y 오프셋(-50~50px), 흐림(0~100px), 확산(-20~50px), 투명도(0~100%)를 슬라이더로 움직이고 색상을 고릅니다.</li>
+          <li><strong>그림자 추가·삭제</strong>: &apos;+ 그림자 추가&apos; 버튼으로 레이어를 늘리고, 필요 없는 레이어는 삭제합니다. 그림자는 최소 1개가 유지됩니다.</li>
+          <li><strong>안쪽 그림자</strong>: Inset 체크박스를 켜면 해당 레이어만 요소 안쪽에 그려집니다.</li>
+          <li><strong>미리보기 환경 맞추기</strong>: 배경색, 박스색, 크기(50~250px), 모서리 둥글기(0~75px)를 실제 화면과 비슷하게 맞춰 확인합니다.</li>
+          <li><strong>코드 복사</strong>: 하단의 CSS 코드 영역에서 복사 버튼을 눌러 스타일시트에 붙여 넣습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 box-shadow 문법과 동작 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          box-shadow 값은 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">[inset] X오프셋 Y오프셋 흐림 확산 색상</code> 순서로 작성하며, 여러 그림자는 쉼표로 구분합니다.
+          이 도구는 색상과 투명도를 합쳐 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">rgba()</code> 형식으로 출력합니다. 예를 들어 레이어드 프리셋은 아래와 같은 코드가 됩니다.
+        </p>
+        <pre className="p-3 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg text-xs font-mono overflow-x-auto mb-3">
+{`box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0px 20px 25px -5px rgba(0, 0, 0, 0.1);`}
+        </pre>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>쌓이는 순서</strong>: 쉼표로 나열한 그림자 중 먼저 적은 것이 가장 위에 그려집니다. 이 도구에서는 &apos;그림자 1&apos;이 맨 위 레이어입니다.</li>
+          <li><strong>레이아웃에 영향 없음</strong>: 그림자는 요소의 크기나 주변 요소 배치를 바꾸지 않습니다. 대신 부모에 overflow: hidden이 있으면 바깥 그림자가 잘릴 수 있습니다.</li>
+          <li><strong>모서리 반영</strong>: 그림자는 요소의 border-radius를 그대로 따라갑니다. 미리보기의 모서리 슬라이더로 둥근 카드에서의 모양을 확인할 수 있습니다.</li>
+          <li><strong>흐림은 음수 불가</strong>: blur는 0 이상만 허용되고, 0이면 경계가 선명한 하드 그림자가 됩니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 그림자 속성 가이드
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -351,6 +386,30 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 실제 활용 사례
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">상황</th>
+                <th className="text-left py-2 px-2">추천 시작점</th>
+                <th className="text-left py-2 px-2">조절 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">카드·목록 아이템</td><td>소프트, 레이어드</td><td>투명도를 낮게 유지해 배경과 자연스럽게 분리</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">모달·드롭다운</td><td>레이어드</td><td>Y 오프셋과 흐림을 키워 다른 요소보다 위에 떠 보이게</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">레트로·브루탈리즘 버튼</td><td>하드</td><td>흐림 0, 오프셋만으로 선명한 블록 그림자</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">포커스·강조 효과</td><td>네온</td><td>오프셋 0, 확산을 주어 요소 둘레에 빛나는 테두리</td></tr>
+              <tr><td className="py-2 px-2 font-medium">입력창·눌린 버튼</td><td>인셋</td><td>작은 오프셋과 흐림으로 오목하게 들어간 느낌</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 그림자 디자인 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -359,6 +418,19 @@ function SeoContent() {
           <li><strong>소프트 UI</strong>: 밝은 그림자 + 어두운 그림자 조합 (neumorphism)</li>
           <li><strong>호버 효과</strong>: Y 오프셋과 블러를 늘려 떠오르는 느낌</li>
           <li><strong>성능</strong>: 모바일에서 blur가 큰 그림자는 렌더링 비용이 높음</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>색상 입력 형식</strong>: 색상 텍스트 칸에는 #RRGGBB처럼 6자리 HEX 코드를 입력해야 rgba 값이 정상적으로 계산됩니다. 투명도는 별도의 투명도 슬라이더로 조절합니다.</li>
+          <li><strong>슬라이더 범위</strong>: 오프셋·흐림·확산은 위에 적힌 범위 안에서만 조절됩니다. 더 큰 값이 필요하면 복사한 코드에서 숫자를 직접 수정하면 됩니다.</li>
+          <li><strong>미리보기는 단순 박스</strong>: 실제 페이지에서는 글꼴, 이미지, 주변 요소에 따라 그림자가 다르게 느껴질 수 있으니 적용 후 한 번 더 확인하세요.</li>
+          <li><strong>다크 모드</strong>: 어두운 배경에서는 검은 그림자가 거의 보이지 않습니다. 배경색을 어둡게 바꿔 미리 확인하고, 필요하면 테두리나 밝은 색 그림자를 함께 고려하세요.</li>
+          <li><strong>애니메이션</strong>: box-shadow 값을 직접 transition하면 매 프레임 다시 그려야 하므로 요소가 많을 때 부담이 될 수 있습니다.</li>
         </ul>
       </section>
 
@@ -376,6 +448,14 @@ function SeoContent() {
           {
             question: 'inset 그림자는 언제 사용하나요?',
             answer: '버튼의 눌린 상태, 입력 필드의 안쪽 테두리 효과, 카드의 오목한 영역 등을 표현할 때 사용합니다. 요소가 눌려 들어간 듯한 느낌을 줍니다.',
+          },
+          {
+            question: 'box-shadow와 filter: drop-shadow()는 무엇이 다른가요?',
+            answer: 'box-shadow는 요소의 사각형(또는 둥근 모서리) 박스 모양을 따라 그림자를 그립니다. drop-shadow()는 투명 PNG나 SVG처럼 실제로 보이는 픽셀의 윤곽을 따라 그리지만, 확산(spread)과 inset은 지원하지 않습니다.',
+          },
+          {
+            question: '그림자 1과 그림자 2 중 어느 쪽이 위에 그려지나요?',
+            answer: 'CSS에서는 먼저 나열된 그림자가 위에 그려집니다. 이 도구는 카드 순서대로 코드를 만들기 때문에 그림자 1이 가장 위 레이어가 됩니다.',
           },
         ]}
       />

@@ -126,6 +126,37 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>텍스트 붙여넣기:</strong> 정리할 목록이나 로그를 입력칸에 붙여넣습니다. 한 줄이 하나의 비교 단위가 됩니다.</li>
+          <li><strong>옵션 선택:</strong> 데이터 성격에 맞게 &quot;대소문자 구분&quot;과 &quot;앞뒤 공백 제거&quot;를 켜거나 끕니다. 두 옵션 모두 기본값은 켜짐입니다.</li>
+          <li><strong>통계 확인:</strong> 입력과 동시에 원본 줄 수, 결과 줄 수, 제거된 줄 수가 표시됩니다. 예상보다 많이 또는 적게 지워졌다면 옵션을 다시 점검해 보세요.</li>
+          <li><strong>결과 복사:</strong> 결과 영역 오른쪽 위의 복사 버튼으로 정리된 텍스트를 클립보드에 담아 원하는 곳에 붙여넣습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          별도의 실행 버튼은 없습니다. 입력 내용이나 옵션을 바꾸는 즉시 결과가 다시 계산됩니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 중복 판단은 어떻게 이루어지나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          도구는 입력 텍스트를 줄바꿈 기준으로 나눈 뒤 위에서부터 한 줄씩 읽습니다. 이미 본 줄을 기억해 두는 목록(집합)을 두고,
+          새 줄이 그 목록에 없으면 결과에 추가하고 이미 있으면 건너뛰는 방식입니다. 그래서 <strong>항상 처음 등장한 줄이 남고</strong>, 남은 줄의 상대적인 순서도 원본과 같습니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>줄 전체 일치만 중복:</strong> 한 글자라도 다르면 다른 줄입니다. 일부 단어만 겹치는 비슷한 줄은 그대로 남습니다.</li>
+          <li><strong>대소문자 구분을 끄면:</strong> 비교할 때만 소문자로 바꿔 보고, 결과에는 처음 등장한 줄의 원래 표기가 그대로 남습니다. 예를 들어 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Apple</code>이 먼저 나왔다면 뒤의 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">apple</code>이 제거되고 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Apple</code>이 유지됩니다.</li>
+          <li><strong>앞뒤 공백 제거를 켜면:</strong> 비교뿐 아니라 결과 텍스트에서도 각 줄의 앞뒤 공백이 사라집니다. 들여쓰기를 보존해야 하는 코드라면 이 옵션을 끄고 사용하세요.</li>
+          <li><strong>줄 수 계산:</strong> 원본 줄 수는 줄바꿈으로 나눈 개수라서, 텍스트 끝에 줄바꿈이 하나 더 있으면 빈 줄 하나가 포함되어 계산됩니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           활용 사례
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -194,6 +225,8 @@ kim@example.com`}
           <li><strong>중복이 정보인 경우</strong> — 로그에서 같은 에러가 몇 번 발생했는지가 중요한 상황이라면, 중복을 지우기 전에 횟수를 먼저 세어 두세요.</li>
           <li><strong>CSV 헤더</strong> — 여러 파일을 합친 데이터에는 헤더 행이 중간중간 섞여 있을 수 있습니다. 중복 제거로 하나만 남지만, 그 위치가 맨 위가 아닐 수 있습니다.</li>
           <li><strong>순서가 중요한 데이터</strong> — 이 도구는 처음 등장 순서를 유지하지만, 정렬이 필요하다면 별도로 정렬해야 합니다.</li>
+          <li><strong>한 줄 안의 중복</strong> — 쉼표로 이어진 값처럼 한 줄 안에 반복된 항목은 처리하지 않습니다. 항목을 한 줄에 하나씩 나눈 뒤 사용해야 합니다.</li>
+          <li><strong>원본 백업</strong> — 결과는 별도 영역에 표시되고 입력칸은 그대로 남지만, 중요한 데이터라면 원본 파일을 따로 보관해 두는 것이 안전합니다.</li>
         </ul>
       </section>
 
@@ -222,10 +255,6 @@ kim@example.com`}
           {
             question: '눈으로 보기엔 같은 줄인데 중복 제거가 안 돼요.',
             answer: '줄 끝 공백이나 윈도우 줄바꿈(CRLF)이 섞인 경우가 많습니다. "앞뒤 공백 제거" 옵션을 켜면 대부분 해결됩니다. 대소문자만 다른 경우라면 "대소문자 구분"을 끄세요.',
-          },
-          {
-            question: '몇 줄이 제거됐는지 알 수 있나요?',
-            answer: '결과 영역에서 원본과 처리 후의 줄 수를 비교하면 제거된 개수를 확인할 수 있습니다. 중복 발생 횟수 자체가 중요한 로그 분석에는 단어 빈도 도구가 더 적합합니다.',
           },
           {
             question: '입력한 텍스트가 서버로 전송되나요?',

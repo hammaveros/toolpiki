@@ -407,6 +407,29 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 How to Use the Wheel
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">Edit the starter items</strong>: The wheel opens with Option 1, Option 2, and Option 3. Click any name field and type over it to rename the slice instantly.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Add or remove entries</strong>: Type into the &quot;Add new item&quot; box and press Enter or the Add button. Use the × button next to an entry to delete it. The wheel always keeps between 2 and 12 items.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Adjust weights (optional)</strong>: Enter any whole number from 1 to 1000. The live percentage beside each field updates immediately, and the slices are redrawn to match those odds.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Spin</strong>: Press the Spin button. The wheel turns for about four seconds and gradually slows down. Whatever slice the red pointer on the right lands on is the winner.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Read and share the result</strong>: The winning entry appears in large text along with share buttons. Want another round with the same setup? Just press Spin again.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           Weight Examples
         </h2>
         <div className="overflow-x-auto">
@@ -474,6 +497,31 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💡 Tips for Smoother Draws
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Draw an order without repeats</strong>: For presentation or cleaning order, spin once, write down the winner, remove that entry with the × button, and spin again until everyone has a slot.</li>
+          <li><strong>Keep labels short</strong>: Names longer than eight characters are shortened on the wheel itself, and very thin slices hide their label entirely. The full name still appears in the result card and in the item list.</li>
+          <li><strong>Agree on weights first</strong>: When a group is watching, show the item list with its percentages before you spin so nobody feels the odds were tweaked afterward.</li>
+          <li><strong>Use it for low-stakes penalties</strong>: Party forfeits such as singing a song or buying the next round of coffee work well because everyone can watch the wheel slow down in real time.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ Fairness, Privacy, and Limits
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Every spin draws a fresh amount of rotation from the browser&apos;s built-in random number generator (Math.random): five to ten full turns plus a random extra angle. Because each spin is independent, the timing of your click and the previous result have no influence on the next outcome.
+          All calculations run locally in your browser, and the items you type are not sent to a server while you spin. Keep in mind that a share link does contain your item names and weights in the URL, so avoid putting sensitive personal details into entries you plan to share.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          This wheel is designed for everyday decisions, classroom activities, and party games. It is not a gambling device and should not be used for betting with real money or for official drawings that require audited, legally binding randomness.
+        </p>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -492,6 +540,10 @@ function SeoContent() {
           {
             question: 'Can I show a friend the exact same spin?',
             answer: 'Yes — the Share button encodes items, weights, the winning index, and the precise final rotation angle into a URL. When your friend opens that link, they see the same wheel spinning to the same stopping position as a verifiable replay.',
+          },
+          {
+            question: 'Can I add more than 12 items?',
+            answer: 'No, a single wheel holds up to 12 entries. Beyond that the slices become too narrow for their labels to stay readable. If you have a longer list, split it into groups, spin each group once, and then spin a final wheel made of the group winners.',
           },
         ]}
       />

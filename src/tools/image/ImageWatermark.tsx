@@ -361,6 +361,24 @@ function SeoContent() {
           <strong>9방향 배치</strong> 또는 이미지 전체를 대각선으로 덮는 <strong>타일 반복 배치</strong>를 지원합니다.
           모든 처리는 브라우저 Canvas에서만 이루어지며, 이미지가 서버로 전송되지 않아 안전합니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          사진을 온라인에 올리는 순간 누구나 쉽게 저장하고 다시 올릴 수 있습니다. 워터마크는 이런 무단 재사용을 완전히 막지는 못하지만,
+          이미지의 출처와 사용 목적을 사진 자체에 새겨 두어 도용을 번거롭게 만들고, 퍼져 나가더라도 원래 주인이 누구인지 알 수 있게 해 줍니다.
+          별도의 프로그램 설치나 회원가입 없이 이미지 한 장을 올리고 문구만 입력하면 바로 결과를 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 업로드</strong> — 워터마크를 넣을 사진을 한 장 선택합니다. 업로드하면 원본 크기 그대로 미리보기가 표시됩니다.</li>
+          <li><strong>문구 입력</strong> — 이름, 블로그 주소, 사용 목적 등 표시할 텍스트를 입력합니다. 입력과 동시에 미리보기에 반영됩니다.</li>
+          <li><strong>스타일 조절</strong> — 글자 크기(12~200px), 색상, 불투명도(5~100%), 회전 각도(-90°~90°)를 슬라이더로 맞춥니다.</li>
+          <li><strong>위치 선택</strong> — 3×3 버튼 중 하나를 눌러 한 곳에 배치하거나, &lsquo;타일로 반복 배치&rsquo;를 눌러 사진 전체에 반복해서 넣습니다.</li>
+          <li><strong>형식 선택 후 다운로드</strong> — PNG 또는 JPEG를 고르고 다운로드하면 &lsquo;원본파일명_watermark&rsquo; 이름으로 저장됩니다.</li>
+        </ol>
       </section>
 
       <section>
@@ -387,6 +405,34 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 이런 상황에서 유용해요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-3">
+          <li>
+            <strong className="text-gray-900 dark:text-white">신분증·서류 사본에 용도 표기</strong><br />
+            신분증, 통장 사본, 사업자등록증 등을 제출할 때 &lsquo;OO 제출용, 그 외 사용 불가&rsquo;처럼 용도와 날짜를 적어 두면
+            사본이 다른 곳에 악용될 가능성을 줄일 수 있습니다. 이때는 <strong>타일 반복 배치</strong>로 문서 전체를 덮어야
+            특정 부분만 잘라 쓰기 어렵습니다. 단, 이름·사진 등 확인이 필요한 정보가 읽히도록 불투명도는 적당히 낮추세요.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">포트폴리오·작업 시안 공유</strong><br />
+            디자인 시안, 일러스트, 사진 작품을 클라이언트나 커뮤니티에 미리 보여줄 때 작가명이나 &lsquo;SAMPLE&rsquo; 문구를 넣으면
+            확정 전 결과물이 그대로 쓰이는 일을 막는 데 도움이 됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">중고거래 사진</strong><br />
+            판매 글에 올린 실물 사진이 다른 사기 글에 재사용되는 경우가 있습니다. 닉네임과 날짜를 사진 한쪽에 넣어 두면
+            본인이 직접 찍은 사진이라는 점을 보여줄 수 있고, 구매자도 사진의 출처를 확인하기 쉬워집니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">블로그·SNS 이미지</strong><br />
+            직접 찍은 여행·음식 사진에 블로그 이름이나 계정명을 작게 넣어 두면, 이미지가 퍼져도 출처가 남습니다.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 워터마크 설정 가이드
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -403,6 +449,57 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 효과적인 워터마크를 위한 팁
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>잘라내기 쉬운 위치는 피하기</strong> — 모서리 끝에 작게 넣은 워터마크는 크롭 한 번으로 사라집니다.
+            보호가 중요하다면 피사체와 겹치는 정중앙이나 타일 반복을 고려하세요.
+          </li>
+          <li>
+            <strong>글자 크기는 이미지 해상도 기준으로</strong> — 글자 크기는 원본 픽셀 기준으로 적용됩니다.
+            4000px짜리 사진에 48px 문구를 넣으면 축소해서 볼 때 거의 보이지 않을 수 있으니 미리보기로 확인하며 키우세요.
+          </li>
+          <li>
+            <strong>불투명도는 용도별로</strong> — 감상용 사진은 20~40%로 은은하게, 서류 사본처럼 재사용을 막아야 하는 경우는 50% 이상으로 또렷하게 설정합니다.
+          </li>
+          <li>
+            <strong>반복 배치의 간격</strong> — 타일 모드의 간격은 글자 크기와 문구 길이에 따라 자동으로 정해집니다.
+            더 촘촘하게 덮고 싶다면 글자 크기를 줄이면 되고, 듬성듬성하게 하려면 키우면 됩니다.
+          </li>
+          <li>
+            <strong>문구는 짧고 구체적으로</strong> — 이름만 넣기보다 &lsquo;OO 제출용 2026.01&rsquo;처럼 용도와 날짜를 함께 적으면 재사용이 더 어려워집니다.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 워터마크의 한계
+        </h2>
+        <p className="text-sm leading-relaxed">
+          워터마크는 도용을 <strong>어렵게</strong> 만들 뿐, 완벽하게 막아 주지는 않습니다. 모서리에 있는 표시는 잘라내면 그만이고,
+          단색 배경 위의 반투명 글자는 이미지 편집 프로그램이나 AI 지우개 기능으로 비교적 쉽게 지워질 수 있습니다.
+          타일 반복 배치는 제거에 훨씬 손이 많이 가지만 역시 불가능하지는 않습니다. 따라서 정말 중요한 원본은 처음부터
+          저해상도 이미지만 공유하고, 서류 사본은 꼭 필요한 곳에만 제출하는 습관을 함께 가져가는 것이 좋습니다.
+          이 도구는 눈에 보이는 텍스트 워터마크만 지원하며, 로고 이미지 삽입이나 눈에 보이지 않는 디지털 워터마크 기능은 제공하지 않습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔒 브라우저에서 처리하는 이유
+        </h2>
+        <p className="text-sm leading-relaxed">
+          워터마크가 가장 필요한 이미지는 신분증, 계약서, 개인 사진처럼 민감한 파일인 경우가 많습니다. 이런 파일을 외부 서버에 올려
+          워터마크를 넣는다면 정작 보호하려던 정보를 제3자에게 넘기는 셈이 됩니다. 이 도구는 선택한 이미지를 브라우저 안에서만 읽어
+          Canvas에 그린 뒤 그 결과를 바로 파일로 저장하므로, 이미지가 인터넷으로 전송되지 않습니다. 결과 이미지는 원본과 같은 가로·세로
+          픽셀 크기로 만들어지며, 페이지를 닫거나 &lsquo;이미지 제거&rsquo;를 누르면 불러온 이미지도 화면에서 사라집니다.
+        </p>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -417,6 +514,14 @@ function SeoContent() {
           {
             question: '워터마크가 이미지 전체를 가리지 않게 하려면?',
             answer: '9그리드 중 원하는 모서리(예: 우하단)를 선택하고 불투명도를 30~50%로 낮추면 사진을 크게 가리지 않으면서도 표시가 잘 보입니다.',
+          },
+          {
+            question: '여러 장의 사진에 한 번에 워터마크를 넣을 수 있나요?',
+            answer: '현재는 한 번에 한 장씩 처리합니다. 다만 문구·크기·색상 등 설정값은 이미지를 바꿔도 유지되므로, 다음 사진을 올리고 바로 다운로드하면 같은 스타일로 빠르게 작업할 수 있습니다.',
+          },
+          {
+            question: '워터마크를 마우스로 끌어서 원하는 곳에 놓을 수 있나요?',
+            answer: '드래그 배치는 지원하지 않습니다. 상하좌우와 중앙을 조합한 9가지 위치와 타일 반복 중에서 선택하며, 회전 각도로 기울기를 조절할 수 있습니다.',
           },
         ]}
       />

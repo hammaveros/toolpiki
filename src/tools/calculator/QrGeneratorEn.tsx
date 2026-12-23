@@ -380,6 +380,120 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use (Step by Step)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick a mode</strong>: Choose Text/URL, Wi-Fi, or Contact from the tabs at the top.</li>
+          <li><strong>Enter your data</strong>: For Text/URL, type or paste the content. For Wi-Fi, fill in the network name (SSID), password, and encryption type, and tick Hidden Network if the network does not broadcast its name. For Contact, the name is required; phone, email, company, title, and website are optional.</li>
+          <li><strong>Choose a size</strong>: Select 150, 200, 300, or 400 pixels. Larger sizes are a better starting point for print.</li>
+          <li><strong>Adjust colors</strong>: Change the foreground (module) and background colors, or press Reset Colors to return to black on white.</li>
+          <li><strong>Test, then download</strong>: The preview updates as you type. Point a phone camera at the screen to confirm it scans, then click Download PNG.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 How QR Codes Work
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A QR (Quick Response) code is a two-dimensional barcode that stores data in a grid of dark and light squares called modules.
+          The three large squares in the corners are finder patterns; they let a camera locate the code and work out its angle from any direction.
+          The more data you encode, the more modules the code needs, so the pattern gets denser and each module becomes smaller at the same printed size.
+          Under the standard, a single code can hold up to 7,089 numeric digits or 2,953 bytes of binary data, but shorter content is always easier to scan.
+        </p>
+        <p className="text-sm leading-relaxed mb-3">
+          QR codes also include <strong>error correction</strong>, which lets a scanner recover the data even if part of the code is dirty or covered.
+          The standard defines four levels. This tool does not offer a setting for the level; the table below is general background.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Level</th>
+                <th className="text-left py-2 px-2">Recoverable (approx.)</th>
+                <th className="text-left py-2 px-2">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">L</td><td className="py-2 px-2">about 7%</td><td className="py-2 px-2">Highest data capacity</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">M</td><td className="py-2 px-2">about 15%</td><td className="py-2 px-2">Common balanced choice</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Q</td><td className="py-2 px-2">about 25%</td><td className="py-2 px-2">Surfaces that may get worn or dirty</td></tr>
+              <tr><td className="py-2 px-2 font-medium">H</td><td className="py-2 px-2">about 30%</td><td className="py-2 px-2">Most robust, but a denser pattern</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ Static vs Dynamic QR Codes
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          This tool creates <strong>static QR codes</strong>: your content is encoded directly in the image.
+          That is different from the dynamic QR codes sold by many subscription services.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Aspect</th>
+                <th className="text-left py-2 px-2">Static (this tool)</th>
+                <th className="text-left py-2 px-2">Dynamic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Where data lives</td><td className="py-2 px-2">Inside the QR image itself</td><td className="py-2 px-2">Behind a redirect URL run by the service</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Editing later</td><td className="py-2 px-2">Not possible; create a new code</td><td className="py-2 px-2">Destination can be changed</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Scan analytics</td><td className="py-2 px-2">None</td><td className="py-2 px-2">Often included</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Dependency</td><td className="py-2 px-2">None; keeps working once made</td><td className="py-2 px-2">May stop working if the service ends</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🏆 Common Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Guest Wi-Fi</strong>: Post a Wi-Fi code at a cafe, office, or rental so guests can join without typing a long password.</li>
+          <li><strong>Business cards and name badges</strong>: A Contact code lets people save your name, phone, and email in one scan.</li>
+          <li><strong>Restaurant menus</strong>: Link a table card to an online menu page.</li>
+          <li><strong>Flyers and posters</strong>: Send readers straight to an event page, sign-up form, or video.</li>
+          <li><strong>Product packaging</strong>: Point to manuals, ingredient lists, or support pages.</li>
+          <li><strong>Resumes and portfolios</strong>: Add a code to a printed resume that opens your online portfolio.</li>
+          <li><strong>Classroom materials</strong>: Link worksheets to reference videos or extra reading.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Size and Color Guidelines for Reliable Scanning
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Minimum print size</strong>: Around 2 x 2 cm (0.8 x 0.8 in) for items viewed up close. A common rule of thumb for signs is a code width of about one tenth of the scanning distance.</li>
+          <li><strong>Quiet zone</strong>: Leave a clear light margin around the code, ideally about four modules wide. Do not place text or graphics right up against it.</li>
+          <li><strong>Safe colors</strong>: Black on white is the most dependable. Dark navy or dark green on a light background usually works too.</li>
+          <li><strong>Colors to avoid</strong>: Yellow or pastel foregrounds, and pairs with similar brightness such as red on green.</li>
+          <li><strong>Print resolution</strong>: Aim for at least 300 dpi output; stretching a small screen image for print makes the edges blurry.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations and Things to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>External API</strong>: The QR image is requested from an external QR generation API (api.qrserver.com) with your content, then converted to PNG in your browser. Avoid entering secrets you would not want to send to a third party.</li>
+          <li><strong>Wi-Fi special characters</strong>: The Wi-Fi QR format uses characters such as semicolons, commas, colons, and backslashes as separators. If your SSID or password contains them, some devices may fail to connect, so always test the code first.</li>
+          <li><strong>Contact fields</strong>: Contact codes use the vCard 3.0 format and include only name, phone, email, company, title, and website. Addresses and photos are not included.</li>
+          <li><strong>Output format</strong>: Downloads are PNG only, up to 400 x 400 pixels. Very large prints such as banners may look soft when scaled up.</li>
+          <li><strong>No edits after printing</strong>: A static code cannot be changed, so double-check links and spelling before a large print run.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -393,7 +507,15 @@ function SeoContent() {
           },
           {
             question: 'Where is my generated QR code stored?',
-            answer: 'QR codes are generated in your browser and never uploaded to any server. Use the download button to save the PNG file. Closing the page requires regeneration.',
+            answer: 'Nothing is saved on this site. The image is fetched from an external QR API and converted to PNG in your browser, so use the download button to keep it. If you close the page, you will need to create it again.',
+          },
+          {
+            question: 'Do QR codes expire?',
+            answer: 'Static codes made with this tool have no expiration date. However, if the web page you encoded is deleted or moved, scanning the code will no longer open it, so use a URL you plan to keep for long-lived printed materials.',
+          },
+          {
+            question: 'Do I need a special app to scan it?',
+            answer: 'Recent iPhones and most Android phones can read QR codes with the built-in camera app. On older devices that cannot, a QR scanner app will work.',
           },
         ]}
       />

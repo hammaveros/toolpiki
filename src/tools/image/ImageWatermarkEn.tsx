@@ -361,6 +361,25 @@ function SeoContent() {
           <strong>9-point placement</strong> or a <strong>tiled/repeat pattern</strong> that covers the whole image diagonally.
           Everything runs in the browser Canvas — images are never uploaded to a server.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Once a photo is online, anyone can save it and post it again somewhere else. A watermark cannot stop that completely,
+          but it writes the source and intended purpose directly into the image, which makes reuse more of a hassle and keeps your
+          name attached to the picture even after it spreads. There is nothing to install and no account to create: upload one
+          image, type your text, and the result appears instantly.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Upload an image</strong> — pick a single photo. A live preview appears at its original pixel size.</li>
+          <li><strong>Enter your text</strong> — a name, website, handle, or purpose statement. The preview updates as you type.</li>
+          <li><strong>Adjust the style</strong> — use the sliders for font size (12-200px), opacity (5-100%), and rotation (-90° to 90°), and pick any color.</li>
+          <li><strong>Choose a position</strong> — click one of the 3×3 buttons for a single mark, or &ldquo;Tiled (Repeat)&rdquo; to repeat it across the whole image.</li>
+          <li><strong>Pick a format and download</strong> — choose PNG or JPEG. The file is saved as your original file name followed by &ldquo;_watermark&rdquo;.</li>
+        </ol>
       </section>
 
       <section>
@@ -387,6 +406,36 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ Common Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-3">
+          <li>
+            <strong className="text-gray-900 dark:text-white">Marking copies of ID and documents</strong><br />
+            When you send a copy of your ID, passport, bank statement, or business license, adding a line such as
+            &ldquo;For XYZ rental application only, March 2026&rdquo; makes it much harder to reuse that copy for anything else.
+            Use <strong>tiled mode</strong> so the note covers the entire document and cannot simply be cropped out, and keep
+            the opacity moderate so the details the recipient needs to verify are still readable.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Portfolios and client proofs</strong><br />
+            Designers, illustrators, and photographers often share drafts before a project is approved or paid for.
+            Adding your name or a word like &ldquo;PROOF&rdquo; or &ldquo;SAMPLE&rdquo; helps prevent an unfinished or unpaid
+            version from being used as the final asset.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Marketplace listing photos</strong><br />
+            Photos from secondhand listings are sometimes copied into scam listings. Putting your username and the date in
+            a corner shows that you took the picture yourself and lets buyers check where the image came from.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Blog and social media images</strong><br />
+            A small blog name or handle on your travel or food photos keeps the credit attached when the image gets reshared.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Watermark Settings Guide
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -403,6 +452,58 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Tips for an Effective Watermark
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>Avoid easy-to-crop spots</strong> — a tiny mark at the very edge disappears with a single crop.
+            If protection matters, place it over the subject in the center or use tiled mode.
+          </li>
+          <li>
+            <strong>Size the text for the image resolution</strong> — font size is applied in original pixels.
+            On a 4000px-wide photo, 48px text can be nearly invisible when the image is viewed scaled down, so check the preview and size up as needed.
+          </li>
+          <li>
+            <strong>Match opacity to the purpose</strong> — 20-40% keeps photos pleasant to look at, while document copies that must not be reused benefit from 50% or more.
+          </li>
+          <li>
+            <strong>Control tile density with font size</strong> — spacing in tiled mode is calculated automatically from the font size and text length.
+            Smaller text gives a denser pattern; larger text spreads it out.
+          </li>
+          <li>
+            <strong>Keep the text short and specific</strong> — &ldquo;For XYZ only, 2026-03&rdquo; is harder to repurpose than a name alone.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations of Watermarks
+        </h2>
+        <p className="text-sm leading-relaxed">
+          A watermark makes misuse <strong>harder</strong>, not impossible. A corner mark can simply be cropped away, and
+          semi-transparent text over a plain background can often be removed with photo editing software or AI-based erase tools.
+          Tiled watermarks take much more effort to remove, but a determined person can still do it. For truly valuable originals,
+          share only lower-resolution versions, and send document copies only where they are actually required.
+          This tool adds visible text watermarks only; it does not insert logo images or create invisible (digital) watermarks.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔒 Why In-Browser Processing Matters
+        </h2>
+        <p className="text-sm leading-relaxed">
+          The images that most need a watermark are often the most sensitive ones: IDs, contracts, and personal photos.
+          Uploading them to a remote server to add a watermark would hand the very information you are trying to protect to a third party.
+          This tool reads your file locally, draws it onto a Canvas in your browser, and saves the result directly as a new file, so the
+          image never travels over the internet. The output keeps the same width and height in pixels as the original, and clicking
+          &ldquo;Remove Image&rdquo; or closing the page clears the loaded image from the screen.
+        </p>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -417,6 +518,14 @@ function SeoContent() {
           {
             question: 'How do I keep the watermark from covering the whole photo?',
             answer: 'Pick a corner from the 9-grid (e.g. bottom-right) and lower the opacity to 30-50% so the mark stays visible without obscuring the photo.',
+          },
+          {
+            question: 'Can I watermark several photos at once?',
+            answer: 'The tool processes one image at a time. Your text, size, color, and other settings stay in place when you load the next image, so you can upload and download a series of photos with the same style quickly.',
+          },
+          {
+            question: 'Can I drag the watermark to any spot?',
+            answer: 'Drag-and-drop placement is not supported. You choose from nine fixed positions or the tiled pattern, and you can tilt the text with the rotation slider.',
           },
         ]}
       />

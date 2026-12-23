@@ -527,6 +527,108 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            왼쪽 <strong>원본 텍스트</strong> 칸에 기준이 되는 이전 버전을, 오른쪽 <strong>비교 텍스트</strong> 칸에 새 버전을 붙여넣습니다.
+          </li>
+          <li>
+            <strong>비교하기</strong> 버튼을 누르거나 입력 칸에서 <strong>Ctrl+Enter</strong>(Mac은 Cmd+Enter)를 누르면 비교 결과가 나타납니다.
+          </li>
+          <li>
+            상단의 통계 배지에서 추가·삭제·수정·동일 줄 수를 먼저 확인해 변경 규모를 파악합니다.
+          </li>
+          <li>
+            <strong>좌우 비교</strong>와 <strong>통합 뷰</strong> 버튼으로 보기 방식을 바꿔 가며 세부 변경 내용을 살펴봅니다.
+          </li>
+          <li>
+            내용을 고쳐서 다시 비교하려면 <strong>다시 편집</strong>을, 입력을 모두 비우려면 <strong>초기화</strong>를 누릅니다. 다시 편집을 누르면 입력했던 텍스트는 그대로 유지됩니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎨 비교 결과 읽는 법
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">표시</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">의미</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">화면에서 보이는 모습</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-green-700 dark:text-green-300">+ 추가</td>
+                <td className="px-3 py-2">비교 텍스트에만 있는 줄</td>
+                <td className="px-3 py-2">초록색 배경, 좌우 비교에서는 오른쪽에만 표시</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-red-700 dark:text-red-300">- 삭제</td>
+                <td className="px-3 py-2">원본 텍스트에만 있는 줄</td>
+                <td className="px-3 py-2">빨간색 배경, 좌우 비교에서는 왼쪽에만 표시</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-yellow-700 dark:text-yellow-300">~ 수정</td>
+                <td className="px-3 py-2">삭제된 줄 바로 뒤에 추가된 줄이 이어지는 경우</td>
+                <td className="px-3 py-2">두 줄을 한 쌍으로 보여주고, 달라진 단어에 진한 배경 표시</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono text-gray-700 dark:text-gray-300">= 동일</td>
+                <td className="px-3 py-2">양쪽에 똑같이 있는 줄</td>
+                <td className="px-3 py-2">배경색 없이 회색 글씨로 표시</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          각 줄 앞의 숫자는 원래 텍스트에서의 줄 번호입니다. 통합 뷰에서는 원본 줄 번호와 비교 줄 번호가 두 칸으로 나뉘어 표시되므로, 결과를 보면서 원래 파일의 몇 번째 줄을 고쳐야 하는지 바로 찾아갈 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 비교는 어떤 원리로 동작하나요?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          두 텍스트를 줄바꿈 기준으로 나눈 뒤, 원본을 비교 텍스트로 바꾸는 데 필요한 <strong>최소한의 추가·삭제 조합</strong>을 찾습니다.
+          이것이 Myers 알고리즘의 핵심으로, 두 텍스트에서 공통으로 남는 줄을 최대한 길게 유지하면서 나머지를 추가 또는 삭제로 분류합니다.
+          그래서 중간에 한 줄만 끼워 넣어도 그 뒤의 모든 줄이 바뀐 것으로 나오지 않고, 끼워 넣은 한 줄만 추가로 표시됩니다.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          줄 비교가 끝나면 삭제 바로 다음에 추가가 오는 경우를 <strong>수정</strong>으로 묶고, 그 두 줄을 공백 기준으로 단어 단위로 나눠 같은 위치의 단어끼리 비교해 달라진 부분을 강조합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>대소문자·공백 무시 옵션이 없습니다.</strong> 글자 하나, 공백 하나만 달라도 다른 줄로 판단합니다. 줄 끝 공백이나 탭/스페이스 차이도 변경으로 잡힙니다.
+          </li>
+          <li>
+            <strong>마지막 줄바꿈 차이:</strong> 한쪽 텍스트만 끝에 줄바꿈이 있으면 그 부분이 빈 줄 하나의 추가 또는 삭제로 표시됩니다. 내용은 같은데 변경이 한 줄 잡힌다면 텍스트 끝을 확인해 보세요.
+          </li>
+          <li>
+            <strong>단어 하이라이트는 위치 기준입니다.</strong> 문장 앞부분에 단어가 하나 끼어들면 그 뒤 단어들의 위치가 밀려 나머지도 모두 강조될 수 있습니다. 이때는 줄 전체를 직접 비교해 보는 것이 정확합니다.
+          </li>
+          <li>
+            <strong>입력 크기 제한:</strong> 한쪽 텍스트가 50,000줄을 넘으면 비교할 수 없습니다. 차이가 아주 많은 대용량 텍스트는 브라우저 성능에 따라 처리 시간이 길어질 수 있습니다.
+          </li>
+          <li>
+            <strong>순수 텍스트 비교입니다.</strong> 워드·PDF 같은 파일의 서식(굵게, 색상 등)은 비교하지 않으므로, 본문 텍스트만 복사해서 붙여넣어야 합니다.
+          </li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">🔒 개인정보 안내</p>
         <p className="text-indigo-800 dark:text-indigo-300">
@@ -548,6 +650,14 @@ function SeoContent() {
           {
             question: '입력한 텍스트가 서버로 전송되나요?',
             answer: '아니요, 모든 비교 처리는 브라우저 내에서 이루어지며 서버로 데이터를 전송하지 않습니다. 민감한 코드나 문서도 안심하고 비교할 수 있습니다.',
+          },
+          {
+            question: '코드가 아닌 일반 문서나 글도 비교할 수 있나요?',
+            answer: '네, 가능합니다. 다만 줄 단위로 비교하기 때문에 한 문단이 줄바꿈 없이 한 줄로 이어져 있으면 단어 하나만 바뀌어도 문단 전체가 수정된 줄로 표시됩니다. 문장마다 줄을 나눈 뒤 비교하면 바뀐 위치를 훨씬 세밀하게 확인할 수 있습니다.',
+          },
+          {
+            question: '비교 결과를 저장하거나 다른 사람에게 공유할 수 있나요?',
+            answer: '이 도구에는 결과 저장이나 공유 링크 기능이 없고, 페이지를 닫으면 입력한 내용과 결과가 사라집니다. 결과를 남겨야 한다면 화면을 캡처하거나 원본·비교 텍스트를 따로 보관해 두었다가 다시 붙여넣어 비교하면 됩니다.',
           },
         ]}
       />

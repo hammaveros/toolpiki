@@ -318,6 +318,35 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick a type</strong> — Choose Normal, Protanopia, Deuteranopia, Tritanopia, or Achromatopsia from the buttons at the top. A short description of the selected type appears below the buttons.</li>
+          <li><strong>Add an image</strong> — Drag an image onto the dashed area or click it to pick a file. Screenshots, banners, and chart exports all work.</li>
+          <li><strong>Compare side by side</strong> — The original appears on the left and the simulated version on the right. Switching the type button recalculates the result instantly.</li>
+          <li><strong>Check the palette</strong> — The Color Palette Comparison card shows 12 basic colors, with the original on top and the simulated swatch underneath. It works even before you upload anything.</li>
+          <li><strong>Review another image</strong> — Click &quot;Choose Another Image&quot; to return to the upload area and test the next file.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔬 How the Simulation Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The human retina has three kinds of cone cells that respond to long (L), medium (M), and short (S) wavelengths of light.
+          The brain compares the signals from these three cones to tell colors apart. In protanopia the L cones do not work,
+          in deuteranopia the M cones do not work, and in tritanopia the S cones do not work, so one axis of color discrimination is lost.
+        </p>
+        <p className="text-sm leading-relaxed">
+          This tool multiplies the RGB value of every pixel by a 3x3 matrix for the selected type, pulling colors that become hard to
+          distinguish toward similar values. Achromatopsia is shown as grayscale using standard luminance weights
+          (0.299 red, 0.587 green, 0.114 blue). All processing happens on a canvas inside your browser.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Color Vision Deficiency Types
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -352,6 +381,67 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎨 Choosing Safer Color Pairs
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Two colors that look clearly different to you can collapse into one for someone with red-green deficiency.
+          These are common problem pairs and safer alternatives.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Pair to Avoid</th>
+                <th className="text-left py-2 px-2">Problem</th>
+                <th className="text-left py-2 px-2">Alternative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Red and green</td><td>Look nearly identical</td><td>Blue and orange</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Green and brown</td><td>Very hard to separate</td><td>Blue and yellow</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Lime and yellow</td><td>Similar lightness, they merge</td><td>Dark blue and light yellow</td></tr>
+              <tr><td className="py-1.5 px-2">Pink and gray</td><td>Identical once saturation drops</td><td>Increase the lightness gap</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The key is a difference in <strong>lightness</strong>, not just hue. If two colors differ only in hue, they can blur together;
+          if one is clearly darker, people still read them as &quot;dark&quot; and &quot;light&quot; even without seeing the hue.
+          Blue tends to stay relatively stable across most deficiency types, which makes it a good anchor color.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Practical Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>UI reviews</strong> — Capture screens that use color for meaning (success and error states, required fields, sale prices) and confirm the information survives.</li>
+          <li><strong>Maps and infographics</strong> — Check that neighboring regions or transit lines do not merge into a single color.</li>
+          <li><strong>Charts in slides and reports</strong> — Upload a chart export to see whether legend colors stay distinct and highlight colors stay visible.</li>
+          <li><strong>Games and learning material</strong> — If teams or item tiers are coded by color, compare them under both red-green and blue-yellow types.</li>
+          <li><strong>Data visualization</strong> — Combine the check with non-color cues such as direct labels, dashed lines, marker shapes, and bar patterns.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Not a medical test.</strong> This is an approximate simulation for design review. Only an eye care professional can assess your own color vision.</li>
+          <li><strong>Full deficiency only.</strong> Milder forms (anomalous trichromacy) are more common in real life, but this tool shows only the strongest form with no severity slider.</li>
+          <li><strong>Simplified linear model.</strong> The matrix is applied directly to RGB values, so gamma, individual variation, and lighting are not modeled.</li>
+          <li><strong>Display differences.</strong> Monitor brightness, color profiles, and night modes can shift how the result looks.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Treat the simulator as a fast first pass for spotting risky color combinations, then confirm important screens with
+          contrast checks and, ideally, feedback from people who actually have color vision deficiency.
+        </p>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -366,6 +456,14 @@ function SeoContent() {
           {
             question: 'Are my images sent to a server?',
             answer: 'No, all image processing is done locally in your browser. For privacy protection, images are never uploaded anywhere.',
+          },
+          {
+            question: 'Why do the palette swatches change when I switch types?',
+            answer: 'Each type uses a different transformation, so the same 12 colors shift differently. Watching which swatches start to look alike is a quick way to spot pairs to avoid in your own design.',
+          },
+          {
+            question: 'Can I use it without uploading an image?',
+            answer: 'Yes. The Color Palette Comparison card is always visible, so you can switch between types and compare the basic colors without any file.',
           },
         ]}
       />

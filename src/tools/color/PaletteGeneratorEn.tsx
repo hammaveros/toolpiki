@@ -294,14 +294,85 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick a base color</strong>: Use the color picker or type a six-digit HEX code including the hash, such as <code className="px-1 rounded bg-gray-100 dark:bg-gray-800 font-mono text-xs">#3B82F6</code>. No idea where to start? Press <strong>Random</strong> to get an arbitrary starting color.</li>
+          <li><strong>Choose a palette type</strong>: Complement, Analogous, Triadic, Tetradic, or Mono.</li>
+          <li><strong>Click Generate</strong>: The palette does not update on its own. After changing the base color or the type, press Generate again. The Random button only changes the base color, so the same applies there.</li>
+          <li><strong>Copy colors</strong>: Click any segment of the color strip to copy its HEX code to the clipboard, or use the cards below, which show both HEX and RGB values with a copy button.</li>
+          <li><strong>Export as CSS variables</strong>: The CSS Variables panel lists every color as --color-1, --color-2, and so on. One click copies the whole block.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 What Each Palette Type Actually Generates
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The tool converts your base color to <strong>HSL (hue, saturation, lightness)</strong>, then rotates the hue angle or shifts lightness and saturation to calculate new colors.
+          Here is exactly what each type produces.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Type</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Colors</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">Complement</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Base color, its 180° opposite, the base 20% darker, the opposite 20% lighter, and the base at half saturation</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">Analogous</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Hue at -30°, -15°, base, +15°, +30° (saturation and lightness unchanged)</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">Triadic</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Base color, +120°, +240°, plus a darker and a lighter version of the base (15% lightness each way)</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">Tetradic</td><td className="py-2 px-2">4</td><td className="py-2 px-2">Base color, +90°, +180°, +270°</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Mono</td><td className="py-2 px-2">5</td><td className="py-2 px-2">Hue and saturation fixed; lightness set to 90%, 70%, the base value, 30%, and 10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Lightness adjustments are kept within a 10% to 90% range so variants never become pure white or pure black.
+          For example, if your base color already sits at 85% lightness, the &quot;opposite 20% lighter&quot; swatch in the Complement palette stops at 90%.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 Practical Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Blog or portfolio themes</strong>: Start from one favorite color and use the Mono palette to split background, card, and body text tones for a consistent look.</li>
+          <li><strong>Slides and charts</strong>: When a chart has three or four data series, Triadic or Tetradic palettes give you hues that are easy to tell apart.</li>
+          <li><strong>Early UI prototypes</strong>: Export the palette as CSS variables before a final design exists. Later you can swap the values in one place and every component updates.</li>
+          <li><strong>Illustrations and thumbnails</strong>: Analogous colors sit close together on the wheel, which works well for gradients and soft background compositions.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Palette Usage Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>60-30-10 rule</strong>: Primary 60%, secondary 30%, accent 10%</li>
-          <li><strong>Brand colors</strong>: Complementary or triadic for memorable combinations</li>
-          <li><strong>UI design</strong>: Monochromatic for consistent themes</li>
-          <li><strong>Check contrast</strong>: Verify text/background contrast for accessibility</li>
-          <li><strong>Consider context</strong>: Adjust colors based on medium (web/print/video)</li>
+          <li><strong>60-30-10 rule</strong>: Primary 60% (large areas and backgrounds), secondary 30% (sections and cards), accent 10% (buttons and icons).</li>
+          <li><strong>Brand colors</strong>: Complementary or triadic combinations create strong contrast, which helps logos and key visuals stand out.</li>
+          <li><strong>UI design</strong>: Dashboards with dense information often benefit from a monochromatic base, with a single contrasting color reserved for highlights.</li>
+          <li><strong>Check contrast</strong>: Pair each color with your background and verify text contrast. WCAG recommends at least 4.5:1 for normal body text.</li>
+          <li><strong>Consider context</strong>: Vivid sRGB colors on screen can look duller in CMYK print, so test on the medium you will actually use.</li>
+          <li><strong>Add neutrals</strong>: Five colors rarely cover a full interface. Plan a separate set of three to five grays for borders, muted text, and surfaces.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>HSL lightness is not perceived brightness</strong>: At the same 50% lightness, yellow looks much brighter than blue. Palettes that only rotate the hue can therefore feel uneven in visual weight.</li>
+          <li><strong>No automatic accessibility check</strong>: The tool calculates color relationships only. Use a dedicated contrast checker before using any of these colors for text.</li>
+          <li><strong>HEX input format</strong>: The tool expects the full #RRGGBB format. Three-digit shorthand like #FFF or color names like red are not parsed correctly.</li>
+          <li><strong>Gray base colors</strong>: White, gray, and black have zero saturation, so rotating the hue just returns the same gray. Start with a color that has at least some saturation.</li>
+          <li><strong>Treat results as a starting point</strong>: A mathematically derived palette is not automatically a beautiful one. Apply it to a real layout and fine-tune saturation or lightness by eye.</li>
         </ul>
       </section>
 
@@ -319,6 +390,14 @@ function SeoContent() {
           {
             question: 'How do I use the CSS variables?',
             answer: 'Declare variables in :root and use them as var(--color-1). In Tailwind, add them to extend colors and use classes like bg-color-1.',
+          },
+          {
+            question: 'Why does the Tetradic palette only have four colors?',
+            answer: 'Tetradic harmony divides the color wheel into four points spaced 90 degrees apart, so the base color plus three rotations gives four colors. Because all four hues differ strongly, it usually works best when one color dominates and the others are used in small areas.',
+          },
+          {
+            question: 'Is one five-color palette enough for dark mode too?',
+            answer: 'Usually not. Most design systems define separate light and dark variants of each color. Saturated colors that look fine on white can feel harsh on a dark background, so dark-mode versions are often slightly less saturated and lighter.',
           },
         ]}
       />

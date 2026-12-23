@@ -737,6 +737,21 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          상단 탭에서 목적에 맞는 모드를 고르고 숫자만 입력하면 결과가 바로 갱신됩니다. 별도의 계산 버튼은 없습니다.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>기본 계산</strong>: 원금, 연이율, 기간(년·개월·일)을 입력하고 단리 또는 복리를 고릅니다. 복리를 선택하면 월·분기·연 복리 주기를 정할 수 있고, 일반과세(15.4%)와 비과세 중 하나를 선택하면 세전·세후 이자와 실수령액, 연도별 누적표가 함께 표시됩니다.</li>
+          <li><strong>정기 적립</strong>: 월 적립금, 적립 기간(개월), 연이율을 넣으면 총 납입액과 이자, 세금(15.4%), 세후 만기 금액을 12개월 단위로 보여줍니다.</li>
+          <li><strong>상품 비교</strong>: 같은 원금과 기간에서 최대 3개 상품의 이율을 입력하면 월복리·일반과세 기준 세후 만기 금액 순으로 정렬하고, 1위와 2위의 금액 차이를 알려줍니다.</li>
+          <li><strong>목표 역산</strong>: 목표 금액을 정한 뒤 필요 기간, 필요 원금, 필요 이율 중 하나를 구할 수 있습니다. 나머지 두 값을 입력하면 월복리 기준으로 역산합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 단리 vs 복리 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -760,6 +775,37 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 같은 조건, 이자 방식별 계산 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          원금 1,000만 원을 연 5%로 3년간 맡겼을 때를 예로 들어 보겠습니다. 공식에서 P는 원금, r은 연이율(0.05), t는 기간(년), n은 1년에 이자가 붙는 횟수입니다.
+          단리는 10,000,000 × 0.05 × 3으로 이자가 정확히 150만 원이고, 복리는 붙은 이자가 다시 원금에 합쳐지기 때문에 같은 이율이라도 이자가 더 많아집니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2">방식</th>
+                <th className="text-right py-2 px-2">세전 만기 금액</th>
+                <th className="text-right py-2 px-2">세전 이자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">단리</td><td className="py-2 px-2 text-right">11,500,000원</td><td className="py-2 px-2 text-right">1,500,000원</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">연 복리 (n=1)</td><td className="py-2 px-2 text-right">11,576,250원</td><td className="py-2 px-2 text-right">1,576,250원</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">분기 복리 (n=4)</td><td className="py-2 px-2 text-right">약 11,607,545원</td><td className="py-2 px-2 text-right">약 1,607,545원</td></tr>
+              <tr><td className="py-2 px-2 font-medium">월 복리 (n=12)</td><td className="py-2 px-2 text-right">약 11,614,722원</td><td className="py-2 px-2 text-right">약 1,614,722원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          월 복리 결과에 일반과세 15.4%를 적용하면 세금은 약 248,667원이고, 세후 이자는 약 1,366,055원, 세후 실수령액은 약 11,366,055원이 됩니다.
+          3년 정도의 짧은 기간에는 방식별 차이가 10만 원 안팎이지만, 기간이 10년, 20년으로 늘어나면 격차가 훨씬 크게 벌어집니다. 연도별 누적표를 보면 해마다 이자가 늘어나는 속도를 직접 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 이자 계산 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -768,6 +814,35 @@ function SeoContent() {
           <li><strong>72의 법칙</strong>: 72 ÷ 연이율 = 원금 2배 되는 기간 (예: 6% → 12년)</li>
           <li><strong>실효이율 확인</strong>: 복리는 명목이율보다 실효이율이 높음</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⏳ 72의 법칙으로 2배 되는 기간 어림하기
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          72의 법칙은 72를 연이율(%)로 나누면 연 복리 기준으로 원금이 두 배가 되는 데 걸리는 햇수를 대략 알 수 있다는 암산법입니다.
+          정확한 값은 ln 2 ÷ ln(1 + r)로 구하는데, 연 4~10% 구간에서는 72의 법칙과 거의 차이가 없어서 계산기 없이 감을 잡을 때 유용합니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2">연이율</th>
+                <th className="text-right py-2 px-2">72의 법칙</th>
+                <th className="text-right py-2 px-2">실제 (연 복리)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">4%</td><td className="py-2 px-2 text-right">18년</td><td className="py-2 px-2 text-right">약 17.7년</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">6%</td><td className="py-2 px-2 text-right">12년</td><td className="py-2 px-2 text-right">약 11.9년</td></tr>
+              <tr><td className="py-2 px-2 font-medium">8%</td><td className="py-2 px-2 text-right">9년</td><td className="py-2 px-2 text-right">약 9.0년</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          더 정확한 값이 필요하면 목표 역산 모드의 필요 기간을 이용해 보세요. 예를 들어 원금 5,000만 원을 연 5% 월 복리로 1억 원까지 키우려면 약 13.9년(167개월)이 걸리는 것으로 계산됩니다. 72의 법칙(72 ÷ 5 = 14.4년)보다 조금 짧은 이유는 월 복리가 연 복리보다 이자가 자주 붙기 때문입니다.
+        </p>
       </section>
 
       <section>
@@ -813,6 +888,32 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🐷 예금과 적금, 계산 방식의 차이
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          예금은 목돈을 한 번에 넣고 만기까지 두는 상품이라 기본 계산 모드가 잘 맞습니다. 적금은 매달 일정 금액을 나눠 넣기 때문에 먼저 넣은 돈은 오래, 나중에 넣은 돈은 짧게 이자가 붙습니다. 이 차이를 반영하려면 정기 적립 모드를 사용해야 합니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>정기 적립 모드 공식</strong>: FV = 월 적립금 × [(1 + r)^n − 1] ÷ r (r = 연이율 ÷ 12, n = 개월 수). 매월 말에 납입하고 월 복리로 불어나는 방식입니다.</li>
+          <li><strong>계산 예시</strong>: 월 50만 원씩 36개월, 연 4%이면 총 납입액 1,800만 원, 세전 만기 약 19,090,781원(이자 약 1,090,781원)입니다. 15.4%를 떼면 세후 만기는 약 18,922,801원입니다.</li>
+          <li><strong>은행 적금과의 차이</strong>: 국내 은행 정기적금은 회차별로 단리를 적용하는 경우가 많고, 납입일 기준 계산 방식도 상품마다 다릅니다. 그래서 이 도구의 결과와 은행 안내 금액이 조금 다를 수 있으니, 정확한 금액은 가입하려는 상품 설명서로 확인하세요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 결과를 볼 때 주의할 점
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>이 계산기는 입력한 이율이 기간 내내 고정된다고 가정합니다. 변동금리 상품이나 수익률이 매년 달라지는 투자 상품은 실제 결과와 차이가 납니다.</li>
+          <li>우대금리 조건, 중도해지 이율, 수수료, 물가 상승률은 반영하지 않습니다. 세금도 일반과세 15.4% 또는 비과세 두 가지만 지원하며, 세금우대 같은 저율과세나 금융소득종합과세는 따로 계산하지 않습니다.</li>
+          <li>상품 비교 모드와 정기 적립 모드는 일반과세 15.4%가 항상 적용됩니다. 비과세 상품을 비교하려면 기본 계산 모드에서 비과세를 선택해 하나씩 확인하세요.</li>
+          <li>모든 결과는 원 단위로 반올림한 참고용 추정치이며 금융 상품 가입이나 투자를 권유하는 조언이 아닙니다. 실제 이자는 금융기관의 약관과 계산 기준을 따릅니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -827,6 +928,14 @@ function SeoContent() {
           {
             question: '비과세 상품은 뭔가요?',
             answer: 'ISA, 청년희망적금, 조합예금 등 일정 조건 충족 시 이자소득세 15.4%가 면제됩니다. 계산기에서 비과세 옵션으로 시뮬레이션 가능합니다.',
+          },
+          {
+            question: '기간을 개월이나 일 단위로 입력하면 어떻게 계산되나요?',
+            answer: '기본 계산 모드는 입력한 기간을 연 단위로 바꿔서 계산합니다. 개월은 12로, 일은 365로 나누므로 예를 들어 90일은 약 0.25년으로 처리됩니다. 기간이 1년 이하이면 연도별 누적표 없이 결과만 표시됩니다.',
+          },
+          {
+            question: '목표 역산에서 매달 추가로 넣는 돈도 반영되나요?',
+            answer: '아니요. 목표 역산은 처음 넣은 원금 한 번만 월 복리로 굴린다고 가정합니다. 매달 적립하는 경우는 정기 적립 모드에서 적립 기간이나 월 적립금을 바꿔 가며 목표 금액에 맞춰 보세요.',
           },
         ]}
       />

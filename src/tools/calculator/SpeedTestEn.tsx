@@ -378,9 +378,10 @@ function SeoContent() {
           📶 What is Internet Speed Test?
         </h2>
         <p className="text-sm leading-relaxed">
-          <strong className="text-gray-900 dark:text-white">Internet Speed Test measures your connection's download, upload, and latency (ping).</strong>{' '}
-          Uses <strong>Cloudflare's global edge servers</strong> for accurate measurements.
-          Tests with <strong>various file sizes (100KB-5MB)</strong> to provide results close to real-world usage.
+          <strong className="text-gray-900 dark:text-white">Internet Speed Test measures your connection&apos;s download, upload, and latency (ping).</strong>{' '}
+          It exchanges real data with <strong>Cloudflare&apos;s speed test servers</strong> and calculates speed from how long each transfer takes.
+          Downloads use chunks of up to <strong>25MB</strong> and uploads up to <strong>5MB</strong>, sent over several connections at once, so results are close to real-world usage.
+          Nothing to install and no sign-up required: it runs right in your browser.
           Check if your speed is suitable for <strong>gaming, streaming, or video calls</strong>.
         </p>
 
@@ -388,6 +389,93 @@ function SeoContent() {
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key Point</p>
           <p className="text-blue-800 dark:text-blue-300"><strong>Ping</strong> matters most for gaming; <strong>download bandwidth</strong> matters most for streaming.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Click <strong>Start Speed Test</strong>. For a cleaner result, pause videos or downloads running in other tabs first.</li>
+          <li>The test runs automatically in three stages: ping, then download, then upload. The ring changes color (purple, blue, green) to show the current stage.</li>
+          <li>While a stage is running, the number in the center shows the speed of the latest round. Click <strong>Stop Test</strong> at any time to cancel.</li>
+          <li>When finished, you get four values (download and upload in Mbps, ping and jitter in ms) plus a rating based on download speed.</li>
+          <li>Click <strong>Test Again</strong> to compare runs. Up to the last 5 results are listed in Test History. History is kept in memory only and is cleared when you reload the page.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How This Tool Measures Speed
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Ping</strong>: five tiny requests are sent and the average round-trip time is reported. <strong>Jitter</strong> is the standard deviation of those five values, i.e. how much they spread around the average.</li>
+          <li><strong>Download</strong>: two 100KB requests warm up the connection first. Then 4 parallel connections download 10MB, 10MB, and 25MB in three rounds. Each round&apos;s speed is the total data received divided by the time of the slowest connection.</li>
+          <li><strong>Upload</strong>: after the same warm-up, 3 parallel connections send 2MB, 5MB, and 5MB in three rounds.</li>
+          <li><strong>Final value</strong>: the slowest of the three rounds is dropped and the remaining two are averaged, so a single momentary hiccup does not drag down the whole result.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Multiple connections are used because a single connection often cannot fill a fast line on its own.
+          For reference, one full test transfers roughly 180MB of download and 36MB of upload data.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📖 What Each Result Tells You
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Download</strong>: low values show up as lower video quality and buffering.</li>
+          <li><strong>Upload</strong>: low values make your own video look blocky on calls and slow down file and photo uploads.</li>
+          <li><strong>Ping</strong>: high values cause delayed controls in games and awkward pauses in conversations.</li>
+          <li><strong>Jitter</strong>: high values cause choppy audio and sudden lag spikes, even when the average ping looks fine.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Mbps vs MB/s
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Internet plans and speed tests use <strong>Mbps (megabits per second)</strong>, while browsers and game launchers usually show downloads in <strong>MB/s (megabytes per second)</strong>.
+          One byte is 8 bits, so <strong>MB/s = Mbps / 8</strong>.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Test result</th>
+                <th className="text-left py-2 px-2">Theoretical max download</th>
+                <th className="text-left py-2 px-2">1GB file (theoretical)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">100 Mbps</td><td className="font-mono">12.5 MB/s</td><td>About 80 seconds</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">500 Mbps</td><td className="font-mono">62.5 MB/s</td><td>About 16 seconds</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">1,000 Mbps</td><td className="font-mono">125 MB/s</td><td>About 8 seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Real downloads are often slower than this because the remote server and your disk write speed also play a role.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🏷️ How the Speed Rating Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The rating on the result screen is based on download speed only. Upload and ping are not factored in, so check them separately for calls and gaming.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-1 list-disc list-inside">
+          <li><strong>Excellent</strong>: 100 Mbps or more</li>
+          <li><strong>Great</strong>: 50 to 100 Mbps</li>
+          <li><strong>Good</strong>: 25 to 50 Mbps</li>
+          <li><strong>Fair</strong>: 10 to 25 Mbps</li>
+          <li><strong>Slow</strong>: 5 to 10 Mbps</li>
+          <li><strong>Poor</strong>: under 5 Mbps</li>
+        </ul>
       </section>
 
       <section>
@@ -413,6 +501,10 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          These figures are general guidelines for a single device, and individual services may have different requirements, so treat them as a reference only.
+          In a household where several people are online at once, add up the needs of each active device.
+        </p>
       </section>
 
       <section>
@@ -424,6 +516,20 @@ function SeoContent() {
           <li><strong>Router placement</strong>: Place centrally without obstacles, elevated position recommended</li>
           <li><strong>Channel change</strong>: Use 5GHz WiFi or switch to less congested channel</li>
           <li><strong>Test timing</strong>: Avoid peak hours (evening) for more accurate results</li>
+          <li><strong>Close background traffic</strong>: Cloud backups, game updates, and other devices streaming video all share the same bandwidth</li>
+          <li><strong>Test more than once</strong>: Run the test a few times and at different times of day before drawing conclusions</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Ping may read higher than in games</strong>: this tool measures the round trip of an HTTP request from your browser, which includes request handling time. Use it to compare runs over time rather than matching it against a command-line ping or an in-game number.</li>
+          <li><strong>It measures the path to Cloudflare</strong>: speeds to a specific game server or an overseas website take a different route and may differ.</li>
+          <li><strong>Device limits</strong>: an older phone or a browser with many busy tabs can become the bottleneck before your connection does.</li>
+          <li><strong>VPNs and security software</strong>: VPNs, proxies, and web-scanning features in some antivirus tools add an extra hop and usually lower the result.</li>
         </ul>
       </section>
 
@@ -441,6 +547,14 @@ function SeoContent() {
           {
             question: 'My result is lower than my advertised speed',
             answer: 'Advertised speeds are theoretical maximums. WiFi loss, router performance, server distance, and network congestion typically result in 70-90% of advertised speeds. Try testing with a wired connection.',
+          },
+          {
+            question: 'I pay for gigabit internet but only get around 100 Mbps. Why?',
+            answer: 'The most common cause is a router port or Ethernet cable limited to 100 Mbps. Gigabit speeds need a router with gigabit ports and a Cat5e or better cable. On Wi-Fi, try a 5GHz connection close to the router.',
+          },
+          {
+            question: 'Can I run the test on mobile data?',
+            answer: 'Yes, but a single test uses more than 200MB of data. If your data plan is limited, test on Wi-Fi or run the test less often.',
           },
         ]}
       />

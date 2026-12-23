@@ -233,6 +233,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How to Use It
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Pick a mode</strong>: Tap Yes/No, Coin Flip, Number, or Custom at the top. The active mode is highlighted in blue.</li>
+          <li><strong>Set it up</strong>: Number mode asks for a minimum and a maximum. Custom mode asks for your options, one per line. Yes/No and Coin Flip need no setup at all.</li>
+          <li><strong>Press Decide!</strong>: The display shuffles through random results for about one second, then settles on the final answer. In Custom mode the button stays disabled until you enter at least one option.</li>
+          <li><strong>Check your history</strong>: The last 10 results appear in the Recent History panel, with the newest one highlighted. Use Clear to start fresh.</li>
+          <li><strong>Share the outcome</strong>: Once a result appears, the share buttons create a link. Anyone who opens it sees the same mode and the same result, which is handy for proving who won a coin toss.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           Decision Modes
         </h2>
         <div className="overflow-x-auto">
@@ -290,6 +303,50 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          When Randomness Helps and When It Does Not
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A random pick works best when your options are roughly equal in value and the choice is easy to undo.
+          If you have spent ten minutes going back and forth between two restaurants you would both enjoy, the time spent deliberating already costs more than the difference between them.
+          On the other hand, when one option is clearly better on paper, or when the decision is hard to reverse, chance is a poor substitute for gathering information and setting clear criteria.
+        </p>
+        <div className="grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-100 dark:border-green-900 p-4">
+            <p className="font-semibold text-green-900 dark:text-green-200 mb-2">Good fit</p>
+            <ul className="space-y-1 list-disc list-inside text-green-800 dark:text-green-300">
+              <li>Low-stakes picks like dinner, a movie, or a playlist</li>
+              <li>Fair ordering: who goes first, who presents next</li>
+              <li>Choosing which task to start from a to-do list</li>
+              <li>Breaking a tie when a group cannot agree</li>
+            </ul>
+          </div>
+          <div className="rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900 p-4">
+            <p className="font-semibold text-red-900 dark:text-red-200 mb-2">Better decided another way</p>
+            <ul className="space-y-1 list-disc list-inside text-red-800 dark:text-red-300">
+              <li>Job offers, contracts, or investments</li>
+              <li>Anything involving health or safety</li>
+              <li>Decisions that mainly affect other people</li>
+              <li>Official giveaways that need an auditable draw record</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          Practical Setups for Common Situations
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Setting a speaking order</strong>: List every name in Custom mode, pick one, delete that line, and pick again until everyone has a slot.</li>
+          <li><strong>Classroom cold calls</strong>: Use Number mode with 1 as the minimum and your class size as the maximum, then call on the matching seat or roster number. Both ends of the range can be drawn.</li>
+          <li><strong>Settling a friendly bet</strong>: Flip a coin, then send the share link so nobody can claim the result was different.</li>
+          <li><strong>Choosing a weekend activity</strong>: Write down three or four ideas you would genuinely be happy doing, so any outcome is a good one.</li>
+          <li><strong>Unequal odds without extra tools</strong>: In Custom mode every line is its own entry, so writing an option on two lines gives it twice the chance of a single line.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           Tips for Better Random Picks
         </h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
@@ -319,6 +376,10 @@ function SeoContent() {
           {
             question: 'Is my history saved across sessions?',
             answer: 'No — the last 10 results live only in browser memory and clear on refresh. If you need to keep a specific outcome, hit the Share button to encode it into a permanent URL you can bookmark.',
+          },
+          {
+            question: 'Does Number mode include the minimum and maximum values?',
+            answer: 'Yes. Both ends of the range are possible results, and every whole number in between has the same chance. The range works with whole numbers only, so keep the minimum lower than the maximum for sensible results.',
           },
         ]}
       />

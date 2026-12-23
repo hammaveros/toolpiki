@@ -319,9 +319,9 @@ function SeoContent() {
             <tbody className="text-gray-600 dark:text-gray-400">
               <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">dkssudgktpdy</td><td>안녕하세요</td><td>영타 → 한글</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">rkatkgkqslek</td><td>감사합니다</td><td>영타 → 한글</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">tnrhgotjdy</td><td>수고하셨어요</td><td>영타 → 한글</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">tnrhgktuTdjdy</td><td>수고하셨어요</td><td>영타 → 한글</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">ㅗ디ㅣㅐ</td><td>hello</td><td>한글 → 영타</td></tr>
-              <tr><td className="py-1.5 px-2 font-mono">ㅔ소서ㅐㄱㅁ</td><td>password</td><td>한글 → 영타</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">ㅔㅁㄴㄴ잭ㅇ</td><td>password</td><td>한글 → 영타</td></tr>
             </tbody>
           </table>
         </div>
@@ -341,6 +341,45 @@ function SeoContent() {
         </p>
       </div>
 
+      <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">사용 방법</h2>
+        <ol className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
+          <li><strong>잘못 입력된 텍스트를 붙여넣습니다.</strong> 입력하는 즉시 결과가 계산되므로 별도의 변환 버튼은 없습니다.</li>
+          <li><strong>변환 방향을 확인합니다.</strong> 기본값인 &quot;자동 인식&quot;은 입력에 한글과 영문 알파벳 중 어느 쪽이 더 많은지 세어 방향을 정하고, 버튼 옆에 감지된 방향을 표시합니다. 결과가 이상하면 &quot;영타 → 한글&quot; 또는 &quot;한글 → 영타&quot;를 직접 선택하세요.</li>
+          <li><strong>결과를 복사합니다.</strong> 변환 결과 오른쪽의 복사 버튼을 누르면 클립보드에 담깁니다.</li>
+          <li><strong>필요하면 입출력을 교체합니다.</strong> &quot;입출력 교체&quot; 버튼은 결과를 다시 입력칸으로 옮기고, 수동 모드라면 방향도 반대로 바꿔 줍니다. 결과를 거꾸로 되돌려 확인할 때 편리합니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">변환 원리: 한글 음절은 어떻게 조합되나</h2>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          유니코드는 &apos;가&apos;(U+AC00)부터 &apos;힣&apos;(U+D7A3)까지 완성형 한글 음절 11,172자를 순서대로 배치해 두었습니다.
+          이 숫자는 초성 19개 × 중성 21개 × 종성 28개(받침 없음 포함)를 곱한 값으로, 각 음절의 코드는
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">0xAC00 + (초성 × 21 + 중성) × 28 + 종성</code> 공식으로 계산됩니다.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mt-3">
+          <strong>영타 → 한글</strong> 변환은 먼저 각 알파벳을 두벌식 자모로 바꾼 뒤, 자음과 모음을 앞에서부터 묶어 음절을 만듭니다.
+          모음 뒤에 오는 자음은 그다음 글자가 모음이면 다음 음절의 초성으로, 아니면 현재 음절의 받침으로 처리합니다.
+          예를 들어 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">gksrmf</code>은 ㅎㅏㄴㄱㅡㄹ로 바뀐 뒤 &apos;한&apos;과 &apos;글&apos;로 조합됩니다.
+          ㅗ+ㅏ→ㅘ처럼 두 모음이 이어지면 하나의 겹모음으로 합칩니다.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mt-3">
+          <strong>한글 → 영타</strong> 변환은 반대로 음절 코드를 위 공식으로 역산해 초성·중성·종성을 분리하고, 각 자모를 해당 영문 키로 바꿉니다.
+        </p>
+      </div>
+
+      <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">주의사항과 한계</h2>
+        <ul className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 space-y-2 list-disc list-inside">
+          <li><strong>한 번에 한 방향으로만 변환합니다.</strong> 정상적인 한글과 잘못 친 영타가 섞인 문장은 전체가 같은 방향으로 처리되므로, 잘못된 부분만 잘라서 넣는 편이 정확합니다.</li>
+          <li><strong>겹받침은 자동으로 합쳐지지 않습니다.</strong> 영타 → 한글에서 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">ekfr</code>(닭)은 &apos;달ㄱ&apos;처럼 받침이 나뉘어 나옵니다. 반대로 한글 → 영타에서도 ㄺ·ㅄ 같은 겹받침이나 ㅘ·ㅢ 같은 겹모음이 든 음절은 해당 자모가 그대로 남을 수 있습니다.</li>
+          <li><strong>대문자는 일부만 인식합니다.</strong> Shift 조합이 있는 Q·W·E·R·T·O·P만 쌍자음과 ㅒ·ㅖ로 바뀌고, 나머지 대문자는 그대로 유지됩니다. Caps Lock이 켜진 채 입력된 텍스트라면 소문자로 바꾼 뒤 넣어 보세요.</li>
+          <li><strong>두벌식 표준 배열 기준입니다.</strong> 세벌식 등 다른 자판으로 입력한 텍스트는 키 배치가 달라 올바르게 변환되지 않습니다.</li>
+          <li><strong>번역기가 아닙니다.</strong> 눌린 키를 다른 언어 배열로 다시 읽어 줄 뿐, 단어의 뜻을 영어나 한국어로 옮기지는 않습니다.</li>
+        </ul>
+      </div>
+
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">💡 변환 방향 팁</p>
         <p className="text-indigo-800 dark:text-indigo-300">
@@ -351,10 +390,9 @@ function SeoContent() {
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
-          { question: '쌍자음이나 겹모음도 변환되나요?', answer: '네, ㄲ·ㄸ·ㅃ·ㅆ·ㅉ 같은 쌍자음과 ㅘ·ㅙ·ㅚ·ㅝ·ㅞ·ㅟ·ㅢ 같은 겹모음도 모두 정확하게 변환됩니다. Shift 입력까지 반영하여 처리합니다.' },
+          { question: '쌍자음이나 겹모음도 변환되나요?', answer: '네. 영타 → 한글에서는 Shift 입력(Q·W·E·R·T)을 ㄲ·ㄸ·ㅃ·ㅆ·ㅉ 쌍자음으로 인식하고, hk(ㅘ)·ml(ㅢ)처럼 이어진 두 모음은 ㅘ·ㅙ·ㅚ·ㅝ·ㅞ·ㅟ·ㅢ 겹모음으로 합쳐 줍니다.' },
           { question: '영타→한글과 한글→영타 차이가 뭔가요?', answer: '영타→한글은 영문 상태에서 한글을 치려고 했던 경우(예: dkssudgktpdy → 안녕하세요)에 사용하고, 한글→영타는 한글 상태에서 영어를 치려고 했던 경우(예: ㅗㄷㅣㅣㅐ → hello)에 사용합니다.' },
           { question: '특수문자나 숫자도 변환되나요?', answer: '특수문자, 숫자, 공백 등은 한영 키보드 배열에서 동일한 위치에 있으므로 변환 없이 그대로 유지됩니다.' },
-          { question: '왜 한/영 전환을 깜빡하면 이런 글자가 나오나요?', answer: '두벌식 자판은 영문 QWERTY 위에 한글 자모를 겹쳐 놓은 구조입니다. 키보드는 눌린 키 위치만 전달하고 해석은 입력기가 하기 때문에, 모드가 다르면 같은 키가 전혀 다른 글자로 표시됩니다. 눌린 키는 같으므로 되돌릴 수 있습니다.' },
           { question: '비밀번호 입력이 자꾸 틀리는데 이것 때문일까요?', answer: '가능성이 큽니다. 비밀번호 칸은 글자가 가려져 한/영 상태를 알기 어렵습니다. Caps Lock이 켜진 경우와 증상이 비슷하니 두 가지를 함께 확인해 보세요.' },
           { question: '입력한 텍스트가 서버로 전송되나요?', answer: '아니요. 변환은 브라우저 안에서만 처리되며 입력 내용이 서버로 전송되거나 저장되지 않습니다. 다만 실제 사용 중인 비밀번호는 어떤 사이트에도 입력하지 않는 것이 안전합니다.' },
         ]}

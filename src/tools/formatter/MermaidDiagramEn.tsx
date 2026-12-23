@@ -656,6 +656,43 @@ function SeoContent() {
           Mermaid handles <strong>flowcharts, sequence, ER, Gantt, pie, and mind-map</strong> diagrams plus more from a simple syntax.
           Natively supported in <strong>GitHub, Notion, and GitLab</strong>, making it the de facto standard for technical docs.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          This page is an online Mermaid editor: type code on the left and the rendered diagram appears in the preview pane next to it.
+          There is nothing to install and no account to create. When the diagram looks right, download it as an SVG or PNG file.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How Diagrams-as-Code Works
+        </h2>
+        <p className="text-sm leading-relaxed">
+          In a traditional drawing tool you place boxes and connect lines by hand, so inserting one new step often means rearranging everything around it.
+          Mermaid flips this around: <strong>you only describe what connects to what, and the renderer handles layout and line routing automatically</strong>.
+          A single line such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'A --> B'}</code> produces an arrow from A to B,
+          and adding a step in the middle simply triggers a fresh layout.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Because the diagram is plain text, it can live in the same Git repository as your code and documentation.
+          Changes show up as ordinary line-by-line diffs in pull requests, which makes it much easier to keep diagrams in sync with the system they describe.
+          The trade-off is control: you cannot position shapes pixel by pixel, so for layout-sensitive visuals such as marketing graphics or UI mockups, a design tool is still the better choice.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How to Use This Editor
+        </h2>
+        <ol className="text-sm space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">Pick a template</strong> - Click Flowchart, Sequence, ER Diagram, or any other template to load working example code into the editor.</li>
+          <li><strong className="text-gray-900 dark:text-white">Edit the code</strong> - Rename nodes and change connections to match your own scenario. The preview refreshes automatically about 0.5 seconds after you stop typing.</li>
+          <li><strong className="text-gray-900 dark:text-white">Choose a theme</strong> - Switch between Default, Dark, Forest, and Neutral. When the site is in dark mode, the Default theme automatically renders with dark colors.</li>
+          <li><strong className="text-gray-900 dark:text-white">Zoom and pan</strong> - Use the minus and plus buttons to zoom anywhere from 10% to 1000%, or hold Ctrl (Cmd on Mac) and scroll the mouse wheel. Hold Shift and drag to move around a large diagram, and click the percentage button to reset the view.</li>
+          <li><strong className="text-gray-900 dark:text-white">Export or share</strong> - Download the result with the SVG or PNG buttons, or click Share Link to copy a URL that contains your current code. The copy button above the editor copies the raw Mermaid code.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Your code is saved automatically in the browser, so returning to this page in the same browser restores the diagram you were last working on.
+        </p>
       </section>
 
       <section>
@@ -743,6 +780,72 @@ function SeoContent() {
         </p>
       </div>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          Real-World Use Cases
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">Sign-up and checkout flows</strong> - Sketching every branch as a flowchart during planning makes missing edge cases easy to spot.</li>
+          <li><strong className="text-gray-900 dark:text-white">API integration docs</strong> - A sequence diagram showing requests and responses between the client, your server, and third-party services helps new team members understand the system quickly.</li>
+          <li><strong className="text-gray-900 dark:text-white">Database design reviews</strong> - Attach an ER diagram of one-to-many and many-to-many relationships to a pull request so reviewers can follow schema changes at a glance.</li>
+          <li><strong className="text-gray-900 dark:text-white">Project timelines</strong> - A Gantt chart captures task order and dependencies, and the exported image drops straight into meeting notes or status reports.</li>
+          <li><strong className="text-gray-900 dark:text-white">Branching strategy</strong> - A Git graph shows exactly when feature and hotfix branches split off and merge back, which is handy when documenting team conventions.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          SVG vs PNG Export
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-3 font-semibold">Aspect</th>
+                <th className="text-left py-2 px-3 font-semibold">SVG</th>
+                <th className="text-left py-2 px-3 font-semibold">PNG</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-600 dark:text-gray-400">
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">Format</td>
+                <td className="py-2 px-3">Vector, sharp at any size</td>
+                <td className="py-2 px-3">Raster image, rendered at high resolution</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">Background</td>
+                <td className="py-2 px-3">As rendered by Mermaid</td>
+                <td className="py-2 px-3">Filled white in light mode, dark in dark mode</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">Best for</td>
+                <td className="py-2 px-3">Web pages, documentation, further editing</td>
+                <td className="py-2 px-3">Slides, chat apps, social media, image-only uploads</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3">Notes</td>
+                <td className="py-2 px-3">Can be opened and tweaked in vector editors</td>
+                <td className="py-2 px-3">Very large diagrams are scaled down automatically to stay within browser canvas limits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          Common Pitfalls and Limitations
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li>Parentheses or other special characters inside a label can be read as shape syntax. Wrap the label in double quotes, for example <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'A["Pay (card)"]'}</code>.</li>
+          <li>In flowcharts, a node named in all-lowercase <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">end</code> collides with the subgraph closing keyword and breaks the diagram. Capitalize it as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">End</code> instead.</li>
+          <li>The first line must declare the diagram type (<code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">graph TD</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">sequenceDiagram</code>, and so on). A missing or misspelled declaration means nothing renders.</li>
+          <li>Lines starting with <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">%%</code> are comments and do not appear in the output.</li>
+          <li>Supported syntax varies between Mermaid versions. If code that renders here breaks on another platform, that platform may be running an older Mermaid release.</li>
+          <li>Once a diagram grows past a few dozen nodes, automatic layout gets crowded. Grouping nodes with subgraphs or splitting into several smaller diagrams keeps things readable.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="FAQ"
         faqs={[
@@ -761,6 +864,10 @@ function SeoContent() {
           {
             question: 'My diagram is not rendering',
             answer: 'There may be a syntax error. Check the error message and refer to the templates for correct syntax.',
+          },
+          {
+            question: 'Is my code sent to a server?',
+            answer: 'Diagrams are rendered inside your browser, and your code is stored only in your browser\'s local storage. Keep in mind that a share link encodes the code into the URL itself, so be careful where you send links that contain sensitive details.',
           },
         ]}
       />

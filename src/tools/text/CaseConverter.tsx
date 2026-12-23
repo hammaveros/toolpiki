@@ -158,7 +158,9 @@ export function CaseConverter() {
   );
 }
 
+
 function SeoContent() {
+  const codeCls = 'px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono';
   return (
     <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 space-y-8 text-gray-700 dark:text-gray-300">
       <section>
@@ -166,11 +168,24 @@ function SeoContent() {
           🔤 대소문자 변환기란?
         </h2>
         <p className="text-sm leading-relaxed">
-          <strong className="text-gray-900 dark:text-white">대소문자 변환기는 텍스트를 다양한 케이스 형식으로 변환하는 도구</strong>입니다.
-          <strong>UPPERCASE</strong>, <strong>lowercase</strong>, Title Case, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">camelCase</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">PascalCase</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">snake_case</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">kebab-case</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">CONSTANT_CASE</code> 등
-          프로그래밍과 문서 작성에 필요한 <strong>모든 케이스 변환을 한 번에</strong> 처리할 수 있습니다.
-          변수명 작성, API 응답 키 변환, 제목 포맷팅 등에 활용됩니다.
+          <strong className="text-gray-900 dark:text-white">대소문자 변환기는 영문 텍스트를 원하는 케이스 형식으로 바꿔주는 도구</strong>입니다.
+          <strong>UPPERCASE</strong>, <strong>lowercase</strong>, 타이틀 케이스, 문장 케이스, 토글 케이스 같은 문서용 변환과
+          <code className={codeCls}>camelCase</code>, <code className={codeCls}>PascalCase</code>, <code className={codeCls}>snake_case</code>, <code className={codeCls}>kebab-case</code> 같은
+          프로그래밍 명명 규칙 변환까지 <strong>9가지 형식을 버튼 하나로</strong> 처리할 수 있습니다.
+          변수명 작성, API 응답 키 변환, 제목 포맷팅, URL 슬러그 만들기 등에 활용됩니다.
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>텍스트 입력</strong> 칸에 변환할 단어나 문장을 입력하거나 붙여넣습니다.</li>
+          <li>아래 버튼 중 원하는 케이스를 누르면 <strong>결과</strong> 칸에 바로 표시됩니다. 현재 선택된 버튼은 강조 색으로 바뀝니다.</li>
+          <li>케이스를 고른 상태에서 입력 내용을 고치면 약 0.3초 뒤 결과가 자동으로 다시 계산됩니다. 버튼을 다시 누를 필요가 없습니다.</li>
+          <li>결과 칸 오른쪽 위의 복사 버튼으로 변환된 텍스트를 클립보드에 복사해 원하는 곳에 붙여넣습니다.</li>
+        </ol>
       </section>
 
       <section>
@@ -178,12 +193,14 @@ function SeoContent() {
           📋 케이스 종류별 설명
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>camelCase:</strong> 첫 단어 소문자, 이후 단어 첫 글자 대문자. JavaScript/Java 변수명 (예: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">userName</code>)</li>
-          <li><strong>PascalCase:</strong> 모든 단어 첫 글자 대문자. 클래스명, 컴포넌트명 (예: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">UserProfile</code>)</li>
-          <li><strong>snake_case:</strong> 단어를 언더스코어로 연결. Python, Ruby 변수명 (예: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">user_name</code>)</li>
-          <li><strong>kebab-case:</strong> 단어를 하이픈으로 연결. URL, CSS 클래스 (예: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">user-name</code>)</li>
-          <li><strong>CONSTANT_CASE:</strong> 전부 대문자 + 언더스코어. 상수 정의 (예: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">MAX_COUNT</code>)</li>
+          <li><strong>camelCase:</strong> 첫 단어 소문자, 이후 단어 첫 글자 대문자. JavaScript/Java 변수명 (예: <code className={codeCls}>userName</code>)</li>
+          <li><strong>PascalCase:</strong> 모든 단어 첫 글자 대문자. 클래스명, 컴포넌트명 (예: <code className={codeCls}>UserProfile</code>)</li>
+          <li><strong>snake_case:</strong> 단어를 언더스코어로 연결. Python, Ruby 변수명 (예: <code className={codeCls}>user_name</code>)</li>
+          <li><strong>kebab-case:</strong> 단어를 하이픈으로 연결. URL, CSS 클래스 (예: <code className={codeCls}>user-name</code>)</li>
+          <li><strong>CONSTANT_CASE:</strong> 전부 대문자 + 언더스코어. 상수 정의 (예: <code className={codeCls}>MAX_COUNT</code>). 전용 버튼은 없지만, snake_case로 바꾼 결과를 입력 칸에 다시 붙여넣고 대문자 버튼을 누르면 만들 수 있습니다.</li>
           <li><strong>Title Case:</strong> 각 단어의 첫 글자 대문자. 제목, 헤드라인에 사용</li>
+          <li><strong>문장 케이스:</strong> 전체를 소문자로 바꾼 뒤 맨 앞 글자와 마침표·느낌표·물음표 다음 첫 글자만 대문자로 바꿉니다 (예: <code className={codeCls}>HELLO. NICE TO MEET YOU</code> → <code className={codeCls}>Hello. Nice to meet you</code>)</li>
+          <li><strong>토글 케이스:</strong> 대문자는 소문자로, 소문자는 대문자로 뒤집습니다. Caps Lock을 켠 채 잘못 친 글을 되돌릴 때 유용합니다 (예: <code className={codeCls}>hELLO wORLD</code> → <code className={codeCls}>Hello World</code>)</li>
         </ul>
       </section>
 
@@ -192,7 +209,7 @@ function SeoContent() {
           🔁 같은 문구, 케이스별 변환 결과
         </h2>
         <p className="text-sm leading-relaxed mb-3">
-          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">user profile image</code> 한 문구를
+          <code className={codeCls}>user profile image</code> 한 문구를
           각 케이스로 바꾸면 이렇게 됩니다. 규칙을 말로 외우는 것보다 결과를 나란히 보는 편이 빠릅니다.
         </p>
         <div className="overflow-x-auto text-sm">
@@ -215,6 +232,31 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 변환 규칙은 이렇게 동작합니다
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>camelCase·PascalCase</strong> — 먼저 전체를 소문자로 만든 뒤, 영문·숫자가 아닌 문자(공백, <code className={codeCls}>_</code>, <code className={codeCls}>-</code>, 마침표 등)를 단어 구분자로 보고 지우면서 바로 뒤 글자를 대문자로 바꿉니다. 그래서 <code className={codeCls}>user_name</code>, <code className={codeCls}>user-name</code>, <code className={codeCls}>user name</code>이 모두 <code className={codeCls}>userName</code>이 됩니다.</li>
+          <li><strong>snake_case·kebab-case</strong> — 공백을 언더스코어나 하이픈으로 바꾸고, 소문자 바로 뒤에 대문자가 오는 지점에 구분자를 넣은 다음 전체를 소문자로 만듭니다. 그래서 <code className={codeCls}>userName</code>은 <code className={codeCls}>user_name</code>이 됩니다.</li>
+          <li><strong>타이틀 케이스</strong> — 공백으로 나뉜 각 단어의 첫 글자는 대문자, 나머지는 소문자로 바꿉니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의할 점과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>이미 camelCase인 값</strong>을 camelCase·PascalCase로 다시 바꾸면 처음에 소문자로 통일하기 때문에 단어 경계가 사라집니다(<code className={codeCls}>userName</code> → <code className={codeCls}>username</code>). 이럴 땐 snake_case로 먼저 바꾼 뒤 변환하면 됩니다.</li>
+          <li><strong>snake_case는 하이픈을, kebab-case는 언더스코어를 바꾸지 않습니다.</strong> <code className={codeCls}>user-name</code>을 snake_case로 만들려면 camelCase로 한 번 거쳐 가세요.</li>
+          <li><strong>연속된 대문자 약어</strong>는 경계를 인식하지 못합니다. <code className={codeCls}>XMLHttpRequest</code>를 snake_case로 바꾸면 <code className={codeCls}>xmlhttp_request</code>가 됩니다.</li>
+          <li><strong>타이틀 케이스</strong>는 a, of, the 같은 짧은 단어도 대문자로 시작하며, 단어의 나머지를 소문자로 바꾸므로 <code className={codeCls}>iPhone</code>은 <code className={codeCls}>Iphone</code>, <code className={codeCls}>NASA</code>는 <code className={codeCls}>Nasa</code>가 됩니다. 영어 스타일 가이드의 관사·전치사 규칙이 필요하면 결과를 직접 다듬어야 합니다.</li>
+          <li><strong>문장 케이스</strong>는 전체를 소문자로 바꾸므로 고유명사나 대명사 I도 소문자가 됩니다.</li>
+          <li><strong>여러 줄 입력</strong>은 camelCase·PascalCase·snake_case·kebab-case에서 줄바꿈도 구분자로 처리되어 한 줄로 합쳐집니다. 변수명은 하나씩 변환하는 것이 안전합니다.</li>
+        </ul>
       </section>
 
       <section>
@@ -250,12 +292,8 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '프로그래밍에서 어떤 케이스를 사용해야 하나요?',
-            answer: '언어마다 관례가 다릅니다. JavaScript/Java는 camelCase(변수)와 PascalCase(클래스), Python은 snake_case, CSS는 kebab-case를 주로 사용합니다.',
-          },
-          {
             question: '한글도 변환되나요?',
-            answer: '대소문자 변환은 알파벳에만 적용됩니다. 한글은 변경 없이 유지되며, 영문만 선택적으로 변환됩니다.',
+            answer: '대소문자 구분은 알파벳에만 있어서 대문자·소문자·타이틀·문장·토글 케이스에서는 한글이 그대로 유지됩니다. 다만 camelCase·PascalCase는 영문·숫자 외 문자를 구분자로 처리해 한글이 지워질 수 있으니, 프로그래밍 케이스는 영문 입력에 사용하세요.',
           },
           {
             question: 'camelCase와 PascalCase의 차이는?',

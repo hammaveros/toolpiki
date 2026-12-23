@@ -559,10 +559,29 @@ function SeoContent() {
         <div className="mt-4 rounded-lg bg-violet-50 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900 p-4 text-sm">
           <p className="font-semibold text-violet-900 dark:text-violet-200 mb-1">🔒 개인정보 보호</p>
           <p className="text-violet-800 dark:text-violet-300">
-            영상과 사진은 <strong>어디로도 업로드되지 않습니다.</strong> 카메라 스트림은 촬영이 끝나거나 페이지를 벗어나면
-            즉시 종료되며, 모든 필터 처리와 이미지 합성은 브라우저 안에서만 이루어집니다.
+            영상과 사진은 <strong>어디로도 업로드되지 않습니다.</strong> 카메라 스트림은 &apos;카메라 끄기&apos; 버튼을 누르거나
+            페이지를 벗어나면 즉시 종료되며, 모든 필터 처리와 이미지 합성은 브라우저 안에서만 이루어집니다.
+            마이크는 요청하지 않으므로 소리는 전혀 사용되지 않습니다.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>카메라 시작</strong>: 버튼을 누르면 브라우저가 카메라 사용 권한을 묻습니다. &apos;허용&apos;을 선택하면 화면에 실시간 영상이 나타납니다.</li>
+          <li><strong>필터 고르기</strong>: 원본, 흑백, 세피아, 반전, 블러, 화사하게, 빈티지 중 하나를 누르면 미리보기에 바로 반영됩니다. 선택한 필터가 그대로 사진에 적용됩니다.</li>
+          <li><strong>촬영 모드 선택</strong>: 한 장만 남기려면 &apos;1장 촬영&apos;, 네 컷을 이어 붙인 세로 스트립을 원하면 &apos;4컷 포토부스&apos;를 선택합니다. 4컷 모드에서는 화이트, 블랙, 핑크, 민트, 옐로우, 블루 6가지 프레임 색상 중 하나를 고를 수 있습니다.</li>
+          <li><strong>옵션 확인</strong>: 미러 모드와 3-2-1 카운트다운을 켜고 끌 수 있습니다. 카운트다운을 끄면 버튼을 누르는 즉시 촬영됩니다.</li>
+          <li><strong>촬영 및 저장</strong>: 촬영 버튼을 누르면 결과가 아래에 표시됩니다. &apos;PNG 다운로드&apos;로 기기에 저장하거나, 마음에 들지 않으면 &apos;다시 촬영&apos;을 누르면 됩니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          4컷 모드에서는 컷마다 카운트다운이 반복되고, 촬영 중에는 화면 오른쪽 위에 현재 몇 번째 컷인지 표시됩니다.
+          찍힌 컷은 미리보기 썸네일로 바로 확인할 수 있으며, 4장이 모두 모이면 자동으로 한 장의 스트립 이미지로 합쳐집니다.
+          스트립 하단에는 &apos;TOOLPIKI PHOTO BOOTH&apos; 문구가 들어갑니다.
+        </p>
       </section>
 
       <section>
@@ -598,7 +617,44 @@ function SeoContent() {
           <li><strong>미러 모드</strong>: 켜두면 거울처럼 보이는 화면 그대로 저장돼요. 텍스트가 들어간 배경이라면 꺼두는 걸 추천합니다.</li>
           <li><strong>3-2-1 카운트다운</strong>: 여러 명이 함께 찍을 때 켜두면 포즈를 잡을 시간이 생겨요.</li>
           <li><strong>4컷 포토부스</strong>: 0.7초 간격으로 4장을 연속 촬영해 하나의 세로 스트립 이미지로 합쳐줍니다.</li>
-          <li><strong>조명</strong>: 얼굴 앞쪽에서 빛이 들어오도록 하면 필터 효과가 더 선명하게 보입니다.</li>
+          <li><strong>조명</strong>: 얼굴 앞쪽에서 빛이 들어오도록 하면 필터 효과가 더 선명하게 보입니다. 창문을 등지고 앉으면 얼굴이 어둡게 나오니, 창을 마주 보거나 모니터 뒤쪽에 스탠드를 두는 것이 좋아요.</li>
+          <li><strong>각도</strong>: 노트북 카메라는 보통 눈보다 낮아서 아래에서 올려다보는 구도가 됩니다. 노트북 밑에 책을 받쳐 카메라를 눈높이나 살짝 위로 올리면 훨씬 자연스럽게 나옵니다.</li>
+          <li><strong>거리와 배경</strong>: 카메라에서 팔 길이 정도 떨어지면 얼굴이 왜곡 없이 담깁니다. 배경이 어수선하다면 블러 필터를 쓰거나 벽을 등지고 찍어보세요.</li>
+          <li><strong>렌즈 닦기</strong>: 웹캠 렌즈에 지문이나 먼지가 묻으면 사진 전체가 뿌옇게 나옵니다. 촬영 전에 부드러운 천으로 한 번 닦아주세요.</li>
+          <li><strong>4컷 포즈 미리 정하기</strong>: 컷 사이 간격이 짧기 때문에 네 가지 포즈를 미리 정해두면 끊김 없이 찍을 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔧 카메라 권한 허용 및 문제 해결
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          카메라가 켜지지 않는다면 대부분 권한 설정 문제입니다. 브라우저별로 아래 위치에서 확인할 수 있습니다(브라우저 버전에 따라 메뉴 이름은 조금 다를 수 있습니다).
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>크롬·엣지</strong>: 주소창 왼쪽의 사이트 정보 아이콘을 누르고 카메라 항목을 &apos;허용&apos;으로 바꾼 뒤 페이지를 새로고침합니다.</li>
+          <li><strong>사파리(Mac)</strong>: 메뉴의 Safari → 설정 → 웹사이트 → 카메라에서 이 사이트를 &apos;허용&apos;으로 변경합니다.</li>
+          <li><strong>아이폰·아이패드</strong>: 설정 앱 → Safari → 카메라 항목에서 &apos;확인&apos; 또는 &apos;허용&apos;을 선택합니다.</li>
+          <li><strong>파이어폭스</strong>: 주소창의 카메라 아이콘을 눌러 차단된 권한을 해제한 뒤 다시 시도합니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          브라우저에서 허용했는데도 안 된다면 운영체제 설정도 확인해보세요. 윈도우는 설정 → 개인 정보 및 보안 → 카메라,
+          macOS는 시스템 설정 → 개인정보 보호 및 보안 → 카메라에서 사용 중인 브라우저의 접근이 켜져 있어야 합니다.
+          화상회의 프로그램 등 다른 앱이 카메라를 쓰고 있으면 접근이 막힐 수 있으니 해당 앱을 종료한 뒤 &apos;다시 시도&apos;를 눌러주세요.
+          또한 브라우저는 보안상 HTTPS로 접속한 페이지에서만 카메라를 허용합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎉 이럴 때 활용해보세요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>집에서 즐기는 인생네컷</strong>: 사진관에 가지 않아도 친구, 가족, 연인과 4컷 스트립을 바로 만들 수 있습니다.</li>
+          <li><strong>온라인 모임 기념사진</strong>: 각자 자기 화면에서 같은 필터와 프레임 색상으로 찍어 모으면 통일감 있는 기념 사진이 됩니다.</li>
+          <li><strong>메신저 프로필 사진</strong>: 흑백이나 빈티지 필터로 분위기 있는 프로필 사진을 간단히 만들 수 있습니다.</li>
+          <li><strong>웹캠 상태 점검</strong>: 화상회의 전에 카메라가 정상적으로 잡히는지, 조명과 각도가 괜찮은지 미리 확인하는 용도로도 쓸 수 있습니다.</li>
         </ul>
       </section>
 
@@ -610,8 +666,12 @@ function SeoContent() {
             answer: '아니요. 카메라 영상과 촬영된 사진은 전부 브라우저 안에서만 처리됩니다. 어떤 이미지도 외부 서버로 전송되거나 저장되지 않으며, 다운로드한 파일만 내 기기에 남습니다.',
           },
           {
-            question: '카메라 권한을 허용했는데도 화면이 안 나와요.',
-            answer: '다른 프로그램(화상회의 앱 등)이 카메라를 이미 사용 중이면 접근이 막힐 수 있습니다. 해당 프로그램을 종료하거나, 브라우저 사이트 설정에서 카메라 권한을 다시 확인한 뒤 "다시 시도" 버튼을 눌러주세요.',
+            question: '저장되는 사진의 형식과 해상도는 어떻게 되나요?',
+            answer: 'PNG 형식으로 저장되며, 해상도는 사용 중인 카메라가 브라우저에 전달하는 영상 크기를 그대로 따릅니다. 4컷 스트립은 같은 크기의 사진 4장에 여백과 하단 문구 영역이 더해진 세로로 긴 이미지입니다.',
+          },
+          {
+            question: '스마트폰에서도 사용할 수 있나요?',
+            answer: '카메라 기능(getUserMedia)을 지원하는 최신 모바일 브라우저라면 사용할 수 있습니다. 셀카 촬영에 맞춰 전면 카메라를 요청하며, 후면 카메라로 전환하는 기능은 따로 없습니다.',
           },
           {
             question: '4컷 포토부스는 어떻게 하나의 이미지로 합쳐지나요?',

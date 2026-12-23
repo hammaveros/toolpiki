@@ -185,6 +185,50 @@ function SeoContent() {
       </section>
 
       <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🛠️ How to Use This Tool</h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal pl-5">
+          <li><strong>Encode:</strong> Type or paste plain text into the input box and click <strong>Encode (Text → Base64)</strong>. After that, the result refreshes automatically about 0.3 seconds after you stop typing.</li>
+          <li><strong>Decode:</strong> Paste a Base64 string and click <strong>Decode (Base64 → Text)</strong> to restore the original text. If the string is not valid Base64, an error message appears under the input box.</li>
+          <li><strong>Copy:</strong> Once a result exists, a copy button appears above the result box so you can send it to your clipboard in one click.</li>
+          <li><strong>Swap:</strong> Moves the result back into the input. Encode some text, swap, then click Decode to confirm that the round trip returns exactly what you started with.</li>
+          <li><strong>Example:</strong> Fills in a sample that matches the current mode, which is a quick way to see how the tool behaves.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          All conversion runs in your browser with JavaScript. The text you enter is not sent to a server.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔢 How the Conversion Works</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Base64 reads the input in groups of <strong>3 bytes (24 bits)</strong>, splits each group into <strong>four 6-bit values</strong> (0 to 63), and looks each value up in a 64-character alphabet.
+          Take the word &quot;Man&quot;: its bytes are 01001101 01100001 01101110, regrouped as 010011 010110 000101 101110, which gives 19, 22, 5 and 46, or <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">TWFu</code>.
+          When the last group has only one or two bytes, it is filled out with zero bits and the missing output positions are marked with &quot;=&quot;.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50 text-gray-900 dark:text-white">
+              <tr>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700">Input</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700">Bytes</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700">Base64 Output</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              <tr className="border-b border-gray-200 dark:border-gray-700"><td className="px-3 py-2">M</td><td className="px-3 py-2">1</td><td className="px-3 py-2">TQ==</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700"><td className="px-3 py-2">Ma</td><td className="px-3 py-2">2</td><td className="px-3 py-2">TWE=</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700"><td className="px-3 py-2">Man</td><td className="px-3 py-2">3</td><td className="px-3 py-2">TWFu</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700"><td className="px-3 py-2">Hello</td><td className="px-3 py-2">5</td><td className="px-3 py-2">SGVsbG8=</td></tr>
+              <tr><td className="px-3 py-2">café</td><td className="px-3 py-2">5 (UTF-8)</td><td className="px-3 py-2">Y2Fmw6k=</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Notice the last row: &quot;é&quot; takes two bytes in UTF-8, so a four-letter word becomes five bytes. Base64 always works on bytes, not on visible characters, which is why text with accents, non-Latin scripts or emoji produces longer output than plain ASCII.
+        </p>
+      </section>
+
+      <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📋 Common Use Cases</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
@@ -211,12 +255,31 @@ function SeoContent() {
         <p className="text-red-800 dark:text-red-300">Base64 is <strong>encoding, not encryption</strong>. Anyone can decode it in seconds. Use bcrypt/Argon2 for passwords and HTTPS/TLS for transport security.</p>
       </div>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ Common Pitfalls</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
+          <li><strong className="text-gray-900 dark:text-white">Unicode and btoa():</strong> The browser&apos;s built-in <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">btoa()</code> only accepts characters in the Latin-1 range, so passing it emoji or non-Latin text throws an InvalidCharacterError. This tool converts your text to UTF-8 bytes first, then applies Base64, so any Unicode text is handled correctly.</li>
+          <li><strong className="text-gray-900 dark:text-white">Line breaks:</strong> MIME-style Base64 inserts a line break every 76 characters. That is fine in email, but remove the breaks before placing the value in JSON, an HTTP header or a URL.</li>
+          <li><strong className="text-gray-900 dark:text-white">Size overhead:</strong> Inlining large images as data URLs bloats HTML and CSS, and the embedded data cannot be cached separately. It tends to pay off only for very small assets such as icons.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📌 What This Tool Does and Does Not Do</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
+          <li><strong>Text only:</strong> It converts text typed or pasted into the input box, using UTF-8. There is no file upload, so it cannot turn an image or PDF into Base64 directly.</li>
+          <li><strong>Standard alphabet:</strong> Decoding expects standard Base64 (A–Z, a–z, 0–9, +, /, =). For Base64url strings such as JWT segments, replace &quot;-&quot; with &quot;+&quot; and &quot;_&quot; with &quot;/&quot; before decoding.</li>
+          <li><strong>Binary payloads:</strong> If the encoded data was originally an image, archive or other binary file, it cannot be shown as UTF-8 text, so decoding may produce no output or an error.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
-          { question: 'Is Base64 encryption?', answer: 'No, Base64 is encoding, not encryption. Anyone can easily decode it, so never use Base64 alone to protect passwords or sensitive information.' },
-          { question: 'How much larger does Base64 make data?', answer: 'Base64 increases data size by approximately 33%. This is because 3 bytes of original data are converted into 4 Base64 characters.' },
+          { question: 'Why does decoding fail with an error?', answer: 'Usually the string contains characters outside the Base64 alphabet (for example "-" or "_" from Base64url), part of it was cut off while copying, or the original data was binary rather than text. Check that you copied the complete string first.' },
+          { question: 'Can I remove the = padding at the end?', answer: 'Padding only fills out the final 4-character block when the input length is not a multiple of 3 bytes. Base64url (RFC 4648, section 5) allows it to be omitted, and JWT does so. For standard Base64, keep the padding unless you know the receiving system accepts unpadded input.' },
           { question: 'What is the difference between Base64 and Base64url?', answer: 'Base64url replaces + with - and / with _, and omits padding (=) to make it URL-safe. It is commonly used in JWT tokens.' },
+          { question: 'Does the same text always produce the same Base64?', answer: 'Yes. Base64 uses no key or randomness, so identical bytes always give identical output. However, the same visible text saved in a different character encoding (for example Latin-1 instead of UTF-8) has different bytes and therefore a different result. This tool always uses UTF-8.' },
         ]}
       />
     </div>

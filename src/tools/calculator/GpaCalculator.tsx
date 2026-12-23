@@ -238,6 +238,105 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use This Calculator
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Add a row for each course.</strong> Click &quot;+ Add Course&quot; to create more rows. The first row starts at 3 credits with an A selected.</li>
+          <li><strong>Type a course name (optional).</strong> The name is only a label to help you keep track; it does not affect the result.</li>
+          <li><strong>Enter the credit hours.</strong> Use the number of credits shown on your transcript or course catalog. Blank or invalid values are treated as 0 credits.</li>
+          <li><strong>Pick the letter grade</strong> from A+ down to F. The grade is converted to points using the 4.0 table below.</li>
+          <li><strong>Read your GPA.</strong> The result updates instantly, is shown to two decimal places, and comes with total credits, course count, and an honors label. Use the copy button to copy a line like &quot;GPA: 3.22 (13 credits)&quot;.</li>
+          <li><strong>Remove a course</strong> with the ✕ button. At least one row always stays on the page.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Letter Grade to Grade Point Table
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          This calculator uses a common unweighted 4.0 scale with plus and minus grades. Each grade point is multiplied by the course credits to get <strong>quality points</strong>. The last column shows the quality points for a typical 3-credit course.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Letter Grade</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Grade Points</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Quality Points (3 credits)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(GRADE_SCALE).map(([grade, points]) => (
+                <tr key={grade} className="border-b border-gray-200 dark:border-gray-800">
+                  <td className="py-2 px-2 font-medium">{grade}</td>
+                  <td className="py-2 px-2">{points.toFixed(1)}</td>
+                  <td className="py-2 px-2">{(points * 3).toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 Worked Example: One Semester
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Suppose you took five courses with different credit loads. Multiply each grade point by its credits, add up the quality points, then divide by the total credits.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Course</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Credits</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Grade</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Quality Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">English Composition</td><td className="py-2 px-2">3</td><td className="py-2 px-2">A- (3.7)</td><td className="py-2 px-2">11.1</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Calculus I</td><td className="py-2 px-2">4</td><td className="py-2 px-2">B+ (3.3)</td><td className="py-2 px-2">13.2</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Chemistry Lab</td><td className="py-2 px-2">1</td><td className="py-2 px-2">A (4.0)</td><td className="py-2 px-2">4.0</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">World History</td><td className="py-2 px-2">3</td><td className="py-2 px-2">B (3.0)</td><td className="py-2 px-2">9.0</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">Intro to Psychology</td><td className="py-2 px-2">2</td><td className="py-2 px-2">C+ (2.3)</td><td className="py-2 px-2">4.6</td></tr>
+              <tr className="font-semibold text-gray-900 dark:text-white"><td className="py-2 px-2">Total</td><td className="py-2 px-2">13</td><td className="py-2 px-2">-</td><td className="py-2 px-2">41.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          GPA = 41.9 / 13 = 3.223, which the calculator displays as <strong>3.22</strong> with the Dean&apos;s List label. Notice how the 4-credit Calculus grade pulls the average more than the 1-credit lab: a single A in a 1-credit course barely moves the result.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ Weighted vs. Unweighted GPA
+        </h2>
+        <p className="text-sm leading-relaxed">
+          An <strong>unweighted GPA</strong> treats every course the same: an A is 4.0 whether it came from a regular class or an advanced one. A <strong>weighted GPA</strong>, used by many high schools, adds extra points for harder classes, often +0.5 for honors and +1.0 for AP or IB courses, so a top grade can count as 4.5 or 5.0. Exact bonuses vary by school district.
+        </p>
+        <p className="text-sm leading-relaxed mt-2">
+          This tool calculates an <strong>unweighted, credit-weighted</strong> GPA: it weights courses by credit hours, but it does not add honors or AP bonuses, and A+ is capped at 4.0. Most colleges report GPA this way, and many admissions offices recalculate applicants&apos; high school GPAs on an unweighted scale as well.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📚 Calculating Cumulative GPA
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Your <strong>cumulative GPA</strong> covers every graded course across all terms, not just the latest semester. To get it here, enter all of your courses from every term in the same list. Averaging semester GPAs directly gives the wrong answer when terms have different credit loads, because each term must be weighted by its credits.
+        </p>
+        <p className="text-sm leading-relaxed mt-2">
+          This calculator has no field for a previous GPA, so if you only know your past GPA and credits, combine them by hand: multiply the old GPA by the old credits to get past quality points, add the new term&apos;s quality points, and divide by all credits. For example, 30 credits at 3.40 (102 points) plus a 15-credit term at 3.80 (57 points) gives 159 / 45 = <strong>3.53</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 GPA Scale and Latin Honors
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -270,7 +369,12 @@ function SeoContent() {
           <li><strong>Grade replacement</strong>: Many schools allow retaking courses to replace low grades</li>
           <li><strong>Strategic course selection</strong>: Balance challenging courses with ones you can excel in</li>
           <li><strong>Office hours</strong>: Professors and TAs can help clarify concepts before exams</li>
+          <li><strong>Start early</strong>: A cumulative GPA gets harder to move as credits pile up. With 60 credits at 3.0, a perfect 15-credit semester of straight A grades only raises it to 3.20 (240 / 75)</li>
+          <li><strong>Run what-if scenarios</strong>: Change the grades in the calculator to see which target grades you need in upcoming courses to reach a specific GPA</li>
         </ul>
+        <p className="text-sm leading-relaxed mt-3 text-gray-600 dark:text-gray-400">
+          Note: Grading policies differ between schools. Some use a 4.3 scale, some do not use minus grades, and honors cutoffs are set by each institution. Rules for repeated courses, transfer credits, and incomplete grades also vary. Always check your official transcript and registrar policies for the GPA that counts.
+        </p>
       </section>
 
       <FaqSection
@@ -287,6 +391,14 @@ function SeoContent() {
           {
             question: 'Does an A+ give more than 4.0 points?',
             answer: 'In the standard 4.0 scale used by most US universities, both A and A+ equal 4.0 points. Some schools use a 4.3 scale where A+ = 4.3, but this is less common.',
+          },
+          {
+            question: 'Should I include Pass/Fail or withdrawn courses?',
+            answer: 'Usually not. At most schools, Pass/Fail (P/NP) courses and withdrawals (W) earn credit or appear on the transcript but carry no grade points, so leave them out of the calculator. A failing grade in a regular graded course does count: enter it as F with its credits.',
+          },
+          {
+            question: 'Can I enter fractional credit hours?',
+            answer: 'Yes. The credits field accepts decimal values such as 0.5 or 1.5, which is useful for labs, short modules, or quarter-system conversions. A course with 0 credits has no effect on the result.',
           },
         ]}
       />

@@ -655,6 +655,32 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          사용 방법 (단계별)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">참가자 입력</strong> — 아래 설정 칸에 이름을 쉼표로 구분해 적습니다. 2명부터 8명까지 가능합니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">결과 입력</strong> — 참가자 수와 같은 개수로 결과를 적습니다. 개수가 맞는 순간 사다리에 자동으로 반영되고, 맞지 않으면 몇 명·몇 개인지 안내 문구가 표시됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">필요하면 결과 섞기</strong> — 결과 칸의 순서를 무작위로 바꾸고 사다리도 새로 만듭니다. 결과를 입력한 순서가 신경 쓰일 때 쓰면 좋습니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">이름 클릭</strong> — 공이 세로줄을 따라 내려가며 지나간 길을 빨간 선으로 그립니다. 도착하면 이름 버튼에 결과가, 결과 칸에 이름이 함께 표시됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">전체 공개</strong> — 아직 타지 않은 사람까지 한 번에 결과를 계산해 목록으로 보여주고, 결과 공유 버튼이 나타납니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">다시 하기</strong> — 같은 명단으로 새 판을 하려면 &quot;사다리 재생성&quot;, 처음 상태로 돌아가려면 &quot;초기화&quot;를 누릅니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           사다리 타기 활용 예시
         </h2>
         <div className="overflow-x-auto">
@@ -713,6 +739,30 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          이 도구의 사다리는 이렇게 만들어집니다
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">높이는 인원에 맞춰 조절</strong> — 가로선이 놓일 수 있는 층이 인원에 따라 8~14층으로 늘어납니다. 사람이 많을수록 경로가 더 많이 꺾입니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">같은 층에서 가로선이 붙지 않음</strong> — 한 지점에서 왼쪽과 오른쪽 가로선이 동시에 이어지면 어느 쪽으로 갈지 애매해지므로, 같은 높이의 이웃한 칸에는 가로선을 함께 두지 않습니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">최소 가로선 수 확보</strong> — 가로선이 너무 적으면 대부분 자기 바로 아래로 떨어져 재미가 없으므로, 일정 개수 이상이 될 때까지 가로선을 채웁니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">가운데 숨기기는 기본으로 켜짐</strong> — 처음에는 세로줄 위아래 끝만 보이고 가운데가 가려집니다. 누군가 이름을 누르거나 전체 공개를 하면 가로선이 모두 드러납니다.
+          </li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          결과 공유 링크에는 <strong>누가 어떤 결과를 받았는지</strong>만 담기고 사다리 모양은 포함되지 않습니다.
+          링크를 연 사람은 결과가 이미 공개된 상태의 화면을 보게 되며, 같은 사다리를 다시 탈 수는 없습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           진행할 때 지키면 좋은 순서
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -754,10 +804,6 @@ function SeoContent() {
           {
             question: '결과를 미리 알 수 없게 하려면?',
             answer: '"가운데 숨기기" 옵션을 켜면 사다리 중간 부분이 가려져서 결과를 클릭하기 전까지 경로를 알 수 없습니다. 공정한 추첨을 위해 추천하는 설정입니다.',
-          },
-          {
-            question: '두 사람이 같은 결과에 도착할 수도 있나요?',
-            answer: '없습니다. 가로선은 두 줄의 위치를 맞바꾸기만 하므로 서로 다른 출발점은 반드시 서로 다른 도착점에 도달합니다. 그래서 모든 결과가 정확히 한 명씩 배정됩니다.',
           },
           {
             question: '먼저 고르는 자리가 유리하지 않나요?',

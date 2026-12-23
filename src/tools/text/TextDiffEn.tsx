@@ -527,6 +527,109 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            Paste the older or reference version into the <strong>Original Text</strong> box on the left, and the newer version into the <strong>Modified Text</strong> box on the right.
+          </li>
+          <li>
+            Click <strong>Compare</strong>, or press <strong>Ctrl+Enter</strong> (Cmd+Enter on Mac) while typing in either box.
+          </li>
+          <li>
+            Check the summary badges at the top to see how many lines were added, removed, modified, or left unchanged. This gives you a quick sense of how large the change is.
+          </li>
+          <li>
+            Switch between <strong>Split View</strong> and <strong>Unified View</strong> to inspect the details in whichever layout suits you.
+          </li>
+          <li>
+            Click <strong>Edit Again</strong> to return to the input boxes with your text intact, or <strong>Clear</strong> to empty both boxes and start over.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎨 Reading the Results
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">Marker</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">Meaning</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">How it looks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-green-700 dark:text-green-300">+ added</td>
+                <td className="px-3 py-2">Line exists only in the modified text</td>
+                <td className="px-3 py-2">Green background; shown only on the right in Split View</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-red-700 dark:text-red-300">- removed</td>
+                <td className="px-3 py-2">Line exists only in the original text</td>
+                <td className="px-3 py-2">Red background; shown only on the left in Split View</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-yellow-700 dark:text-yellow-300">~ modified</td>
+                <td className="px-3 py-2">A removed line immediately followed by an added line</td>
+                <td className="px-3 py-2">Shown as a pair, with changed words given a stronger highlight</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono text-gray-700 dark:text-gray-300">= unchanged</td>
+                <td className="px-3 py-2">Identical line in both texts</td>
+                <td className="px-3 py-2">No background, gray text</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The numbers at the start of each row are the original line numbers. In Unified View, the original and modified line numbers appear in two separate columns, so you can jump straight to the exact line you need to fix in your source file.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How the Comparison Works
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Both texts are split at line breaks, and the tool searches for the <strong>smallest set of insertions and deletions</strong> that turns the original into the modified version.
+          That is the core idea of the Myers algorithm: keep the longest possible run of shared lines and classify everything else as added or removed.
+          As a result, inserting a single line in the middle of a file shows up as one added line, rather than marking every line after it as changed.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          After the line comparison, any removal that is directly followed by an addition is grouped as a <strong>modification</strong>.
+          Those two lines are then split into words at whitespace, and words in the same position are compared to highlight exactly what changed.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>No ignore-case or ignore-whitespace options.</strong> A single different character or space makes two lines different. Trailing spaces and tabs versus spaces are reported as changes too.
+          </li>
+          <li>
+            <strong>Final line break:</strong> If only one of the texts ends with a line break, that difference appears as one added or removed empty line. If you see a single unexpected change, check the end of each text.
+          </li>
+          <li>
+            <strong>Word highlighting is position-based.</strong> If a word is inserted near the start of a line, every word after it shifts position and may be highlighted as well. In that case, read the full pair of lines to see the real edit.
+          </li>
+          <li>
+            <strong>Size limit:</strong> Each text can contain up to 50,000 lines. Very large inputs with many differences may take longer to process, depending on your device and browser.
+          </li>
+          <li>
+            <strong>Plain text only.</strong> Formatting from Word or PDF documents (bold, colors, layout) is not compared. Copy the body text and paste it in to compare the wording.
+          </li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">🔒 Privacy</p>
         <p className="text-indigo-800 dark:text-indigo-300">
@@ -548,6 +651,14 @@ function SeoContent() {
           {
             question: 'Is my text sent to any server?',
             answer: 'No, all comparison processing happens entirely in your browser. No data is transmitted to any server, so you can safely compare sensitive code, documents, or configuration files without privacy concerns.',
+          },
+          {
+            question: 'Can I compare regular documents and prose, not just code?',
+            answer: 'Yes. Keep in mind that the comparison works line by line, so if an entire paragraph sits on a single line, changing one word marks the whole paragraph as modified. Putting each sentence on its own line before comparing gives you much finer, easier-to-read results.',
+          },
+          {
+            question: 'Can I save or share the comparison result?',
+            answer: 'The tool has no save or share-link feature, and your input and results are gone once you close the page. If you need a record, take a screenshot or keep copies of both texts so you can paste them in and compare again later.',
           },
         ]}
       />

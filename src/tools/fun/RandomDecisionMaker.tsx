@@ -298,6 +298,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>모드 고르기</strong>: 상단의 Yes/No, 동전 던지기, 숫자 뽑기, 직접 입력 중 하나를 누릅니다. 선택된 모드는 파란색으로 표시됩니다.</li>
+          <li><strong>옵션 설정</strong>: Yes/No는 슬라이더로 Yes가 나올 확률을 0~100% 사이에서 정합니다. 숫자 뽑기는 최솟값과 최댓값을 입력하고, 직접 입력은 선택지를 한 줄에 하나씩 적습니다. 동전 던지기는 따로 설정할 것이 없습니다.</li>
+          <li><strong>결정하기 누르기</strong>: 약 1초 동안 결과가 빠르게 바뀌는 연출이 나온 뒤 최종 결과가 표시됩니다. 직접 입력 모드에서 선택지가 비어 있으면 버튼이 비활성화됩니다.</li>
+          <li><strong>기록과 통계 확인</strong>: 최근 결과 10개가 아래 기록 영역에 쌓이고, 가장 최근 결과가 강조됩니다. Yes/No와 동전 던지기는 누적 횟수 통계도 함께 보여줍니다.</li>
+          <li><strong>공유하기</strong>: 결과가 나오면 공유 버튼으로 링크를 만들 수 있습니다. 링크를 연 사람은 같은 모드와 결과를 그대로 보게 됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           모드별 설명
         </h2>
         <div className="overflow-x-auto">
@@ -354,6 +367,50 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ 무작위 선택이 도움이 되는 상황과 안 되는 상황
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          무작위 결정은 선택지들의 가치가 비슷하고, 어느 쪽을 골라도 결과가 크게 달라지지 않을 때 가장 효과적입니다.
+          고민하는 데 드는 시간과 에너지가 선택의 차이보다 클 때 동전 한 번으로 정리하면 이득입니다.
+          반대로 선택지 사이에 분명한 장단점 차이가 있거나 되돌리기 어려운 결정이라면, 운에 맡기기보다 정보를 모으고 기준을 세우는 편이 낫습니다.
+        </p>
+        <div className="grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-100 dark:border-green-900 p-4">
+            <p className="font-semibold text-green-900 dark:text-green-200 mb-2">도움이 되는 경우</p>
+            <ul className="space-y-1 list-disc list-inside text-green-800 dark:text-green-300">
+              <li>점심 메뉴, 볼 영화처럼 어느 쪽이든 괜찮은 선택</li>
+              <li>게임 순서, 발표 순서처럼 공정함이 중요한 순서 정하기</li>
+              <li>할 일 목록에서 시작할 작업 하나 고르기</li>
+              <li>친구끼리 의견이 팽팽해서 결론이 안 날 때</li>
+            </ul>
+          </div>
+          <div className="rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900 p-4">
+            <p className="font-semibold text-red-900 dark:text-red-200 mb-2">맡기지 않는 게 좋은 경우</p>
+            <ul className="space-y-1 list-disc list-inside text-red-800 dark:text-red-300">
+              <li>이직, 계약, 투자처럼 되돌리기 어려운 결정</li>
+              <li>건강이나 안전과 관련된 판단</li>
+              <li>다른 사람에게 큰 영향을 주는 결정</li>
+              <li>공식 경품 추첨처럼 검증 가능한 기록이 필요한 경우</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 상황별 추천 설정
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>모임 순서 정하기</strong>: 참가자 이름을 직접 입력 모드에 한 줄씩 적고, 뽑힌 사람을 지운 뒤 다시 돌리면 순서를 차례로 정할 수 있습니다.</li>
+          <li><strong>번호표 추첨</strong>: 숫자 뽑기에서 최솟값 1, 최댓값을 참가 인원수로 설정합니다. 최솟값과 최댓값 모두 결과에 포함됩니다.</li>
+          <li><strong>주사위 대용</strong>: 숫자 범위를 1~6으로 두면 일반 주사위, 1~20으로 두면 보드게임용 20면체 주사위처럼 쓸 수 있습니다.</li>
+          <li><strong>편이 갈린 내기</strong>: 동전 던지기 모드로 50:50 결과를 내고, 공유 링크로 결과를 함께 확인합니다.</li>
+          <li><strong>미루고 싶은 일</strong>: Yes/No 확률을 하고 싶은 방향으로 살짝 올려두면 &apos;일단 해보자&apos;는 쪽으로 등을 떠밀 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 무작위 결과를 더 잘 활용하는 법
         </h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
@@ -383,6 +440,10 @@ function SeoContent() {
           {
             question: '히스토리가 페이지 새로고침 후에도 남나요?',
             answer: '아니요. 최근 10개의 결과는 메모리에만 저장되며 새로고침하면 초기화됩니다. 특정 결과를 보존하고 싶다면 결과 공유 버튼으로 링크를 만들어 두세요.',
+          },
+          {
+            question: '같은 선택지를 여러 줄에 적으면 어떻게 되나요?',
+            answer: '각 줄이 별개의 후보로 처리되므로, 같은 항목을 두 줄 적으면 그 항목이 뽑힐 확률이 두 배가 됩니다. 빈 줄은 자동으로 무시되고 앞뒤 공백도 제거되니 정리하지 않고 붙여넣어도 괜찮습니다.',
           },
         ]}
       />

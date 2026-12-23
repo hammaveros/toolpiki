@@ -222,16 +222,33 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use the Calculator
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Enter the bill amount</strong> in dollars. Use the pre-tax subtotal or the full total, depending on how you prefer to tip (see below).</li>
+          <li><strong>Pick a tip rate</strong>: tap 15%, 18%, 20%, or 25%. The calculator starts at 20% by default.</li>
+          <li><strong>Need a different rate?</strong> Type any number into the Custom Tip % field, including decimals such as 12.5. Choosing a preset again clears the custom value.</li>
+          <li><strong>Set the number of people</strong> with the minus and plus buttons. When more than one person is selected, the tip per person and the amount each person pays appear.</li>
+          <li><strong>Read the results</strong>: Tip Amount and Total are shown to the cent. Press Reset to clear everything and start over.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Results update as you type, so you can quickly compare how much 18% versus 20% adds before signing the receipt.
+          The math is simple: tip = bill × rate ÷ 100, total = bill + tip, and the per-person share is the total divided by the number of people.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 US Tipping Guidelines by Service
         </h2>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b dark:border-gray-700">
-                <th className="text-left py-2 px-2">Service Type</th>
-                <th className="text-left py-2 px-2">Standard</th>
-                <th className="text-left py-2 px-2">Excellent</th>
-                <th className="text-left py-2 px-2">Notes</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Service Type</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Standard</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Excellent</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -243,6 +260,46 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          These ranges are general customs, not rules. Expectations vary by city, type of venue, and personal judgment, and tipping remains voluntary unless a service charge is printed on the bill.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧾 Pre-Tax vs Post-Tax Tipping
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Traditionally, tips are calculated on the pre-tax subtotal, since sales tax goes to the government rather than the restaurant.
+          However, many people tip on the total including tax for convenience, and either approach is widely accepted. The difference is usually small.
+        </p>
+        <div className="mt-3 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm space-y-1">
+          <p>Example: subtotal <strong>$50.00</strong>, sales tax 8% = $4.00, receipt total $54.00</p>
+          <p>20% on the subtotal: $50.00 × 0.20 = <strong>$10.00</strong></p>
+          <p>20% on the total: $54.00 × 0.20 = <strong>$10.80</strong> (80 cents more)</p>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Note that this calculator adds the tip to whatever amount you enter. If you type the pre-tax subtotal, the Total it shows does not include tax, so add the tax from your receipt to know the final amount you will pay.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          👥 Splitting the Bill: A Worked Example
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Four friends share a dinner with a bill of <strong>$84.60</strong> and agree on a 20% tip. Here is what the calculator shows:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-1 list-disc list-inside mt-2">
+          <li>Tip Amount: $84.60 × 0.20 = <strong>$16.92</strong></li>
+          <li>Total: $84.60 + $16.92 = <strong>$101.52</strong></li>
+          <li>Tip per Person: $16.92 ÷ 4 = <strong>$4.23</strong></li>
+          <li>Per Person: $101.52 ÷ 4 = <strong>$25.38</strong></li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          The split is always even. When the total does not divide cleanly, the per-person figure is shown rounded to the nearest cent. For example, $100.00 split three ways displays $33.33 each, which adds up to $99.99, so one person should cover the extra cent.
+          If people ordered very different amounts, it may be fairer to calculate each person&apos;s share separately by entering their own items as the bill.
+        </p>
       </section>
 
       <section>
@@ -254,16 +311,26 @@ function SeoContent() {
           <li><strong>Round up for convenience</strong>: $18.50 tip can be rounded to $19 or $20</li>
           <li><strong>Consider service quality</strong>: 15% for adequate, 20%+ for exceptional service</li>
           <li><strong>Large parties</strong>: Many restaurants auto-add 18-20% gratuity for groups of 6+</li>
+          <li><strong>Check the receipt first</strong>: If a service charge or gratuity line is already included, an additional tip is optional</li>
+          <li><strong>Discounts and coupons</strong>: Many people tip on the original price before the discount, since the service provided was the same</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🌍 Tipping Outside the US
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Tipping customs differ a lot between countries, so the US percentages above should not be assumed everywhere.
+          In Canada, restaurant tipping is broadly similar to the US. In the UK and much of Europe, a service charge is often added to the bill, and where it is not, leaving around 10% or simply rounding up is common.
+          In Japan, tipping is generally not expected and can even cause confusion. In Australia and New Zealand, wages are not built around tips, so tipping is optional and usually modest.
+          When traveling, check the receipt for a service charge and follow local practice; the custom tip field lets you enter any rate you need.
+        </p>
       </section>
 
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
-          {
-            question: 'Should I tip on the pre-tax or post-tax amount?',
-            answer: 'Traditionally, tips are calculated on the pre-tax subtotal. However, many people tip on the total including tax for convenience. Either is acceptable.',
-          },
           {
             question: 'How much should I tip for takeout orders?',
             answer: 'Takeout tipping is optional but increasingly common. 10-15% is typical if you want to show appreciation for the staff preparing your order.',
@@ -271,6 +338,14 @@ function SeoContent() {
           {
             question: 'Is tipping mandatory in the United States?',
             answer: 'While not legally required, tipping is a strong social expectation in the US. Service workers often rely on tips as a significant portion of their income, as base wages are lower for tipped positions.',
+          },
+          {
+            question: 'Does the calculator support currencies other than dollars?',
+            answer: 'The display uses a dollar sign, but the math is the same for any currency. Enter the bill in euros, pounds, or another currency and read the results in that same currency.',
+          },
+          {
+            question: 'Is the bill amount I enter saved or sent anywhere?',
+            answer: 'No. All calculations run in your browser as you type, and nothing is stored. Pressing Reset or leaving the page clears the values.',
           },
         ]}
       />

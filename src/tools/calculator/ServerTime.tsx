@@ -718,6 +718,59 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>PC 시계부터 맞추기</strong>: 화면 맨 위 큰 시계는 내 PC 시간을 밀리초 단위로 보여줍니다. 먼저 운영체제의 시간 동기화를 실행해 PC 시계 자체를 맞춰 두세요.</li>
+          <li><strong>도메인 입력 후 측정</strong>: 접속할 사이트 도메인을 입력하거나 빠른 입력 버튼을 누른 뒤 측정을 클릭합니다. http(s)를 생략하면 https가 자동으로 붙습니다.</li>
+          <li><strong>결과 확인</strong>: 3회 측정이 끝나면 왕복 시간(RTT)과 편도 지연 추정값이 카드에 표시됩니다. 네트워크 상태가 바뀌었다면 재측정 버튼으로 다시 잴 수 있습니다.</li>
+          <li><strong>알림 시각 입력</strong>: 시·분·초를 입력하거나 빠른 설정 버튼으로 다음 분 기준 시각을 채운 뒤, 기준 시간(내 PC 시간 또는 측정한 사이트)을 고르고 알람 추가를 누릅니다.</li>
+          <li><strong>소리 확인</strong>: 테스트 버튼으로 알림음이 잘 들리는지 미리 확인하세요. 설정한 초가 되면 비프음이 울리고 목록에 울림 표시가 남습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 이런 상황에서 활용하세요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>공연·스포츠 티켓팅</strong>: 오픈 직전에 정확한 초를 확인하고, 내 회선의 지연이 어느 정도인지 미리 파악해 둘 수 있습니다.</li>
+          <li><strong>대학 수강신청</strong>: 신청 시작 몇 초 전에 알림을 걸어 두면 시계를 계속 보고 있지 않아도 타이밍을 놓치지 않습니다.</li>
+          <li><strong>한정판 판매·선착순 이벤트</strong>: 정각에 열리는 응모나 쿠폰 발급처럼 몇 초 차이가 결과를 가르는 경우에 유용합니다.</li>
+          <li><strong>회선 상태 비교</strong>: 유선과 Wi-Fi, 집과 회사 등 환경을 바꿔 가며 같은 사이트의 RTT를 비교해 보면 어느 쪽이 더 안정적인지 감을 잡을 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 측정 원리
+        </h2>
+        <p className="text-sm leading-relaxed">
+          측정 버튼을 누르면 브라우저가 입력한 주소로 가벼운 HEAD 요청을 캐시 없이 3번 보내고, 요청마다 보내고 응답이 돌아오기까지 걸린 시간을 performance.now()로 잽니다.
+          이 중 가장 짧은 값을 RTT로 채택하는데, 순간적인 혼잡으로 늘어난 값을 걸러내기 위해서입니다. 편도 지연은 이 RTT를 절반으로 나눈 추정치입니다.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          브라우저 보안 정책(CORS) 때문에 다른 사이트의 응답 헤더는 읽을 수 없어서, 이 도구는 사이트 서버의 시계 값을 직접 가져오지 않습니다.
+          측정 카드에 표시되는 시각과 서버 기준 알람도 내 PC 시계를 바탕으로 계산됩니다. 따라서 이 도구로 알 수 있는 것은 정확한 내 PC 시각과 해당 사이트까지의 네트워크 지연이며,
+          PC 시계를 인터넷 시간과 동기화해 두는 것이 정확도의 출발점입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>편도 지연은 추정값</strong>: 실제로는 보내는 길과 받는 길의 속도가 다를 수 있어 RTT의 절반이 정확한 편도 시간이라는 보장은 없습니다.</li>
+          <li><strong>측정 시점의 값</strong>: 네트워크 상태는 계속 변하므로 오픈 직전에 한 번 더 재측정하는 편이 좋습니다.</li>
+          <li><strong>서버 처리 시간은 별개</strong>: 요청이 서버에 도착한 뒤 대기열이나 처리에 걸리는 시간은 측정에 포함되지 않습니다. 성공을 보장하는 도구가 아니라 타이밍을 준비하는 참고용입니다.</li>
+          <li><strong>탭을 열어 두기</strong>: 알람은 페이지가 열려 있을 때만 동작하고 새로고침하면 사라집니다. 백그라운드 탭에서는 브라우저가 화면 갱신을 멈추거나 늦춰 알림이 지연될 수 있으니 이 탭을 띄워 두세요.</li>
+          <li><strong>연결 실패</strong>: 주소가 잘못됐거나 사이트가 요청을 차단하면 연결 실패로 표시됩니다. 도메인 철자를 확인한 뒤 다시 시도하세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -732,6 +785,14 @@ function SeoContent() {
           {
             question: '드리프트 보정이란?',
             answer: 'JavaScript의 setInterval/setTimeout은 시간이 지나면 오차가 누적됩니다. performance.now()는 고정밀 타이머로 이런 드리프트가 없어, 이를 기준으로 Date.now()를 보정합니다.',
+          },
+          {
+            question: '알람이 울리지 않아요. 무엇을 확인해야 하나요?',
+            answer: '알림 소리 스위치가 켜져 있는지, 기기 볼륨이 충분한지 테스트 버튼으로 먼저 확인하세요. 사이트 기준 알람은 해당 사이트 측정이 성공한 상태에서만 동작하며, 이미 울린 알람은 스위치를 껐다 켜면 다시 대기 상태가 됩니다.',
+          },
+          {
+            question: 'RTT가 측정할 때마다 조금씩 달라지는 이유는?',
+            answer: '같은 사이트라도 회선 혼잡, Wi-Fi 신호 세기, 경유하는 네트워크 경로에 따라 응답 시간이 매번 달라집니다. 수 ms 정도의 차이는 자연스러운 현상이니 여러 번 재측정해 대략적인 범위를 파악하는 것이 좋습니다.',
           },
         ]}
       />

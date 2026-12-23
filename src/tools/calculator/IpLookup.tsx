@@ -136,6 +136,22 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>페이지를 열면 자동 조회</strong> — 별도 입력 없이 접속한 순간 현재 네트워크의 공인 IP와 위치 정보를 불러옵니다.</li>
+          <li><strong>IP 주소 확인 및 복사</strong> — 상단에 크게 표시된 IP 옆의 복사 버튼을 누르면 클립보드에 바로 복사됩니다.</li>
+          <li><strong>세부 항목 확인</strong> — 도시, 지역, 국가, 좌표, ISP/조직, 타임존이 카드 형태로 표시됩니다. 조회 서비스에 데이터가 없는 항목은 표시되지 않습니다.</li>
+          <li><strong>네트워크를 바꾼 뒤 &apos;다시 조회&apos;</strong> — VPN을 켜고 끄거나 와이파이에서 모바일 데이터로 전환했다면 버튼을 눌러 바뀐 결과를 비교해 보세요.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          조회 요청은 브라우저에서 ipinfo.io로 직접 전송됩니다. 광고 차단 확장 프로그램이 외부 요청을 막거나
+          조회 서비스가 일시적으로 응답하지 않으면 오류 메시지가 나타날 수 있으니, 이때는 잠시 후 다시 시도하거나 차단 설정을 확인해 보세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 IP 주소 정보 항목
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -157,6 +173,12 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          ISP/조직 항목은 보통 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">AS번호 + 회사명</code> 형태로 표시됩니다.
+          AS(자율 시스템) 번호는 통신사나 클라우드 사업자 같은 네트워크 운영 주체에 부여되는 식별 번호로,
+          어느 회사의 망을 통해 인터넷에 나가고 있는지 알려줍니다. 타임존은 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Asia/Seoul</code>처럼
+          &quot;대륙/도시&quot; 형식으로 표시되며, 이 역시 IP 위치를 기준으로 추정한 값입니다.
+        </p>
       </section>
 
       <section>
@@ -196,6 +218,38 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 IPv4와 IPv6
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          IP 주소에는 두 가지 버전이 있습니다. 오랫동안 쓰여 온 <strong>IPv4</strong>는 점으로 구분한 숫자 네 덩어리로 이루어진 32비트 주소로,
+          만들 수 있는 주소가 약 43억 개뿐이라 이미 신규 할당 여유가 거의 없습니다. 이를 해결하기 위해 등장한 <strong>IPv6</strong>는
+          콜론으로 구분한 16진수로 표기하는 128비트 주소로, 사실상 고갈 걱정이 없을 만큼 주소 공간이 넓습니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">구분</th>
+                <th className="text-left py-2 px-2">IPv4</th>
+                <th className="text-left py-2 px-2">IPv6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">주소 길이</td><td>32비트</td><td>128비트</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">표기 예시</td><td className="font-mono">203.0.113.25</td><td className="font-mono">2001:db8::1</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">주소 개수</td><td>약 43억 개</td><td>약 3.4 × 10^38개</td></tr>
+              <tr><td className="py-1.5 px-2 font-medium">공유 방식</td><td>공유기가 사설 IP로 나눠 씀(NAT)</td><td>기기마다 공인 주소 부여 가능</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          통신사와 기기가 둘 다 IPv6를 지원하는 환경이라면 이 도구에 IPv6 주소가 표시될 수도 있습니다.
+          같은 기기라도 어떤 네트워크에 연결되어 있느냐에 따라 IPv4가 나오기도, IPv6가 나오기도 하는 것은 정상입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📍 IP 위치가 실제와 다른 이유
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -230,20 +284,16 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '내 IP 주소가 정확한 위치를 보여주나요?',
-            answer: 'IP 기반 위치는 ISP 데이터센터 위치를 기준으로 하므로 정확한 주소가 아닌 대략적인 도시/지역 수준입니다. 실제 위치와 수십 km 차이가 날 수 있습니다.',
-          },
-          {
             question: 'IP 주소가 다른 사람에게 공개되면 위험한가요?',
             answer: 'IP 주소만으로는 정확한 주소나 개인정보를 알 수 없습니다. 다만 DDoS 공격의 대상이 될 수 있으므로 신뢰할 수 없는 곳에 공개하지 않는 것이 좋습니다.',
           },
           {
-            question: 'IPv4와 IPv6의 차이는 무엇인가요?',
-            answer: 'IPv4는 192.168.0.1 형식의 32비트 주소이고, IPv6는 2001:db8::1 형식의 128비트 주소입니다. IPv4 주소 고갈로 인해 IPv6로 전환 중이며, 대부분의 ISP는 두 가지를 모두 지원합니다.',
+            question: '같은 와이파이에 연결된 기기들은 IP가 모두 같나요?',
+            answer: '공인 IP 기준으로는 보통 같습니다. 공유기가 공인 IP 하나를 받아 내부 기기들에 사설 IP를 나눠 주기 때문에, 휴대폰과 PC에서 이 도구를 열면 같은 공인 IP가 표시되는 경우가 많습니다.',
           },
           {
-            question: '여기 표시된 IP와 PC 설정의 IP가 달라요.',
-            answer: 'PC 설정에 보이는 192.168.x.x 같은 주소는 집 안에서만 쓰는 사설 IP입니다. 이 도구는 인터넷에서 식별되는 공인 IP를 보여주기 때문에 서로 다릅니다.',
+            question: '조회한 IP 정보가 어딘가에 저장되나요?',
+            answer: '이 도구는 조회 결과를 별도로 저장하지 않습니다. 다만 위치 정보를 얻기 위해 브라우저가 외부 서비스인 ipinfo.io에 직접 요청을 보내므로, 해당 서비스에는 요청 기록이 남을 수 있습니다.',
           },
           {
             question: 'IP 주소가 자꾸 바뀌는데 정상인가요?',

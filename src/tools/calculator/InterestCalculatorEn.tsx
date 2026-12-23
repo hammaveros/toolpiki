@@ -715,6 +715,21 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use the Calculator
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Pick a mode from the tabs at the top and type in your numbers. Results update instantly as you type, so there is no separate calculate button.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Basic</strong>: Enter the principal, annual rate, and period (years, months, or days), then choose simple or compound interest. For compound interest you can set monthly, quarterly, or yearly compounding. Choose Taxable (15%) or Tax-Free to see the final amount and a year-by-year table.</li>
+          <li><strong>Savings</strong>: Enter a monthly deposit, the number of months, and the annual rate. You get total deposits, interest earned, a 15% tax estimate, and the after-tax final amount, with progress shown every 12 months.</li>
+          <li><strong>Compare</strong>: Use the same principal and period for up to three products with different rates. The tool ranks them by after-tax final amount (monthly compounding, 15% tax) and shows the dollar gap between first and second place.</li>
+          <li><strong>Goal</strong>: Set a target amount, then solve for the time needed, the starting amount needed, or the rate needed. Fill in the other two values and the tool works backwards using monthly compounding.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Simple vs Compound Interest
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -738,6 +753,37 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Worked Example: Same Deposit, Different Methods
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Suppose you deposit $10,000 at 5% per year for 3 years. In the formulas, P is the principal, r is the annual rate as a decimal (0.05), t is the time in years, and n is how many times per year interest is added.
+          Simple interest is 10,000 × 0.05 × 3, which is exactly $1,500. Compound interest adds each payment back to the balance, so the same rate produces more interest.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2">Method</th>
+                <th className="text-right py-2 px-2">Final Amount</th>
+                <th className="text-right py-2 px-2">Interest Earned</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Simple</td><td className="py-2 px-2 text-right">$11,500.00</td><td className="py-2 px-2 text-right">$1,500.00</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Yearly compounding (n=1)</td><td className="py-2 px-2 text-right">$11,576.25</td><td className="py-2 px-2 text-right">$1,576.25</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Quarterly compounding (n=4)</td><td className="py-2 px-2 text-right">$11,607.55</td><td className="py-2 px-2 text-right">$1,607.55</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Monthly compounding (n=12)</td><td className="py-2 px-2 text-right">$11,614.72</td><td className="py-2 px-2 text-right">$1,614.72</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Over 3 years the gap between simple and monthly compounding is only about $115, but it widens quickly with time. Stretch the same example to 20 or 30 years and the year-by-year table will show compound interest pulling far ahead.
+          The rate itself matters too: a 5% nominal rate compounded monthly works out to an effective annual yield (APY) of about 5.12%.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Interest Calculation Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -745,6 +791,62 @@ function SeoContent() {
           <li><strong>Tax consideration</strong>: Interest income is typically taxed (15% in this calculator)</li>
           <li><strong>Rule of 72</strong>: 72 ÷ annual rate = years to double money (e.g., 6% → 12 years)</li>
           <li><strong>Effective rate</strong>: APY (Annual Percentage Yield) accounts for compounding</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⏳ The Rule of 72: Estimating Doubling Time
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The Rule of 72 is a mental shortcut: divide 72 by the annual rate (in percent) to estimate how many years it takes money to double with yearly compounding.
+          The exact answer is ln 2 ÷ ln(1 + r), but for rates between roughly 4% and 10% the shortcut lands very close, which makes it handy for quick comparisons.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2">Annual Rate</th>
+                <th className="text-right py-2 px-2">Rule of 72</th>
+                <th className="text-right py-2 px-2">Exact (yearly compounding)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">4%</td><td className="py-2 px-2 text-right">18 years</td><td className="py-2 px-2 text-right">about 17.7 years</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">6%</td><td className="py-2 px-2 text-right">12 years</td><td className="py-2 px-2 text-right">about 11.9 years</td></tr>
+              <tr><td className="py-2 px-2 font-medium">8%</td><td className="py-2 px-2 text-right">9 years</td><td className="py-2 px-2 text-right">about 9.0 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          For a precise figure, use Goal mode with Time Needed. Growing $50,000 to $100,000 at 5% with monthly compounding takes about 13.9 years (167 months). That is a little shorter than the Rule of 72 estimate (72 ÷ 5 = 14.4 years) because interest is added twelve times a year instead of once.
+          The other goal options work the same way: reaching $100,000 in 10 years at 5% requires a starting amount of about $60,716.11, and doubling $50,000 in 10 years requires a rate of about 6.95%.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🐷 Lump Sum vs Monthly Deposits
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A CD or a one-time deposit puts all of your money to work from day one, so Basic mode fits it well. With a monthly savings plan, early deposits earn interest for a long time while later deposits earn very little, so the total interest is much lower than on a lump sum of the same size. Savings mode handles this case.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Formula used</strong>: FV = monthly deposit × [(1 + r)^n − 1] ÷ r, where r is the annual rate ÷ 12 and n is the number of months. Deposits are assumed at the end of each month and grow with monthly compounding.</li>
+          <li><strong>Example</strong>: Saving $500 a month for 36 months at 4% gives total deposits of $18,000 and a pre-tax balance of about $19,090.78, so about $1,090.78 is interest. After the 15% tax estimate ($163.62), the final amount is about $18,927.16.</li>
+          <li><strong>Real accounts differ</strong>: Banks may compound daily, credit deposits on different dates, or pay a variable rate, so the balance on your statement can be slightly different.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>The rate you enter is treated as fixed for the entire period. Variable-rate accounts and investments with changing returns will not match these projections.</li>
+          <li>Fees, early withdrawal penalties, promotional rate changes, and inflation are not included.</li>
+          <li>Tax is a simplified flat 15% on interest. Actual tax on interest depends on where you live, your income, and the account type, and tax-advantaged accounts may not be taxed at all. In Savings and Compare modes the 15% estimate is always applied; use Basic mode with Tax-Free if you want to see untaxed growth.</li>
+          <li>All figures are estimates for educational purposes only and are not financial, tax, or investment advice. Check the terms of any product before you open an account.</li>
         </ul>
       </section>
 
@@ -762,6 +864,14 @@ function SeoContent() {
           {
             question: 'What is APY vs APR?',
             answer: 'APR (Annual Percentage Rate) is the simple interest rate. APY (Annual Percentage Yield) includes the effect of compounding, making it higher. Always compare APYs for savings products.',
+          },
+          {
+            question: 'How are months or days converted in Basic mode?',
+            answer: 'Basic mode converts the period into years before calculating: months are divided by 12 and days by 365. For example, 90 days counts as roughly 0.25 years. If the period is one year or less, only the totals are shown without a year-by-year table.',
+          },
+          {
+            question: 'Does Goal mode include monthly contributions?',
+            answer: 'No. Goal mode assumes a single starting amount growing with monthly compounding and no further deposits. If you plan to add money every month, try different deposit amounts and periods in Savings mode until the final amount reaches your target.',
           },
         ]}
       />

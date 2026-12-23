@@ -279,6 +279,35 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>필드 고르기</strong> — 기본으로 이름·이메일·전화번호가 켜져 있고, 주소·회사명은 꺼진 상태로 준비돼 있습니다. 필드 칩을 누르면 켜고 끌 수 있고, × 버튼으로 목록에서 아예 뺄 수 있습니다.</li>
+          <li><strong>필드 추가</strong> — 아래 &quot;필드 추가&quot; 버튼으로 직업, 날짜, 숫자, UUID, 텍스트 등을 붙입니다. 같은 종류를 또 추가하면 키 이름이 email2, email3처럼 번호가 붙습니다.</li>
+          <li><strong>개수와 형식 정하기</strong> — 개수는 1~100 사이로 입력하고, 출력 형식은 JSON 또는 CSV 중 고릅니다.</li>
+          <li><strong>생성하기</strong> — 버튼을 누르면 결과 영역에 데이터가 표시됩니다. 누를 때마다 새로 무작위 생성됩니다.</li>
+          <li><strong>복사 또는 다운로드</strong> — 복사 버튼으로 클립보드에 담거나, 다운로드 버튼으로 fake-data.json / fake-data.csv 파일을 저장합니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          필드를 켜고 끈 상태는 생성 시점에 반영되므로, 형식을 바꾼 뒤에는 결과가 바로 바뀌지만 필드 구성을 바꿨다면 다시 생성해야 합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 필드별 생성 규칙
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>날짜</strong> — 1980~2023년 사이에서 YYYY-MM-DD 형식으로 만듭니다. 일(day)은 1~28 범위라 2월 29일·31일 같은 경계값은 나오지 않으니, 그런 케이스는 직접 추가해 테스트하세요.</li>
+          <li><strong>숫자</strong> — 0~9999 사이 정수를 문자열로 출력합니다. DB에 넣을 때 숫자 타입으로 변환이 필요할 수 있습니다.</li>
+          <li><strong>회사명·직업</strong> — 미리 정해진 목록에서 무작위로 고릅니다. 회사명에는 실제 기업 이름이 섞여 있으므로 화면 레이아웃 확인 용도로만 쓰는 것이 좋습니다.</li>
+          <li><strong>UUID</strong> — 버전 4 형식을 따르지만 브라우저의 일반 난수로 만들기 때문에, 보안 토큰처럼 예측 불가능성이 필요한 곳에는 쓰지 마세요.</li>
+          <li><strong>텍스트</strong> — Lorem ipsum 단어 8~19개를 이어 붙인 문장입니다. 게시글 본문이나 설명란 자리 채우기에 적당합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🧪 좋은 테스트 데이터의 조건
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -326,6 +355,19 @@ function SeoContent() {
           <li><strong>UI 개발</strong>: 다양한 길이의 이름/주소로 레이아웃 확인</li>
           <li><strong>데모 환경</strong>: 고객에게 보여줄 샘플 데이터 준비</li>
           <li><strong>DB 초기화</strong>: 개발 환경 시드 데이터 생성</li>
+          <li><strong>QA 시나리오</strong>: 회원 목록 검색·필터·정렬 테스트용 데이터를 CSV로 받아 엑셀에서 조건별로 가공</li>
+          <li><strong>디자인 목업</strong>: Figma 시안이나 프로토타입의 표·카드에 &quot;텍스트 텍스트&quot; 대신 그럴듯한 이름과 연락처 채우기</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 사용 시 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>실제 연락처와 겹칠 수 있음</strong> — 전화번호와 이메일은 형식만 맞춘 무작위 값이라 우연히 실제 사용 중인 번호·주소와 같을 수 있습니다. 생성한 값으로 실제 문자나 메일을 보내지 마세요.</li>
+          <li><strong>부정 사용 금지</strong> — 가짜 정보로 실제 서비스에 가입하거나, 본인 인증·이벤트 참여·후기 작성 등을 하는 것은 서비스 약관 위반이며 경우에 따라 법적 책임이 따를 수 있습니다. 이 도구는 개발·테스트·디자인 용도로만 사용하세요.</li>
+          <li><strong>CSV는 단순 쉼표 구분</strong> — 값에 따옴표 처리를 하지 않으므로, 쉼표가 들어간 값을 직접 추가해 붙여 쓸 때는 열이 밀리지 않는지 확인하세요.</li>
         </ul>
       </section>
 
@@ -343,10 +385,6 @@ function SeoContent() {
           {
             question: '같은 필드를 여러 개 추가할 수 있나요?',
             answer: '네, 동일한 타입의 필드를 여러 개 추가할 수 있습니다. 예를 들어 이메일 필드를 2개 추가하면 email, email2 키로 각각 다른 값이 생성됩니다.',
-          },
-          {
-            question: '테스트에 실제 운영 데이터를 쓰면 안 되나요?',
-            answer: '권장하지 않습니다. 개발 환경은 보안 수준이 낮고, 테스트 중 실제 고객에게 알림이 발송되는 사고도 흔합니다. 개인정보를 목적 외로 사용하는 문제도 있어 가짜 데이터를 쓰는 편이 안전합니다.',
           },
           {
             question: '생성한 데이터가 서버에 저장되나요?',

@@ -551,6 +551,107 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            <strong>음식 종류 고르기</strong> — 맨 위에서 전체 또는 한식·중식·일식·양식·분식·패스트푸드 중 하나를 누릅니다.
+            아무 생각이 없다면 전체로 두어도 됩니다.
+          </li>
+          <li>
+            <strong>세부 조건 정하기</strong> — 상황, 맛, 가격, 시간 네 줄에서 원하는 항목을 하나씩 고릅니다.
+            신경 쓰지 않는 조건은 ‘상관없음’으로 두면 그 조건은 적용되지 않습니다.
+          </li>
+          <li>
+            <strong>남은 후보 확인하기</strong> — 조건 아래에 표시되는 ‘조건에 맞는 메뉴’ 개수와 하단의 전체 메뉴 목록을 보며
+            후보가 너무 적거나 많지 않은지 확인합니다. 목록의 아이콘으로 저렴(💰), 매움(🌶️), 국물(🍲), 든든(🍖) 여부를 한눈에 볼 수 있습니다.
+          </li>
+          <li>
+            <strong>랜덤 뽑기 누르기</strong> — 후보 중 하나가 무작위로 선택되어 카테고리, 포만감, 가격 정보와 함께 크게 표시되고,
+            목록에서도 해당 메뉴가 강조됩니다. 마음에 들지 않으면 ‘다시 뽑기’를 누르면 됩니다.
+          </li>
+          <li>
+            <strong>처음부터 다시</strong> — 초기화 버튼을 누르면 모든 조건과 뽑기 결과가 기본값으로 돌아갑니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🍱 상황별로 메뉴 고르는 요령
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">상황</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">고려할 점</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">조건 설정 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">혼밥</td>
+                <td className="px-3 py-2">1인분 주문이 가능한지, 혼자 앉기 편한 곳인지가 중요합니다. 덮밥·국밥·면류가 무난합니다.</td>
+                <td className="px-3 py-2">상황: 혼밥</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">회식·모임</td>
+                <td className="px-3 py-2">여러 명이 나눠 먹기 좋고 오래 머물 수 있는 메뉴가 편합니다. 매운 음식을 못 먹는 사람이 있는지도 미리 물어보세요.</td>
+                <td className="px-3 py-2">상황: 여럿이서, 시간: 여유있게</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">해장</td>
+                <td className="px-3 py-2">자극이 너무 강하지 않은 따뜻한 국물 요리를 찾는 사람이 많습니다. 속이 불편하면 기름진 메뉴는 피하는 편이 낫습니다.</td>
+                <td className="px-3 py-2">맛: 국물있는</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">식단 관리 중</td>
+                <td className="px-3 py-2">튀김이나 소스가 많은 메뉴보다 채소가 들어간 가벼운 메뉴가 부담이 적습니다. 다만 같은 메뉴라도 양과 조리법에 따라 차이가 크니 참고용으로만 보세요.</td>
+                <td className="px-3 py-2">상황: 가볍게</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-medium">짧은 점심시간</td>
+                <td className="px-3 py-2">주문 후 바로 나오는 메뉴가 좋습니다. 인기 식당은 대기 시간까지 생각해야 합니다.</td>
+                <td className="px-3 py-2">시간: 빨리</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🤔 메뉴 고민을 줄이는 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          메뉴를 못 정하는 이유는 대개 선택지가 너무 많거나, 함께 먹는 사람의 취향을 몰라서입니다.
+          아래처럼 결정 순서를 정해두면 고민 시간이 확 줄어듭니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>안 먹을 것부터 빼기</strong> — 어제 먹은 음식, 지금 당기지 않는 맛을 먼저 제외하면 남는 후보가 금방 줄어듭니다.</li>
+          <li><strong>조건은 두세 개까지만</strong> — 예산과 시간처럼 꼭 지켜야 하는 조건만 정하고 나머지는 열어두는 편이 결정이 빠릅니다.</li>
+          <li><strong>랜덤 결과에 대한 첫 반응 보기</strong> — 뽑힌 메뉴를 보고 아쉬운 마음이 든다면, 사실 다른 메뉴가 먹고 싶었다는 신호일 수 있습니다.</li>
+          <li><strong>뽑기 횟수 정하기</strong> — ‘세 번 안에 정한다’처럼 규칙을 정해두면 끝없이 다시 뽑는 상황을 막을 수 있습니다.</li>
+          <li><strong>함께라면 결과를 같이 보기</strong> — 여럿이 고민할 때는 화면을 함께 보며 뽑으면 누구 한 사람이 정한 것처럼 느껴지지 않아 합의가 쉬워집니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💡 이럴 때 써보세요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>점심시간마다 동료들과 ‘아무거나’만 주고받다가 시간이 흘러갈 때</li>
+          <li>배달 앱을 한참 둘러봐도 손이 가는 메뉴가 없을 때</li>
+          <li>매일 비슷한 메뉴만 먹게 되어 새로운 선택지를 떠올리고 싶을 때</li>
+          <li>주말 저녁 가족이나 친구와 외식 메뉴를 정해야 할 때</li>
+          <li>예산이 빠듯한 날, 저렴한 메뉴만 추려서 보고 싶을 때</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900 p-4 text-sm">
         <p className="font-semibold text-rose-900 dark:text-rose-200 mb-1">🎲 추천 사용 팁</p>
         <p className="text-rose-800 dark:text-rose-300">
@@ -574,6 +675,14 @@ function SeoContent() {
           {
             question: '오늘의 강력 추천은 어떻게 정해지나요?',
             answer: '날짜를 기반으로 한 점수와 약간의 랜덤성을 조합해 매일 다른 메뉴가 뜨도록 만들어져 있습니다. 포만감이 높거나 가성비 좋은 메뉴에 가산점이 붙습니다.',
+          },
+          {
+            question: '랜덤 뽑기에서 같은 메뉴가 연달아 나올 수도 있나요?',
+            answer: '네, 뽑을 때마다 현재 후보 전체에서 새로 무작위로 고르기 때문에 같은 메뉴가 다시 나올 수 있습니다. 후보가 적을수록 겹칠 확률이 높아지니, 다양한 결과를 원하면 조건을 조금 풀어보세요.',
+          },
+          {
+            question: '선택한 조건이 저장되나요?',
+            answer: '조건과 뽑기 결과는 따로 저장되지 않습니다. 페이지를 새로고침하거나 다시 접속하면 모든 조건이 기본값으로 돌아갑니다.',
           },
         ]}
       />

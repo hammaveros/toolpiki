@@ -556,6 +556,43 @@ function SeoContent() {
           <strong>exact GPS coordinates</strong> of where the picture was taken. This tool reads
           and strips EXIF entirely inside your browser, with no server upload.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          EXIF (Exchangeable Image File Format) is the standard that digital cameras and phones use
+          to record this information alongside the image. It lives in a separate block of the file,
+          not in the pixels, so you cannot see it just by opening the picture. A viewer like this one
+          is useful when you want to learn from your camera settings, confirm when and where a photo
+          was taken, or check whether a file contains personal details before you share it.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to use it
+        </h2>
+        <ol className="list-decimal list-inside space-y-2 text-sm leading-relaxed">
+          <li>
+            <strong className="text-gray-900 dark:text-white">Choose a JPEG</strong> — click the upload area or
+            drag a file onto it. Only .jpg and .jpeg files are supported.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Review the metadata</strong> — the image dimensions
+            and every supported EXIF field found in the file appear in a table. Fields that are not in the
+            file are simply not listed.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Check the GPS warning</strong> — if location data is
+            present, a yellow warning shows the latitude and longitude, with a &quot;view on map&quot; link so you
+            can see exactly where it points.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Remove metadata</strong> — one click creates a new
+            JPEG without EXIF and shows a preview along with its file size.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Download</strong> — the clean copy is saved with
+            _clean added to the original file name. Your original file is left untouched.
+          </li>
+        </ol>
       </section>
 
       <section>
@@ -583,13 +620,89 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 The fields this viewer shows, explained
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Field</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Meaning</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">How to read it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Camera Make / Model</td>
+                <td className="py-2 px-2">The camera or phone that took the photo</td>
+                <td className="py-2 px-2">Tells you which device was used</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Lens Model</td>
+                <td className="py-2 px-2">The name of the lens used</td>
+                <td className="py-2 px-2">Not every device records it</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Aperture (F-number)</td>
+                <td className="py-2 px-2">How wide the lens opening was, shown as f/number</td>
+                <td className="py-2 px-2">A smaller number means a wider opening and usually a blurrier background</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Exposure Time</td>
+                <td className="py-2 px-2">How long the shutter stayed open (shutter speed)</td>
+                <td className="py-2 px-2">Short times like 1/1000s freeze motion; long times risk blur from shake</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">ISO</td>
+                <td className="py-2 px-2">Sensor sensitivity to light</td>
+                <td className="py-2 px-2">Higher values brighten dark scenes but add noise</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Focal Length</td>
+                <td className="py-2 px-2">The focal length of the lens in mm</td>
+                <td className="py-2 px-2">Lower is wider, higher is tighter; this is the actual lens value, not a 35mm equivalent</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Date Taken / Modified Date</td>
+                <td className="py-2 px-2">When the shutter was pressed, and when the file was last saved</td>
+                <td className="py-2 px-2">Based on the device clock, so it can be off if the clock was wrong</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="py-2 px-2 font-medium whitespace-nowrap">Orientation / Software</td>
+                <td className="py-2 px-2">How the image should be rotated for display, and the program that saved it</td>
+                <td className="py-2 px-2">Portrait phone shots showing &quot;Rotated 90° CW&quot; is normal</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-2 font-medium whitespace-nowrap">GPS Latitude / Longitude</td>
+                <td className="py-2 px-2">Where the photo was taken, shown to six decimal places</td>
+                <td className="py-2 px-2">Precise enough to point to a specific building</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🛡️ Why strip metadata before sharing?
         </h2>
         <p className="text-sm leading-relaxed mb-3">
           Sharing a smartphone photo directly — via email, messaging apps, or marketplace listings —
           can leak the <strong>exact coordinates of your home or a place you visit often</strong>.
-          Many social platforms strip EXIF automatically on upload, but sending the original file
-          directly (cloud storage links, email attachments, chat apps) usually leaves the metadata intact.
+          Some platforms clean up EXIF on upload, but sending the original file directly (cloud
+          storage links, email attachments, file transfers) usually leaves the metadata intact.
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-sm leading-relaxed mb-3">
+          <li>Several indoor photos that share the same coordinates can reveal where you live.</li>
+          <li>Timestamps combined with locations can expose your commute or daily routine.</li>
+          <li>Everyday shots, such as photos of kids or items for sale, are the easiest to overlook.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mb-3">
+          There are two ways to deal with it. For photos you already have, check them here before
+          sharing and send the cleaned copy instead of the original. For future photos, turn off
+          location tagging in your camera app so coordinates are never written in the first place.
+          The exact setting name varies by phone model and OS version, so look under the camera
+          settings or the location permissions for the camera app.
         </p>
         <div className="mt-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 p-4 text-sm">
           <p className="font-semibold text-emerald-900 dark:text-emerald-200 mb-1">💡 A safe habit</p>
@@ -598,6 +711,41 @@ function SeoContent() {
             and strip it first.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📱 What happens to metadata on social media?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          How a social network or messaging app handles EXIF depends on the service, and it can
+          change with the sending method (regular photo, original quality, or file attachment) or
+          with policy updates. Some services remove metadata from the public copy during upload,
+          some may keep it on their own servers, and some pass the original file through unchanged.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Rather than assuming the platform will clean things up for you, it is safer to strip
+          location-sensitive photos yourself before posting. If you want to know whether a photo
+          you received still carries metadata, save the file and open it here to check.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💻 Why in-browser processing matters
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          This tool reads the EXIF block (the APP1 segment) of a JPEG directly in your browser,
+          without any external library. Removal works by drawing the image onto a canvas and
+          saving it as a fresh JPEG, so only the pixels carry over and the EXIF data is left
+          behind. Because the photo never leaves your device, it is a good fit when:
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-sm leading-relaxed">
+          <li>You need to check sensitive images, like IDs, documents, or the inside of your home</li>
+          <li>You want to quickly clean a few item photos before posting a marketplace listing</li>
+          <li>You just want to see aperture, shutter speed, and ISO without installing an app or signing up</li>
+          <li>You work somewhere that restricts uploading files to outside services</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -609,11 +757,19 @@ function SeoContent() {
           },
           {
             question: 'It says no GPS data was found — is that reliable?',
-            answer: 'This tool reports exactly what EXIF GPS tags exist in the file. If none are found, the file genuinely has no embedded location. Note that photos already sent once through apps like Instagram or messaging services may have had EXIF stripped by that platform already.',
+            answer: 'This tool reports exactly what EXIF GPS tags exist in the file. If none are found, the file genuinely has no embedded location. Note that photos already sent once through social or messaging apps may have had EXIF stripped by that platform already.',
           },
           {
             question: 'Does removing metadata reduce image quality?',
             answer: 'The image is re-encoded through a canvas at 95% quality, so any visible difference is negligible. It does go through one additional lossy encoding pass, though, so it will not be pixel-for-pixel identical to the original.',
+          },
+          {
+            question: 'Can I check PNG or HEIC photos?',
+            answer: 'Not at the moment. Only JPEG (.jpg, .jpeg) files are supported. For iPhone HEIC photos, convert or export them to JPEG first, then open the JPEG here.',
+          },
+          {
+            question: 'Why is the cleaned file a different size from the original?',
+            answer: 'The metadata is removed and the image is recompressed at 95% quality. Depending on how the original was compressed, the new file can end up smaller or slightly larger.',
           },
         ]}
       />

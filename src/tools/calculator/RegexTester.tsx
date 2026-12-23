@@ -283,6 +283,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            <strong>패턴 입력</strong> — 상단 입력칸에 슬래시 없이 패턴만 적습니다. 예를 들어{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'\\d{3}-\\d{4}'}</code>처럼 입력하면 됩니다.
+            직접 쓰기 어렵다면 이메일, URL, 전화번호, 숫자만, 한글만, HTML 태그 프리셋 버튼으로 시작하세요.
+          </li>
+          <li>
+            <strong>플래그 선택</strong> — global, ignoreCase, multiline, dotAll 버튼을 눌러 g, i, m, s 플래그를 켜고 끕니다.
+            처음에는 g 플래그만 켜져 있습니다.
+          </li>
+          <li>
+            <strong>테스트 문자열 입력</strong> — 검사할 텍스트를 붙여 넣으면 일치하는 부분이 노란색으로 표시되고 일치 개수가 함께 나옵니다.
+            패턴 문법이 틀렸다면 입력칸 아래에 브라우저가 알려주는 오류 메시지가 빨간 글씨로 표시됩니다.
+          </li>
+          <li>
+            <strong>일치 항목 확인</strong> — 표에서 각 일치 문자열, 시작 위치(0부터 세는 인덱스), 캡처 그룹 값($1, $2 …)을 확인합니다.
+          </li>
+          <li>
+            <strong>치환 결과 확인</strong> — 치환 칸에 바꿀 문자열을 넣으면 결과가 바로 나오고 복사 버튼으로 가져갈 수 있습니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 실제 활용 사례
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>입력값 검증 미리보기</strong> — 회원가입 폼의 아이디·전화번호 규칙을 코드에 넣기 전에 정상 값과 잘못된 값을 섞어 넣고
+            의도한 것만 걸러지는지 확인합니다.
+          </li>
+          <li>
+            <strong>로그에서 값 뽑기</strong> — 서버 로그를 붙여 넣고{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'status=(\\d{3})'}</code>처럼 그룹을 쓰면
+            일치 항목 표에서 상태 코드만 모아 볼 수 있습니다.
+          </li>
+          <li>
+            <strong>데이터 형식 일괄 변환</strong> — 날짜{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'(\\d{4})-(\\d{2})-(\\d{2})'}</code>를
+            치환 칸에 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">$1.$2.$3</code>으로 바꾸면
+            2026-01-05가 2026.01.05로 바뀝니다.
+          </li>
+          <li>
+            <strong>텍스트 정리</strong> — HTML 태그 프리셋으로 태그를 찾은 뒤 치환 칸에 공백 하나를 넣어 태그를 걷어내거나,
+            연속 공백{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'\\s{2,}'}</code>을 한 칸으로 줄일 수 있습니다.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 자주 사용하는 정규식 패턴
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -371,6 +426,33 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔁 치환 문자열에서 쓸 수 있는 기호
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          치환은 자바스크립트의 String.replace와 같은 방식으로 동작합니다. 치환 칸에는 아래 특수 기호를 섞어 쓸 수 있습니다.
+          g 플래그를 끄면 첫 번째 일치 항목만 바뀌니, 전체를 바꾸려면 g를 켜 두세요.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">기호</th>
+                <th className="text-left py-2 px-2">의미</th>
+                <th className="text-left py-2 px-2">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">$1, $2</td><td>n번째 캡처 그룹</td><td className="font-mono">{'(\\w+) (\\w+) → $2 $1'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">$&amp;</td><td>일치한 문자열 전체</td><td className="font-mono">{'\\d+ → [$&]'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'$<name>'}</td><td>이름 붙은 그룹</td><td className="font-mono">{'(?<y>\\d{4}) → $<y>년'}</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">$$</td><td>달러 기호 자체</td><td className="font-mono">{'\\d+ → $$$&'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           ⚠️ 정규식에서 자주 터지는 함정
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -425,12 +507,8 @@ function SeoContent() {
             answer: '캡처 그룹 ()은 매칭된 부분을 저장해 $1, $2로 참조합니다. 비캡처 그룹 (?:)은 그룹화만 하고 저장하지 않습니다.',
           },
           {
-            question: '왜 패턴이 작동하지 않나요?',
-            answer: '플래그를 확인하세요. g가 없으면 첫 번째만 매칭됩니다. 또한 JavaScript 정규식과 다른 언어의 정규식은 약간 다를 수 있습니다.',
-          },
-          {
-            question: '.+ 를 썼더니 너무 많이 잡혀요.',
-            answer: '기본 동작이 탐욕적(greedy)이라 가능한 길게 매칭하기 때문입니다. 뒤에 ?를 붙여 .+? 로 바꾸면 가장 짧게 매칭하는 비탐욕 모드가 됩니다.',
+            question: '여기서 확인한 패턴을 파이썬이나 자바에서 그대로 써도 되나요?',
+            answer: '이 도구는 브라우저의 JavaScript 정규식 엔진으로 실행됩니다. 기본 문법은 대부분 같지만 이름 붙은 그룹 표기, 일부 플래그, 문자열 안 백슬래시 처리 방식이 언어마다 달라서 옮긴 뒤 한 번 더 확인하는 것이 좋습니다.',
           },
           {
             question: '한글도 매칭할 수 있나요?',

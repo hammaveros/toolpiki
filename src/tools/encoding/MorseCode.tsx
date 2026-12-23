@@ -177,79 +177,117 @@ export function MorseCode() {
 }
 
 function SeoContent() {
+  const codeCls = 'px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono';
+  const thCls = 'px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700';
+  const tdCls = 'px-3 py-2 border-b border-gray-100 dark:border-gray-800';
+  const signatures = [
+    { format: 'PNG 이미지', hex: '89 50 4E 47 0D 0A 1A 0A', ascii: '.PNG....', note: '8바이트 전체가 고정값' },
+    { format: 'JPEG 이미지', hex: 'FF D8 FF', ascii: '...', note: '4번째 바이트는 E0, E1 등으로 달라짐' },
+    { format: 'GIF 이미지', hex: '47 49 46 38 39 61', ascii: 'GIF89a', note: '구버전은 GIF87a' },
+    { format: 'PDF 문서', hex: '25 50 44 46 2D', ascii: '%PDF-', note: '뒤에 1.7 같은 버전 문자열이 이어짐' },
+    { format: 'ZIP 아카이브', hex: '50 4B 03 04', ascii: 'PK..', note: 'DOCX, XLSX, PPTX, JAR, APK도 동일' },
+    { format: 'GZIP 압축', hex: '1F 8B', ascii: '..', note: '.gz, .tgz' },
+    { format: '7-Zip 아카이브', hex: '37 7A BC AF 27 1C', ascii: "7z..'.", note: '.7z' },
+    { format: 'RIFF 컨테이너', hex: '52 49 46 46', ascii: 'RIFF', note: 'WAV, AVI, WebP (8번 오프셋에서 종류 구분)' },
+    { format: 'Windows 실행 파일', hex: '4D 5A', ascii: 'MZ', note: 'EXE, DLL (PE 포맷)' },
+    { format: 'ELF 실행 파일', hex: '7F 45 4C 46', ascii: '.ELF', note: '리눅스 바이너리, .so' },
+  ];
+
   return (
     <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 space-y-8 text-gray-700 dark:text-gray-300">
       <section>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📡 모스부호 변환기란?</h2>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔍 Hex Viewer란?</h2>
         <p className="text-sm leading-relaxed">
-          <strong className="text-gray-900 dark:text-white">모스부호는 짧은 신호(dit)와 긴 신호(dah)만으로 모든 문자를 표현하는 전신 부호입니다.</strong>{' '}
-          <strong>1837년 사무엘 모스와 알프레드 베일</strong>이 미국 특허로 정리한 가장 오래된 디지털 통신 중 하나입니다.
-          1851년 국제 모스부호로 재정비된 뒤 <strong>ITU 표준</strong>으로 굳어졌고, 1999년 GMDSS에 자리를 내준 지금도 <strong>아마추어 무선과 항공 항법 신호</strong>에서 매일 사용됩니다.
-          이 도구는 입력한 텍스트를 점·대시로 바꾸고, <strong>Web Audio API로 600Hz 사인파</strong>를 합성해 실제 톤으로 들려줍니다.
-          <strong>SOS(<code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">··· --- ···</code>)</strong>는 1906년 베를린 국제무선전신회의에서 채택된 이후 지금까지 동일한 신호입니다.
+          <strong className="text-gray-900 dark:text-white">Hex Viewer는 파일을 바이트 단위로 풀어서 16진수와 ASCII 미리보기를 나란히 보여줍니다.</strong>{' '}
+          확장자가 무엇이든 디스크 위의 데이터는 결국 <strong>0~255 사이의 정수 시퀀스</strong>이므로, 헤더 몇 바이트만 읽으면 진짜 파일 형식을 가려낼 수 있습니다.
+          이 페이지는 <strong>행당 8/16/32바이트</strong>로 끊어 보여주고, <strong>1KB 단위 페이지네이션</strong>으로 큰 파일도 부담 없이 훑을 수 있습니다.
+          업로드는 브라우저의 <strong>FileReader API</strong>로 처리되며 데이터가 네트워크로 빠져나가지 않아 안심하고 검사할 수 있습니다.
         </p>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🎵 모스부호 타이밍 규칙</h2>
-        <div className="text-sm space-y-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>점(.)</strong>: 1단위 길이 신호</div>
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>대시(-)</strong>: 3단위 길이 신호</div>
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>기호 간격</strong>: 1단위 무음</div>
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>문자 간격</strong>: 3단위 무음</div>
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>단어 간격</strong>: 7단위 무음 (/로 표시)</div>
-            <div className="p-2 bg-gray-50 dark:bg-gray-800/50 rounded"><strong>주파수</strong>: 600Hz (표준 톤)</div>
-          </div>
-        </div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧭 사용 방법</h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal pl-5">
+          <li><strong>파일 선택</strong>: 점선 영역에 파일을 끌어다 놓거나 클릭해서 고릅니다. 이미지, 문서, 압축 파일, 실행 파일 등 형식 제한이 없습니다.</li>
+          <li><strong>기본 정보 확인</strong>: 상단에 파일명과 크기(바이트 및 KB)가 표시됩니다. 예상한 크기와 다르면 전송 중 잘렸거나 다른 파일일 가능성이 있습니다.</li>
+          <li><strong>보기 방식 선택</strong>: <strong>HEX</strong>는 바이트당 두 자리 16진수, <strong>Binary</strong>는 바이트당 8자리 2진수로 보여줍니다. 비트 플래그를 확인할 때는 Binary가 편합니다.</li>
+          <li><strong>행당 바이트 조절</strong>: 8/16/32 중에서 고릅니다. 16이 가장 일반적인 덤프 형식이고, 화면이 좁으면 8, 넓은 화면에서 한눈에 많이 보려면 32가 적당합니다.</li>
+          <li><strong>페이지 이동</strong>: 한 번에 1,024바이트씩 표시되며, <strong>이전/다음</strong> 버튼으로 이동합니다. 현재 보고 있는 구간은 0x로 시작하는 오프셋 범위로 표시됩니다.</li>
+        </ol>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧠 외우는 요령 – 음절로 익히기</h2>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📖 헥스 덤프 읽는 법</h2>
         <p className="text-sm leading-relaxed mb-3">
-          <strong className="text-gray-900 dark:text-white">점·대시를 노트에 적어 외우면 금세 잊어버립니다.</strong>{' '}
-          햄 무선 동호회에서 권장하는 학습법을 정리하면:
+          결과 표는 세 개의 열로 구성됩니다. 아래는 PNG 파일의 첫 줄을 행당 16바이트로 본 예시입니다.
         </p>
-        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
-          <li><strong className="text-gray-900 dark:text-white">코흐 방식(Koch Method)</strong> — 음절·운율로 익힙니다. 예: A는 &quot;아아빵&quot;(짧고-길게), B는 &quot;빵아아아&quot;.</li>
-          <li><strong className="text-gray-900 dark:text-white">빈도 상위 글자부터</strong> — E, T, A, N, I, M 순서. ITU 표에서 <strong>짧은 글자가 자주 쓰는 글자</strong>에 배치되어 빠른 송수신에 유리합니다.</li>
-          <li><strong className="text-gray-900 dark:text-white">속도 기준</strong> — 숙련된 햄 무선사는 <strong>분당 30단어(WPM 30) 이상</strong>, 군사 통신용은 40 WPM이 표준이었습니다.</li>
+        <pre className="text-xs font-mono bg-gray-50 dark:bg-gray-800/50 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-lg p-3 overflow-x-auto mb-3">
+00000000  89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52  .PNG........IHDR
+        </pre>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
+          <li><strong>Offset 열</strong>: 해당 줄의 첫 바이트가 파일 시작에서 몇 번째 위치인지 8자리 16진수로 나타냅니다. 행당 16바이트라면 다음 줄은 <code className={codeCls}>00000010</code>(10진수 16), 그다음은 <code className={codeCls}>00000020</code>(32)이 됩니다. 특정 바이트의 위치는 줄의 오프셋에 열 순서(0부터)를 더해 구합니다.</li>
+          <li><strong>Hexadecimal 열</strong>: 각 바이트 값을 00~FF로 표시합니다. 값이 <code className={codeCls}>00</code>인 바이트는 회색으로 흐리게 보여서, 빈 영역이나 패딩 구간을 쉽게 구분할 수 있습니다.</li>
+          <li><strong>ASCII 열</strong>: 출력 가능한 문자 범위(0x20~0x7E)의 바이트만 해당 문자로 보여주고, 나머지는 점(.)으로 표시합니다. 위 예시에서 <code className={codeCls}>89</code>나 <code className={codeCls}>0D 0A</code> 같은 바이트가 점으로 바뀐 이유입니다. 파일 안에 숨은 문자열, 청크 이름, 버전 정보 등을 찾을 때 이 열을 먼저 훑으면 빠릅니다.</li>
+          <li><strong>여러 바이트로 된 숫자</strong>: 2바이트, 4바이트 정수는 포맷마다 바이트 순서(엔디언)가 다릅니다. PNG는 큰 자리부터 저장하는 빅 엔디언이라 <code className={codeCls}>00 00 00 0D</code>가 13이고, Windows의 많은 포맷은 리틀 엔디언이라 반대 순서로 읽어야 합니다.</li>
         </ul>
       </section>
 
       <section>
-        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🎓 자주 등장하는 모스부호 모음</h2>
-        <div className="text-sm">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-gray-200 dark:border-gray-700">
-                <th className="text-left py-2 px-2">표현</th>
-                <th className="text-left py-2 px-2">모스부호</th>
-                <th className="text-left py-2 px-2">메모</th>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📋 주요 파일 시그니처 (매직 넘버)</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          대부분의 바이너리 포맷은 파일 맨 앞에 자신을 식별하는 고정 바이트 패턴을 둡니다. 예를 들어 PNG는 8바이트 <code className={codeCls}>89 50 4E 47 0D 0A 1A 0A</code>로 시작하며, 이 값이 어긋나면 이미지 뷰어가 파일을 열지 못합니다. 오프셋 00000000 줄의 앞부분을 아래 표와 비교해 보세요.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className={thCls}>형식</th>
+                <th className={thCls}>시작 바이트 (HEX)</th>
+                <th className={thCls}>ASCII 열</th>
+                <th className={thCls}>비고</th>
               </tr>
             </thead>
-            <tbody className="text-xs">
-              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1 px-2">SOS</td><td className="py-1 px-2 font-mono">··· --- ···</td><td className="py-1 px-2">조난 신호, 문자 간격 없이 연속</td></tr>
-              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1 px-2">CQ</td><td className="py-1 px-2 font-mono">-·-· --·-</td><td className="py-1 px-2">아마추어 무선의 &quot;수신 가능자 응답 요청&quot;</td></tr>
-              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1 px-2">73</td><td className="py-1 px-2 font-mono">--··· ···--</td><td className="py-1 px-2">햄 무선 인사 &quot;좋은 운을 빈다&quot;</td></tr>
-              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1 px-2">HELLO</td><td className="py-1 px-2 font-mono">···· · ·-·· ·-·· ---</td><td className="py-1 px-2">단어 사이 슬래시(/) 필요</td></tr>
-              <tr><td className="py-1 px-2">QRT</td><td className="py-1 px-2 font-mono">--·- ·-· -</td><td className="py-1 px-2">Q부호 &quot;교신 중단&quot;</td></tr>
+            <tbody>
+              {signatures.map((s) => (
+                <tr key={s.format} className="bg-white dark:bg-gray-900">
+                  <td className={tdCls}>{s.format}</td>
+                  <td className={`${tdCls} font-mono text-xs text-gray-900 dark:text-white`}>{s.hex}</td>
+                  <td className={`${tdCls} font-mono text-xs`}>{s.ascii}</td>
+                  <td className={`${tdCls} text-xs`}>{s.note}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
+        <p className="text-xs leading-relaxed mt-2 text-gray-500 dark:text-gray-400">
+          MP4/MOV처럼 시그니처가 0번이 아닌 4번 오프셋(<code className={codeCls}>66 74 79 70</code>, ftyp)에서 시작하는 포맷도 있고, 일반 텍스트 파일처럼 시그니처가 아예 없는 형식도 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🛠️ 이런 상황에서 써먹기 좋다</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc pl-5">
+          <li><strong>잘못된 확장자 파악</strong>: &quot;photo.jpg&quot;가 사실은 ZIP일 수 있습니다. 첫 4바이트가 <code className={codeCls}>50 4B 03 04</code>면 ZIP, <code className={codeCls}>89 50 4E 47</code>이면 PNG입니다.</li>
+          <li><strong>BOM 확인</strong>: <strong>UTF-8 BOM</strong>(<code className={codeCls}>EF BB BF</code>)이나 <strong>UTF-16 BOM</strong>(<code className={codeCls}>FF FE</code>)을 달고 있는지 파악해 인코딩 오류 원인을 추적합니다. CSV 첫 열 이름이 이상하게 깨질 때 자주 원인이 됩니다.</li>
+          <li><strong>줄바꿈 방식 확인</strong>: 텍스트 파일에서 <code className={codeCls}>0D 0A</code>(CRLF, Windows)와 <code className={codeCls}>0A</code>(LF, 리눅스/맥)가 섞여 있는지 직접 볼 수 있습니다.</li>
+          <li><strong>EXIF/메타데이터 위치 추정</strong>: JPEG의 <code className={codeCls}>FF E1</code> 마커, PNG의 <code className={codeCls}>tEXt</code>·<code className={codeCls}>eXIf</code> 청크 위치를 눈으로 확인합니다.</li>
+          <li><strong>망가진 파일 응급조치</strong>: 헤더 일부 손상으로 열리지 않는 PDF, ZIP 등을 <strong>정상 파일과 비교</strong>하면서 어느 위치가 다른지 찾을 때 유용합니다. 파일 끝이 0으로만 채워져 있다면 다운로드가 중간에 끊겼을 가능성도 있습니다.</li>
+          <li><strong>CTF/리버스 엔지니어링 입문</strong>: ELF(<code className={codeCls}>7F 45 4C 46</code>), Mach-O, PE 헤더의 기본 구조 학습에도 자주 등장합니다.</li>
+        </ul>
       </section>
 
       <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
         <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 알아두면 좋은 점</p>
-        <p className="text-blue-800 dark:text-blue-300"><strong>SOS는 &quot;Save Our Souls&quot;의 약어가 아닙니다.</strong> 단순히 알아듣기 쉬운 패턴을 고른 것입니다. 정석은 S와 O 사이에 문자 간격 없이 <strong>한 덩어리로 송신</strong>하는 것입니다.</p>
+        <p className="text-blue-800 dark:text-blue-300">파일은 <strong>서버로 전송되지 않습니다.</strong> 브라우저의 <strong>FileReader API</strong>가 ArrayBuffer로 메모리에 올린 뒤 같은 페이지 안에서만 동작하므로, 외부 업로드가 금지된 환경에서도 안전합니다.</p>
       </div>
 
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
-          { question: 'SOS 신호는 어떻게 보내나요?', answer: 'SOS는 ··· --- ··· 입니다. 1906년 베를린 국제무선전신회의에서 표준화되었고, S와 O 사이에 문자 간격을 두지 않고 한 덩어리로 송신하는 것이 정석입니다. 그래서 &quot;Save Our Souls&quot;의 약어가 아니라 단순히 알아듣기 쉬운 패턴을 고른 것이라는 일화가 자주 인용됩니다.' },
-          { question: '한글도 모스부호로 변환할 수 있나요?', answer: 'KS C 5601 한글 모스부호(자음 14, 모음 10)가 1947년 군 통신용으로 제정된 적은 있지만 일반에는 거의 보급되지 않았습니다. 실용적으로는 입력을 로마자(예: 안녕 → ANYEONG)로 옮긴 뒤 변환하는 방식이 가장 호환성이 좋습니다.' },
-          { question: '소리 재생은 어떤 원리인가요?', answer: 'Web Audio API의 OscillatorNode가 600Hz 사인파를 생성하고, GainNode로 50% 볼륨을 적용합니다. dit 길이를 100ms로 잡고 dah는 그 3배인 300ms, 문자 간격 200ms, 단어 간격 400ms로 ITU 권고 비율(1:3:3:7)을 따릅니다.' },
+          { question: '파일 내용을 수정할 수도 있나요?', answer: '아니요. 이 도구는 보기 전용입니다. 바이트 값을 확인하고 위치를 찾는 데 쓰고, 실제 패치가 필요하면 HxD 같은 헥스 에디터에서 찾아둔 오프셋으로 이동해 수정하면 됩니다.' },
+          { question: '한글이 들어간 텍스트 파일은 ASCII 열에 어떻게 보이나요?', answer: 'UTF-8 한글은 글자당 3바이트이고 각 바이트가 0x80 이상이라 ASCII 열에서는 점(.)으로 표시됩니다. 대신 헥스 열에서 EA~ED로 시작하는 3바이트 묶음이 반복되는 것으로 한글 구간임을 짐작할 수 있습니다.' },
+          { question: '파일이 서버로 전송되나요?', answer: '전송되지 않습니다. 브라우저의 FileReader API가 파일을 ArrayBuffer로 메모리에 올린 뒤, 표시 로직이 같은 페이지 안에서만 동작합니다. 회사 보안 정책상 외부 업로드가 금지된 환경에서도 안전하게 사용할 수 있습니다.' },
+          { question: '대용량 파일도 열 수 있나요?', answer: '전체 파일을 메모리에 적재하기 때문에 수백 MB 이상이면 브라우저 메모리 사용량이 급격히 올라 응답이 느려질 수 있습니다. 1KB 단위 페이지네이션으로 탐색 효율은 유지되지만, 실무에서 수 GB 덤프를 분석할 때는 데스크톱 전용 도구(010 Editor, HxD 등)를 함께 활용하는 편이 안전합니다.' },
         ]}
       />
     </div>

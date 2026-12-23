@@ -239,7 +239,7 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">나이 계산기는 생년월일을 입력하면 만 나이와 한국 나이를 동시에 계산해주는 도구입니다.</strong>{' '}
-          <strong>2023년부터</strong> 한국도 공식적으로 만 나이를 사용하지만, 일상에서는 여전히 연 나이를 많이 씁니다.
+          <strong>2023년부터</strong> 한국도 공식적으로 만 나이를 사용하지만, 일상에서는 여전히 태어나자마자 1살로 세는 한국식 나이를 많이 씁니다.
           <strong>다음 생일까지 남은 일수</strong>, 태어난 지 총 며칠인지도 확인할 수 있습니다.
           <strong>12지신 띠 정보</strong>도 제공하여 같은 띠 해에 태어난 연도를 한눈에 볼 수 있습니다.
         </p>
@@ -266,11 +266,61 @@ function SeoContent() {
             </thead>
             <tbody>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">만 나이</td><td>생일 기준</td><td>공식 문서, 법적 나이</td><td>국제 표준 (2023~ 한국 공식)</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">한국 나이 (연 나이)</td><td>현재연도 - 출생연도 + 1</td><td>일상 대화</td><td>태어나면 1살, 새해에 +1</td></tr>
-              <tr><td className="py-2 px-2 font-medium">세는 나이</td><td>현재연도 - 출생연도</td><td>병역, 일부 행정</td><td>생일 전후 구분 없음</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">연 나이</td><td>현재연도 - 출생연도</td><td>병역, 청소년보호법, 일부 행정</td><td>생일 전후 구분 없음</td></tr>
+              <tr><td className="py-2 px-2 font-medium">세는 나이 (한국식 나이)</td><td>현재연도 - 출생연도 + 1</td><td>일상 대화</td><td>태어나면 1살, 새해에 +1</td></tr>
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          이 도구의 <strong>&quot;한국 나이&quot;</strong> 결과는 태어나자마자 1살로 시작하는 세는 나이 방식(현재연도 − 출생연도 + 1)으로 계산됩니다.
+          병역이나 청소년보호법에서 쓰는 연 나이가 필요하다면 이 값에서 1을 빼면 됩니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          상단의 탭 세 개(나이 계산, 생존 일수, 띠 계산) 중 하나를 고른 뒤 생년월일만 입력하면 결과가 바로 표시됩니다. 별도의 계산 버튼은 없습니다.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>나이 계산</strong> — 생년월일을 고르고, 필요하면 기준일을 바꿉니다. 기본 기준일은 오늘입니다. 만 나이(개월·일 포함), 한국 나이, 다음 생일까지 남은 일수(D-day)가 표시됩니다.</li>
+          <li><strong>생존 일수</strong> — 태어난 날부터 기준일까지 몇 일, 몇 주, 몇 개월이 지났는지 보여줍니다. 주는 총 일수를 7로 나눈 뒤 소수점을 버린 값이고, 개월은 만 나이의 연·월을 합친 값입니다.</li>
+          <li><strong>띠 계산</strong> — 출생연도의 띠와 이모지, 그리고 1924년부터 2031년 사이에서 같은 띠에 해당하는 연도 목록을 보여줍니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          기준일을 미래 날짜로 바꾸면 &quot;그날 나는 만 몇 살인가&quot;를, 과거 날짜로 바꾸면 &quot;그때 나는 만 몇 살이었나&quot;를 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 생존 일수 계산 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          2000년 1월 1일생을 기준일 2026년 1월 1일로 계산하면 다음과 같습니다. 그 사이 2000년부터 2024년까지 윤년이 7번(2000, 2004, 2008, 2012, 2016, 2020, 2024) 들어 있어 단순히 365일 × 26년으로 계산한 값보다 7일이 많습니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">항목</th>
+                <th className="text-left py-2 px-2">계산</th>
+                <th className="text-left py-2 px-2">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">만 나이</td><td className="font-mono">2026 − 2000</td><td className="font-mono">26세 0개월 0일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">태어난 지</td><td className="font-mono">365 × 26 + 7</td><td className="font-mono">9,497일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">주</td><td className="font-mono">9,497 ÷ 7 (소수점 버림)</td><td className="font-mono">1,356주</td></tr>
+              <tr><td className="py-2 px-2 font-medium">개월</td><td className="font-mono">26 × 12 + 0</td><td className="font-mono">312개월</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          참고로 1만 일은 약 27년 4개월에 해당합니다. 기준일을 바꿔 가며 생존 일수가 10,000일이 되는 날을 찾아보는 것도 이 탭을 쓰는 흔한 방법입니다.
+        </p>
       </section>
 
       <section>
@@ -307,6 +357,24 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📜 2023년 만 나이 통일법은 무엇이 바뀌었나
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          흔히 &quot;만 나이 통일법&quot;이라 부르는 것은 민법과 행정기본법 개정안으로, <strong>2023년 6월 28일</strong>부터 시행됐습니다.
+          핵심은 법령·계약·공문서에서 나이를 표시할 때 특별한 규정이 없으면 만 나이로 계산하고, 출생일을 포함해 따진다는 원칙을 명확히 한 것입니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>이전부터 민법은 만 나이 기준</strong>이었지만, 연 나이·세는 나이가 함께 쓰이면서 계약서나 안내문에서 해석이 엇갈리는 일이 많았습니다.</li>
+          <li>개정 후에는 &quot;○세 이상&quot;처럼 나이 기준이 적힌 공적 안내를 <strong>원칙적으로 만 나이로 읽으면</strong> 됩니다.</li>
+          <li>다만 개별 법률이 연 나이를 따로 정해 둔 경우에는 그 법률이 우선합니다. 아래 예외가 그런 경우입니다.</li>
+        </ul>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
+          ※ 위 내용은 일반적으로 알려진 사실을 정리한 참고용 정보이며 법률 자문이 아닙니다. 구체적인 적용 여부는 관련 법령이나 담당 기관에 확인하세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           ⚖️ 아직 만 나이가 아닌 것들
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -317,7 +385,7 @@ function SeoContent() {
           <li><strong>초등학교 입학</strong> — 태어난 연도 기준으로 같은 해 출생자가 함께 입학합니다.</li>
           <li><strong>병역 판정검사</strong> — 출생연도 기준이라 생일과 무관하게 같은 해 출생자가 같은 해에 받습니다.</li>
           <li><strong>청소년보호법</strong> — 주류·담배 구매 기준은 연 나이라, 생일 전이어도 해당 연도가 되면 적용됩니다.</li>
-          <li><strong>보험 나이</strong> — 상법상 &quot;보험나이&quot;는 만 나이에서 6개월이 지나면 반올림하는 별도 방식을 쓰는 경우가 있습니다.</li>
+          <li><strong>보험 나이</strong> — 보험 상품에서는 만 나이에서 6개월이 지나면 한 살을 올려 계산하는 &quot;보험나이&quot; 방식을 쓰는 경우가 있습니다.</li>
         </ul>
         <p className="text-sm leading-relaxed mt-3">
           정확한 기준은 제도마다 다르므로, 지원 자격이나 법적 요건을 따질 때는 해당 기관의 안내를 확인하세요.
@@ -336,6 +404,31 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💼 이런 때 쓰면 편합니다
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>서류·지원서 작성</strong> — 나이 칸에 만 나이를 적어야 할 때, 생일 전후를 헷갈리지 않고 바로 확인할 수 있습니다.</li>
+          <li><strong>특정 날짜 기준 자격 확인</strong> — 공고 마감일이나 시험일을 기준일로 넣으면 그날 기준 만 나이를 알 수 있습니다. 실제 자격 판단은 공고문의 기준을 따르세요.</li>
+          <li><strong>아이 개월 수 확인</strong> — 영유아의 개월 수는 생존 일수 탭의 &quot;개월&quot; 값이나 나이 계산 탭의 &quot;○개월 ○일&quot;로 확인할 수 있습니다.</li>
+          <li><strong>기념일 챙기기</strong> — 태어난 지 1,000일·10,000일 같은 기념일이나 다음 생일 D-day를 미리 알아둘 때 유용합니다.</li>
+          <li><strong>띠 확인</strong> — 가족이나 지인의 띠, 같은 띠인 연도를 빠르게 찾아볼 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 계산 시 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>한국 나이와 다음 생일 D-day는 오늘 기준</strong>입니다. 기준일을 바꾸면 만 나이와 생존 일수는 달라지지만, 이 두 값은 현재 날짜로 계산됩니다.</li>
+          <li><strong>띠는 양력 1월 1일 기준</strong>으로 바뀝니다. 1~2월 음력 설 이전 출생자는 전통 방식(음력 설 기준)의 띠와 다를 수 있습니다.</li>
+          <li><strong>생년월일은 양력으로 입력</strong>해야 합니다. 음력 생일만 알고 있다면 먼저 양력 날짜로 바꾼 뒤 입력하세요.</li>
+          <li>계산 결과는 참고용입니다. 입학·병역·보험·채용처럼 기준이 따로 정해진 경우에는 해당 기관의 기준을 우선해 확인하세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -344,20 +437,12 @@ function SeoContent() {
             answer: '한국 나이는 태어나면 1살로 시작하고 매년 1월 1일에 한 살을 더합니다. 만 나이는 출생 후 실제 경과 시간을 기준으로 생일마다 한 살씩 더합니다. 따라서 1~2살 차이가 납니다.',
           },
           {
-            question: '2023년부터 만 나이로 통일됐나요?',
-            answer: '2023년 6월부터 법적·공식적으로 만 나이가 사용됩니다. 다만 일상 대화, 학교 입학 기준 등에서는 여전히 연 나이를 쓰는 경우가 많습니다.',
+            question: '돌 전 아기의 나이는 어떻게 표시하나요?',
+            answer: '개정 민법은 1세에 이르지 않은 경우 나이를 월수로 표시할 수 있도록 하고 있습니다. 이 계산기의 나이 계산 탭에서 0세 ○개월 ○일로 확인하거나, 생존 일수 탭에서 총 개월 수를 확인하면 됩니다.',
           },
           {
-            question: '띠는 양력과 음력 중 어떤 기준인가요?',
-            answer: '전통적으로 띠는 음력 설날(대개 1~2월)을 기준으로 바뀝니다. 하지만 현대에는 편의상 양력 1월 1일 기준으로 계산하는 경우도 많습니다. 이 계산기는 양력 기준입니다.',
-          },
-          {
-            question: '생일이 지났는지 안 지났는지에 따라 만 나이가 달라지나요?',
-            answer: '네. 올해 생일이 지났으면 "올해 − 태어난 해", 아직 안 지났으면 거기서 1을 뺍니다. 그래서 1년 중 절반은 연 나이와 같고, 절반은 1살 차이가 납니다.',
-          },
-          {
-            question: '학교 입학이나 병역도 만 나이 기준인가요?',
-            answer: '아닙니다. 초등학교 입학과 병역 판정검사는 출생연도 기준(연 나이)을 씁니다. 만 나이 통일법 이후에도 이런 예외가 남아 있으니 해당 기관 안내를 확인하세요.',
+            question: '입력한 생년월일이 저장되거나 전송되나요?',
+            answer: '아니요. 계산은 브라우저 안에서만 이루어지며, 입력한 날짜는 별도로 저장되지 않습니다. 페이지를 새로고침하면 입력값이 초기화됩니다.',
           },
           {
             question: '2월 29일생은 어떻게 계산되나요?',

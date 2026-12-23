@@ -213,6 +213,50 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>키(cm)</strong>를 입력합니다. 미터가 아니라 센티미터 단위로 넣으면 됩니다. (예: 170)</li>
+          <li><strong>체중(kg)</strong>을 입력합니다. 소수점도 입력할 수 있습니다. (예: 65.5)</li>
+          <li><strong>계산하기</strong> 버튼을 누르거나 입력칸에서 <strong>Enter</strong> 키를 누르면 결과가 나타납니다.</li>
+          <li>결과 카드에서 <strong>BMI 수치와 분류</strong>, <strong>정상 체중 범위</strong>, <strong>이상적인 체중</strong>, 이상 체중까지 늘리거나 줄여야 할 kg을 확인합니다.</li>
+          <li>맨 아래 <strong>BMI 범위 막대</strong>에서 화살표 위치로 내 수치가 어느 구간에 있는지 한눈에 볼 수 있습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          키나 체중을 수정하면 이전 결과는 사라지고, 다시 계산하기를 눌러야 새 결과가 표시됩니다.
+          모든 계산은 브라우저 안에서만 이루어지며 입력값을 서버로 보내거나 저장하지 않습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 BMI 공식과 계산 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          BMI는 <strong>체중(kg) ÷ (키(m) × 키(m))</strong>로 구합니다. 키를 반드시 미터로 바꿔서 제곱해야 하며,
+          결과는 소수점 첫째 자리까지 반올림해 보여줍니다. 이 계산기는 결과 화면에서 다음 값도 함께 계산합니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside mb-3">
+          <li><strong>정상 체중 범위</strong>: BMI 18.5 ~ 22.9에 해당하는 체중 (18.5 × 키² ~ 22.9 × 키²)</li>
+          <li><strong>이상적인 체중</strong>: BMI 21을 기준으로 한 체중 (21 × 키²)</li>
+          <li><strong>이상 체중까지</strong>: 현재 체중과 이상적인 체중의 차이</li>
+        </ul>
+        <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm leading-relaxed space-y-1">
+          <p className="font-semibold text-gray-900 dark:text-white">예시 1) 키 170cm, 체중 65kg</p>
+          <p>키² = 1.7 × 1.7 = 2.89</p>
+          <p>BMI = 65 ÷ 2.89 ≈ <strong>22.5 → 정상</strong></p>
+          <p>정상 체중 범위 = 18.5 × 2.89 ~ 22.9 × 2.89 ≈ <strong>53.5 ~ 66.2kg</strong></p>
+          <p>이상적인 체중 = 21 × 2.89 ≈ <strong>60.7kg</strong> (현재보다 약 4.3kg 적음)</p>
+        </div>
+        <div className="mt-3 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm leading-relaxed space-y-1">
+          <p className="font-semibold text-gray-900 dark:text-white">예시 2) 키 160cm, 체중 70kg</p>
+          <p>키² = 1.6 × 1.6 = 2.56</p>
+          <p>BMI = 70 ÷ 2.56 ≈ <strong>27.3 → 비만(1단계)</strong></p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 대한비만학회 BMI 기준
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -233,7 +277,12 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-500 mt-2">※ 아시아인 기준(대한비만학회)으로 서양 기준과 다릅니다.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">※ 아시아인 기준(대한비만학회)으로 서양 기준과 다릅니다.</p>
+        <p className="text-sm leading-relaxed mt-3">
+          이 계산기는 위 대한비만학회 기준을 따릅니다. 결과 화면에서는 25 이상 30 미만을 <strong>비만</strong>, 30 이상을 <strong>고도비만</strong>으로 표시합니다.
+          참고로 WHO 국제 기준은 정상 범위를 18.5 ~ 24.9, 과체중을 25 ~ 29.9, 비만을 30 이상으로 잡기 때문에,
+          같은 BMI 24라도 이 계산기에서는 과체중, WHO 기준으로는 정상으로 분류됩니다. 해외 자료와 비교할 때는 어떤 기준인지 꼭 확인하세요.
+        </p>
       </section>
 
       <section>
@@ -272,7 +321,7 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-500 mt-2">※ 개인 건강 상태에 따라 다를 수 있으며, 정확한 판단은 전문의 상담을 권장합니다.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">※ 개인 건강 상태에 따라 다를 수 있으며, 정확한 판단은 전문의 상담을 권장합니다.</p>
       </section>
 
       <section>
@@ -289,7 +338,19 @@ function SeoContent() {
           <li><strong>주요 원인</strong>: 운동 부족, 극단적 식이 제한(요요), 근력 운동 없이 유산소만 수행</li>
           <li><strong>개선 방법</strong>: 단백질 섭취 증가 + 근력 운동 병행이 핵심</li>
         </ul>
-        <p className="text-xs text-gray-500 mt-2">체성분 분석기(인바디 등)로 체지방률과 근육량을 정확히 측정하는 것을 권장합니다.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">체성분 분석기(인바디 등)로 체지방률과 근육량을 정확히 측정하는 것을 권장합니다.</p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🩺 결과를 볼 때 알아둘 점
+        </h2>
+        <p className="text-sm leading-relaxed">
+          BMI는 많은 사람을 빠르게 선별하기 위한 지표일 뿐, 개인의 건강 상태를 진단하는 도구가 아닙니다.
+          이 계산기의 결과도 <strong>참고용</strong>이며 의료적 판단을 대신할 수 없습니다.
+          혈압, 혈당, 콜레스테롤 같은 검사 수치와 생활습관, 가족력까지 함께 봐야 실제 건강 위험을 알 수 있습니다.
+          BMI가 저체중이나 비만 구간에 있거나, 짧은 기간에 체중이 크게 변했다면 병원이나 보건소에서 전문가 상담을 받아보세요.
+        </p>
       </section>
 
       <FaqSection
@@ -306,6 +367,14 @@ function SeoContent() {
           {
             question: '어린이/청소년도 이 기준을 쓰나요?',
             answer: '아닙니다. 성장기에는 연령별 BMI 백분위수를 사용합니다. 성인 기준 BMI는 만 18세 이상에게만 적용됩니다.',
+          },
+          {
+            question: '이상적인 체중만큼 빼거나 찌워야 하나요?',
+            answer: '꼭 그렇지는 않습니다. 이상적인 체중은 BMI 21이라는 하나의 기준점일 뿐이고, 정상 체중 범위 안에 있다면 굳이 그 숫자에 맞출 필요는 없습니다. 체중 목표는 체성분과 건강 상태를 고려해 정하는 것이 좋습니다.',
+          },
+          {
+            question: '파운드나 인치로도 계산할 수 있나요?',
+            answer: '이 계산기는 cm와 kg만 입력받습니다. 1인치는 2.54cm, 1파운드는 약 0.4536kg이므로 먼저 변환한 뒤 입력하세요.',
           },
         ]}
       />

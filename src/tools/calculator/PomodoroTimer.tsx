@@ -300,15 +300,32 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">뽀모도로 기법은 25분 집중 후 5분 휴식을 반복하는 시간 관리 방법론입니다.</strong>{' '}
-          1980년대 이탈리아의 <strong>프란체스코 시릴로</strong>가 토마토 모양 주방 타이머로 시작한 것에서 유래했습니다.
+          1980년대 후반 이탈리아의 <strong>프란체스코 시릴로</strong>가 토마토 모양 주방 타이머로 시작한 것에서 유래했습니다.
           <strong>집중 시간, 짧은 휴식, 긴 휴식</strong>을 자유롭게 설정할 수 있으며, <strong>원형 프로그레스</strong>로 진행 상황을 시각적으로 확인합니다.
           <strong>4회 완료 시</strong> 자동으로 긴 휴식(15분)으로 전환되어 장시간 집중을 도와줍니다.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 핵심 포인트</p>
-          <p className="text-blue-800 dark:text-blue-300">짧은 인터벌이 <strong>뇌의 피로를 줄이고</strong>, 마감 효과를 활용해 집중력을 끌어올립니다.</p>
+          <p className="text-blue-800 dark:text-blue-300">짧은 인터벌로 <strong>지치기 전에 쉬는 리듬</strong>을 만들고, 정해진 끝을 이용해 작업에 속도를 붙입니다.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>시간 설정</strong> — 상단 칸에서 집중, 짧은 휴식, 긴 휴식 시간(분)과 긴 휴식 간격(몇 회마다)을 입력합니다. 처음이라면 기본값 25/5/15분, 4회 그대로 써도 됩니다.</li>
+          <li><strong>할 일 하나 정하기</strong> — 타이머를 누르기 전에 이번 구간에 무엇을 할지 한 가지만 정합니다. 메모장에 적어 두면 더 좋습니다.</li>
+          <li><strong>시작</strong> — 시작 버튼을 누르면 원형 프로그레스가 채워지며 남은 시간이 표시됩니다. 잠깐 멈춰야 하면 일시정지, 처음부터 다시 하려면 초기화를 누릅니다.</li>
+          <li><strong>알림 후 휴식</strong> — 시간이 다 되면 알림음이 울리고 다음 단계(짧은 휴식 또는 긴 휴식)로 자동 전환됩니다. 타이머는 멈춘 상태로 바뀌므로 준비가 되면 다시 시작을 누르면 됩니다.</li>
+          <li><strong>반복과 기록</strong> — 집중 구간을 마칠 때마다 아래에 토마토가 하나씩 쌓입니다. 설정한 간격만큼 완료하면 긴 휴식으로 넘어갑니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          모드 버튼(집중 시간·짧은 휴식·긴 휴식)을 누르면 원하는 단계로 바로 이동할 수도 있습니다.
+          설정값을 바꾼 경우에는 모드를 다시 선택하거나 초기화를 눌러야 새 시간이 반영됩니다.
+        </p>
       </section>
 
       <section>
@@ -331,6 +348,22 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📜 뽀모도로 기법의 유래와 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          뽀모도로(pomodoro)는 이탈리아어로 토마토라는 뜻입니다. 1980년대 후반 대학생이던 프란체스코 시릴로는 공부에 집중하지 못하는 자신을 시험하려고
+          토마토 모양 주방 타이머를 짧게 맞춰 놓고 그 시간만큼은 한 가지에만 매달리는 방식을 시도했습니다. 이 경험을 다듬어 정리한 것이 지금의 뽀모도로 기법이고,
+          이후 책과 강의를 통해 널리 알려졌습니다. 그래서 집중 구간 하나를 그대로 &quot;1뽀모도로&quot;라고 부릅니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          원래 방법은 단순합니다. 할 일을 고르고, 타이머를 맞추고, 울릴 때까지 그 일만 하고, 짧게 쉬고, 네 번째 뽀모도로가 끝나면 15~30분 정도 길게 쉽니다.
+          핵심은 시간을 &quot;얼마나 남았나&quot;로 쫓기는 대상이 아니라 <strong>셀 수 있는 작은 단위</strong>로 바꾸는 데 있습니다.
+          집중 중에 떠오른 다른 일은 바로 처리하지 않고 메모만 해 두었다가 휴식이나 다음 구간에 다루는 것도 원래 방법에 포함된 습관입니다.
+        </p>
       </section>
 
       <section>
@@ -395,6 +428,51 @@ function SeoContent() {
           <li><strong>방해 차단</strong>: 알림 끄기, 집중 모드 활성화</li>
           <li><strong>휴식 준수</strong>: 짧은 휴식에도 화면에서 눈을 떼기</li>
           <li><strong>기록 유지</strong>: 완료한 뽀모도로 수로 생산성 파악</li>
+          <li><strong>큰 일은 쪼개기</strong>: 4뽀모도로 이상 걸릴 것 같은 작업은 여러 단계로 나눠서 구간마다 끝낼 목표를 정하기</li>
+          <li><strong>자잘한 일은 묶기</strong>: 메일 답장, 메시지 확인처럼 짧은 일은 한 뽀모도로에 모아서 처리하기</li>
+          <li><strong>떠오른 생각은 메모</strong>: 집중 중 생각난 할 일은 적어만 두고 휴식 때 확인하기</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔄 자주 쓰는 변형 방식
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 타이머는 집중·휴식 시간과 긴 휴식 간격을 직접 입력할 수 있어서 아래 같은 변형도 그대로 적용할 수 있습니다.
+          어떤 조합이 더 낫다는 정답은 없으니 며칠씩 써 보고 맞는 쪽을 고르는 방식을 권합니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">방식</th>
+                <th className="text-left py-2 px-2">집중 / 휴식</th>
+                <th className="text-left py-2 px-2">어울리는 상황</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">짧은 시작형</td><td>15분 / 3분</td><td>시작이 어려운 날, 집중이 자주 끊길 때</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">기본형</td><td>25분 / 5분</td><td>공부, 문서 작업 등 대부분의 일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">긴 몰입형</td><td>50분 / 10분</td><td>코딩, 글쓰기처럼 맥락을 잡는 데 시간이 드는 일</td></tr>
+              <tr><td className="py-2 px-2 font-medium">블록형</td><td>90분 / 20분</td><td>하루 몇 번만 큰 덩어리로 집중하고 싶을 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          구간이 길어질수록 긴 휴식 간격은 줄이는 편이 자연스럽습니다. 예를 들어 50/10을 쓴다면 긴 휴식 간격을 2~3회로 두는 식입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 뽀모도로가 잘 맞지 않는 경우
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>수시로 응대해야 하는 업무</strong> — 고객 응대, 실시간 모니터링처럼 끊기는 게 기본인 일은 고정된 구간을 지키기 어렵습니다. 응대 사이 남는 시간에만 짧게 적용하는 편이 현실적입니다.</li>
+          <li><strong>회의·협업이 많은 날</strong> — 일정이 30분 단위로 쪼개져 있다면 남는 빈 시간에만 1~2뽀모도로를 끼워 넣는 정도로 충분합니다.</li>
+          <li><strong>이미 깊이 몰입한 상태</strong> — 알림 때문에 흐름이 끊기는 게 더 손해일 때가 있습니다. 이럴 땐 집중 시간을 길게 잡아 두는 것도 방법입니다.</li>
+          <li><strong>타이머가 오히려 압박이 될 때</strong> — 남은 시간이 신경 쓰여 불안해진다면 짧은 시작형으로 부담을 줄이거나, 다른 방식으로 시간을 관리하는 것도 괜찮습니다.</li>
         </ul>
       </section>
 
@@ -402,28 +480,20 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '25분이 너무 길거나 짧으면 조절해도 되나요?',
-            answer: '네, 상단 설정에서 집중/휴식 시간을 자유롭게 조절할 수 있습니다. 초보자는 15분부터 시작해 점차 늘리는 것을 권장합니다.',
-          },
-          {
             question: '뽀모도로 중간에 방해받으면 어떻게 하나요?',
             answer: '짧은 방해(2분 이내)는 무시하고 계속하세요. 긴 방해는 뽀모도로를 취소하고 처음부터 다시 시작하는 게 원칙입니다.',
           },
           {
             question: '하루에 몇 뽀모도로가 적당한가요?',
-            answer: '일반적으로 8~12개(4~6시간)가 현실적인 목표입니다. 처음에는 4개부터 시작해 점차 늘려가세요.',
+            answer: '정해진 기준은 없고 업무 성격과 회의 일정에 따라 크게 달라집니다. 처음에는 하루 4개 정도를 목표로 잡고, 완료 개수를 보면서 자신에게 맞는 양을 찾아가는 편이 무리가 없습니다.',
           },
           {
-            question: '집중이 잘 되는데 굳이 25분에 끊어야 하나요?',
-            answer: '몰입 상태라면 이어가도 괜찮습니다. 다만 그 흐름이 끝난 뒤에는 평소보다 긴 휴식을 갖는 편이 좋습니다. 뽀모도로는 규칙이라기보다 리듬을 만드는 도구입니다.',
+            question: '알림음이 들리지 않아요.',
+            answer: '기기 음량과 무음 모드, 그리고 브라우저 탭이 음소거되어 있지 않은지 확인해 보세요. 알림음은 시작 버튼을 누른 같은 탭에서 재생됩니다.',
           },
           {
             question: '탭을 닫거나 다른 창을 봐도 타이머가 계속 가나요?',
-            answer: '다른 탭이나 창을 보고 있어도 타이머는 계속 진행됩니다. 다만 브라우저 탭을 완전히 닫으면 기록이 초기화되므로 탭은 열어 두세요.',
-          },
-          {
-            question: '휴식 시간에 뭘 하는 게 좋나요?',
-            answer: '화면에서 눈을 떼는 활동이 좋습니다. 일어나서 걷기, 스트레칭, 물 마시기 등입니다. SNS나 유튜브는 뇌를 계속 쓰게 만들어 회복 효과가 떨어집니다.',
+            answer: '다른 탭이나 창을 보고 있어도 타이머는 계속 진행됩니다. 다만 브라우저 절전 정책에 따라 백그라운드 탭에서는 진행이 늦어질 수 있고, 탭을 닫거나 새로고침하면 완료 기록과 설정이 초기화되므로 탭은 열어 두세요.',
           },
         ]}
       />

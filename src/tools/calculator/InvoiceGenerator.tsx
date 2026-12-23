@@ -442,6 +442,44 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법 (단계별)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>기본 정보 확인</strong>: 견적번호는 INV-로 시작하는 번호가 자동으로 채워지고, 발행일은 오늘, 유효기간은 오늘로부터 30일 뒤로 설정됩니다. 모두 직접 수정할 수 있습니다.</li>
+          <li><strong>공급자 입력</strong>: 견적서를 보내는 쪽의 상호(또는 이름), 주소, 연락처, 이메일을 입력합니다.</li>
+          <li><strong>공급받는자 입력</strong>: 견적을 받는 고객의 상호, 주소, 연락처, 이메일을 입력합니다. 비워 둔 칸은 인쇄본에서 생략됩니다.</li>
+          <li><strong>품목 작성</strong>: 품목명·수량·단가를 입력하면 품목별 금액(수량 × 단가)이 바로 계산됩니다. &quot;+ 품목 추가&quot;로 줄을 늘리고 ✕ 버튼으로 삭제할 수 있습니다(최소 1줄은 유지).</li>
+          <li><strong>부가세율 확인</strong>: 기본값은 10%이며, 면세 거래라면 0으로 바꾸는 등 상황에 맞게 조정합니다. 공급가액·부가세·합계가 자동으로 갱신됩니다.</li>
+          <li><strong>비고 작성 후 출력</strong>: 결제 조건, 납기 등 추가 안내를 비고란에 적고 &quot;인쇄 / PDF 저장&quot;을 눌러 출력하거나 PDF로 저장합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 견적서에 꼭 들어가야 할 항목
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">항목</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">왜 필요한가</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">견적번호</td><td className="py-2 px-2">수정본이 여러 개일 때 어떤 견적을 기준으로 이야기하는지 구분하는 기준이 됩니다.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">발행일·유효기간</td><td className="py-2 px-2">언제까지 이 금액이 유효한지 알려 줘서, 시간이 지난 뒤 단가가 바뀌어도 혼선이 줄어듭니다.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">공급자·공급받는자</td><td className="py-2 px-2">누가 누구에게 제시한 견적인지 명확히 하고, 문의할 연락처를 남깁니다.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">품목·수량·단가</td><td className="py-2 px-2">금액이 어떻게 산출됐는지 보여 주는 근거입니다. 범위가 구체적일수록 추가 비용 분쟁이 줄어듭니다.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">공급가액·부가세·합계</td><td className="py-2 px-2">부가세가 별도인지 포함인지 숫자로 드러나 고객이 실제 지불액을 바로 확인할 수 있습니다.</td></tr>
+              <tr><td className="py-2 px-2 font-medium">비고 (조건)</td><td className="py-2 px-2">결제 방식, 선금 비율, 납기, 수정 횟수처럼 금액 외에 합의해야 할 조건을 적는 자리입니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 견적서 vs 인보이스 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -465,13 +503,40 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧾 견적서와 세금계산서는 다릅니다
+        </h2>
+        <p className="text-sm leading-relaxed">
+          이 도구로 만든 문서는 <strong>거래 전 금액을 안내하는 견적서</strong>이며, 부가가치세법에 따른 <strong>세금계산서가 아닙니다</strong>.
+          세금계산서는 사업자등록번호 등 법정 기재 사항을 갖춰 발급해야 하고, 법인사업자 등 의무 발급 대상은 국세청 홈택스나 인증된 전자세금계산서 시스템으로 발급하는 것이 일반적입니다.
+          따라서 실제 대금을 받고 부가세 신고에 반영하려면 견적서와 별도로 세금계산서(또는 현금영수증·카드 매출전표 등 적격 증빙)를 발행해야 합니다.
+          견적서는 &quot;이 조건이면 이 금액&quot;이라는 제안서 역할로 이해하는 것이 정확합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 견적서 작성 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>품목 상세 기술</strong>: "디자인 작업"보다 "로고 디자인 A4 1종 (3차 수정 포함)"처럼 구체적으로</li>
+          <li><strong>품목 상세 기술</strong>: &quot;디자인 작업&quot;보다 &quot;로고 디자인 A4 1종 (3차 수정 포함)&quot;처럼 구체적으로</li>
           <li><strong>유효기간 명시</strong>: 물가 변동에 대비해 견적 유효기간을 반드시 표시</li>
           <li><strong>부가세 별도/포함</strong>: 부가세 포함 여부를 명확히 (B2B는 별도가 일반적)</li>
           <li><strong>결제 조건</strong>: 선금/중도금/잔금 비율을 비고란에 명시하면 분쟁 방지</li>
+          <li><strong>작업 단위로 쪼개기</strong>: 기획·디자인·개발처럼 단계별로 품목을 나누면 고객이 일부 범위만 조정하고 싶을 때 다시 계산하기 쉽습니다.</li>
+          <li><strong>번호 규칙 통일</strong>: 수정 견적을 보낼 때는 기존 번호 뒤에 -R1, -R2처럼 표시해 최신본을 쉽게 구분하세요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 사용 시 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>입력 내용은 서버에 저장되지 않고 현재 화면에만 남습니다. 새로고침하거나 &quot;초기화&quot;를 누르면 사라지므로, 완성 후 바로 PDF로 저장해 두세요.</li>
+          <li>인쇄 버튼은 새 창을 열어 인쇄 화면을 띄웁니다. 아무 반응이 없다면 브라우저의 팝업 차단 설정을 확인하세요.</li>
+          <li>수량과 단가는 정수(원 단위)로 입력됩니다. 부가세율에 따라 부가세에 1원 미만 소수가 생길 수 있으니 필요하면 단가를 조정하세요.</li>
+          <li>비고란의 줄바꿈은 인쇄본에서 한 줄로 이어질 수 있으니 문장 단위로 짧게 정리하는 것이 좋습니다.</li>
+          <li>이 페이지의 설명은 일반적인 정보이며 세무·법률 자문이 아닙니다. 과세 여부나 증빙 처리는 세무사 등 전문가에게 확인하세요.</li>
         </ul>
       </section>
 
@@ -489,6 +554,14 @@ function SeoContent() {
           {
             question: '견적서 번호는 어떻게 관리하나요?',
             answer: '자동 생성된 번호를 사용하거나 직접 입력할 수 있습니다. 일반적으로 "연도-월-일련번호" 형식(예: 2024-01-001)으로 관리하면 추적이 쉽습니다.',
+          },
+          {
+            question: '부가세 포함 금액으로 견적을 내고 싶으면 어떻게 하나요?',
+            answer: '이 도구는 입력한 단가를 공급가액으로 보고 그 위에 부가세를 더하는 방식입니다. 부가세가 포함된 최종 금액만 보여 주고 싶다면 부가세율을 0으로 두고 단가에 부가세 포함 금액을 입력한 뒤, 비고란에 "부가세 포함"이라고 적어 두면 됩니다.',
+          },
+          {
+            question: '입력한 거래처 정보가 외부로 전송되나요?',
+            answer: '아니요. 모든 계산과 문서 생성은 브라우저 안에서만 이루어지며, 입력값을 서버로 보내거나 저장하지 않습니다. 대신 페이지를 닫으면 내용도 함께 사라집니다.',
           },
         ]}
       />

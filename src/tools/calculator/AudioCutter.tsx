@@ -511,12 +511,24 @@ function SeoContent() {
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 사용 방법
         </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>파일 업로드</strong> — MP3, WAV, M4A, OGG 등 브라우저가 지원하는 오디오 파일을 선택합니다. 파일을 읽는 동안 &quot;분석하는 중&quot; 메시지가 표시됩니다.</li>
+          <li><strong>파형 확인</strong> — 업로드하면 자동으로 파형이 그려져 소리가 큰 구간을 한눈에 볼 수 있습니다. 파형이 납작한 부분은 무음이나 작은 소리, 굵게 솟은 부분은 말소리나 후렴처럼 에너지가 큰 구간입니다.</li>
+          <li><strong>구간 설정</strong> — 슬라이더로 대략 위치를 잡은 뒤, 아래 숫자 입력칸에 초 단위 값을 직접 넣어 시작/종료 시간을 미세 조정합니다. 선택 구간 길이는 실시간으로 표시됩니다.</li>
+          <li><strong>미리듣기</strong> — 자르기 전에 선택 구간만 재생해 확인할 수 있습니다. 말이 중간에 끊기거나 박자가 어긋나면 경계를 조금씩 옮겨가며 다시 들어보세요.</li>
+          <li><strong>자르기 및 다운로드</strong> — WAV 파일로 인코딩되어 바로 다운로드됩니다. 파일 이름은 원본 이름 뒤에 _trimmed가 붙은 형태로 저장되며, 결과 카드에서 길이와 용량, 재생 플레이어로 결과를 다시 확인할 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 이런 상황에 쓰면 좋아요
+        </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>파일 업로드</strong> — MP3, WAV, M4A, OGG 등 브라우저가 지원하는 오디오 파일을 선택합니다.</li>
-          <li><strong>파형 확인</strong> — 업로드하면 자동으로 파형이 그려져 소리가 큰 구간을 한눈에 볼 수 있습니다.</li>
-          <li><strong>구간 설정</strong> — 슬라이더나 숫자 입력으로 시작/종료 시간을 지정합니다.</li>
-          <li><strong>미리듣기</strong> — 자르기 전에 선택 구간만 재생해 확인할 수 있습니다.</li>
-          <li><strong>자르기 및 다운로드</strong> — WAV 파일로 인코딩되어 바로 다운로드됩니다.</li>
+          <li><strong>벨소리·알림음 만들기</strong> — 직접 녹음한 소리나 이용 허락을 받은 음원에서 20~30초 정도의 후렴 구간만 잘라 벨소리 후보로 만들 수 있습니다. 휴대폰에 따라 WAV를 바로 쓰지 못하는 경우도 있으니 기기 설정에서 지원 형식을 확인하세요.</li>
+          <li><strong>팟캐스트·강의 클립</strong> — 긴 녹음에서 핵심 발언 1~2분만 뽑아 SNS 홍보용 클립이나 복습용 자료로 쓸 수 있습니다. 파형에서 말이 멈춘 지점(납작한 부분)을 경계로 잡으면 문장이 자연스럽게 끊깁니다.</li>
+          <li><strong>영상 BGM 길이 맞추기</strong> — 편집 중인 영상 길이에 맞춰 배경음악을 미리 잘라두면, 영상 편집기에서 다시 자르는 수고가 줄어듭니다. 결과가 무손실 WAV라 편집기에 넣어도 추가적인 압축 손실이 없습니다.</li>
+          <li><strong>녹음 앞뒤 정리</strong> — 녹음 시작 직후의 잡음이나 끝부분의 긴 무음을 걷어내고 실제 내용만 남길 때 유용합니다.</li>
         </ul>
       </section>
 
@@ -533,6 +545,67 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎼 입력 포맷과 출력 WAV 비교
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          어떤 형식으로 올리든 브라우저가 먼저 PCM으로 풀어낸 뒤 잘라서 <strong>16비트 PCM WAV</strong>로 저장합니다.
+          모노 파일은 모노로, 스테레오 파일은 스테레오로 채널 수가 그대로 유지됩니다.
+          원본이 압축 형식이었다면 결과 파일은 원본 같은 길이 대비 훨씬 커질 수 있습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">형식</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">압축 방식</th>
+                <th className="px-3 py-2 text-left border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">이 도구에서</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">MP3</td>
+                <td className="px-3 py-2">손실 압축, 호환성이 가장 넓음</td>
+                <td className="px-3 py-2">입력 가능</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">M4A (AAC)</td>
+                <td className="px-3 py-2">손실 압축, 같은 용량에서 MP3보다 효율적인 편</td>
+                <td className="px-3 py-2">입력 가능 (브라우저 코덱 지원 필요)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-medium">OGG</td>
+                <td className="px-3 py-2">손실 압축(주로 Vorbis/Opus), 오픈 포맷</td>
+                <td className="px-3 py-2">입력 가능 (브라우저별 지원 차이 있음)</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-medium">WAV</td>
+                <td className="px-3 py-2">비압축 PCM, 편집 손실 없음</td>
+                <td className="px-3 py-2">입력 가능 + 유일한 출력 형식</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          16비트 스테레오 WAV는 44.1kHz 기준 1분에 약 10MB, 48kHz 기준 약 11MB 정도입니다.
+          30초 벨소리라면 5MB 안팎이므로 메신저나 이메일로 보내기 전에 용량을 한 번 확인하는 것이 좋습니다.
+          샘플레이트는 브라우저의 오디오 처리 환경에 따라 정해지며, 보통 44.1kHz 또는 48kHz입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 사용 전 알아둘 점
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>저작권</strong> — 파일을 로컬에서 편집할 수 있다는 것과 그 음원을 자유롭게 써도 된다는 것은 별개입니다. 상업 음원을 잘라 영상 BGM으로 올리거나 배포하면 저작권 침해가 될 수 있으니, 직접 만든 소리나 사용 허락·라이선스가 확인된 음원을 사용하세요.</li>
+          <li><strong>대용량 파일</strong> — 파일 전체를 압축 해제된 상태로 메모리에 올려 처리하기 때문에, 1시간이 넘는 녹음처럼 긴 파일은 기기 메모리에 따라 느려지거나 실패할 수 있습니다. 이럴 때는 PC 브라우저를 쓰거나 다른 탭을 닫고 다시 시도해보세요.</li>
+          <li><strong>페이드 효과 없음</strong> — 지정한 지점에서 그대로 잘라내기 때문에 소리가 큰 지점에서 자르면 시작·끝에 &quot;틱&quot; 하는 짧은 잡음이 들릴 수 있습니다. 가능하면 파형이 낮은 지점을 경계로 잡는 것이 좋습니다.</li>
+          <li><strong>파형 표시</strong> — 파형은 첫 번째 채널 기준으로 그려집니다. 스테레오 파일에서 좌우 소리가 크게 다르면 미리듣기로 한 번 더 확인하세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -547,6 +620,14 @@ function SeoContent() {
           {
             question: '특정 파일이 "재생할 수 없습니다" 오류가 떠요.',
             answer: '브라우저가 지원하지 않는 코덱이거나 파일이 손상된 경우입니다. 대부분의 브라우저는 MP3, WAV, M4A(AAC), OGG를 지원하지만 일부 특수한 코덱은 디코딩에 실패할 수 있습니다. 다른 형식으로 변환 후 다시 시도해보세요.',
+          },
+          {
+            question: '얼마나 정밀하게 자를 수 있나요?',
+            answer: '시작·종료 시간은 0.01초(10ms) 단위로 입력할 수 있습니다. 슬라이더로 대략 맞춘 뒤 숫자 입력칸에서 값을 조금씩 바꾸고 미리듣기로 확인하면 원하는 지점을 정확하게 잡을 수 있습니다.',
+          },
+          {
+            question: '여러 구간을 한 번에 잘라 이어 붙일 수 있나요?',
+            answer: '아니요. 한 번에 하나의 연속된 구간만 잘라낼 수 있습니다. 여러 부분이 필요하다면 구간을 바꿔가며 자르기를 반복해 파일을 각각 저장하면 됩니다. 이어 붙이기 기능은 제공하지 않습니다.',
           },
         ]}
       />

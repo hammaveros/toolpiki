@@ -327,6 +327,41 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick a preset</strong>: Choose Basic, Soft, Hard, Neon, Inset, or Layered as a starting point. Applying a preset replaces the current shadow list with the preset values.</li>
+          <li><strong>Tune the values</strong>: In each shadow card, drag the sliders for X/Y offset (-50 to 50px), blur (0 to 100px), spread (-20 to 50px), and opacity (0 to 100%), then pick a color.</li>
+          <li><strong>Add or remove layers</strong>: Use the &quot;+ Add Shadow&quot; button to stack more shadows and &quot;Remove&quot; to delete one. At least one shadow always stays in the list.</li>
+          <li><strong>Toggle inset</strong>: Check the Inset box to draw that particular layer inside the element instead of outside.</li>
+          <li><strong>Match your page</strong>: Set the preview background, box color, size (50 to 250px), and corner radius (0 to 75px) so the preview resembles the place where the shadow will actually live.</li>
+          <li><strong>Copy the CSS</strong>: Click the copy button in the CSS Code panel and paste the declaration into your stylesheet.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 How box-shadow Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A box-shadow value follows the order <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">[inset] offset-x offset-y blur spread color</code>, and multiple shadows are separated by commas.
+          This tool merges the color and opacity settings into an <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">rgba()</code> value. For example, the Layered preset produces the following code:
+        </p>
+        <pre className="p-3 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg text-xs font-mono overflow-x-auto mb-3">
+{`box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1),
+            0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0px 20px 25px -5px rgba(0, 0, 0, 0.1);`}
+        </pre>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Stacking order</strong>: The first shadow in the comma-separated list is painted on top. In this tool, Shadow 1 is the topmost layer.</li>
+          <li><strong>No layout impact</strong>: Shadows do not change the element&apos;s size or push neighboring elements around. However, a parent with overflow: hidden can clip an outer shadow.</li>
+          <li><strong>Follows the corners</strong>: The shadow takes the shape of the element&apos;s border-radius. Use the Radius slider in the preview to check how it looks on rounded cards.</li>
+          <li><strong>Blur cannot be negative</strong>: Blur must be zero or higher. A value of 0 gives a crisp, hard-edged shadow.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Shadow Property Guide
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -351,6 +386,30 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 Real-World Use Cases
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Situation</th>
+                <th className="text-left py-2 px-2">Starting Preset</th>
+                <th className="text-left py-2 px-2">What to Adjust</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Cards and list items</td><td>Soft, Layered</td><td>Keep opacity low so the card separates gently from the background</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Modals and dropdowns</td><td>Layered</td><td>Increase Y offset and blur so the panel appears to float above the page</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Retro or brutalist buttons</td><td>Hard</td><td>Blur at 0 and offsets only, for a solid block shadow</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Focus and highlight states</td><td>Neon</td><td>Zero offset with some spread for a glowing ring around the element</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Inputs and pressed buttons</td><td>Inset</td><td>Small offset and blur for a recessed, pushed-in look</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Shadow Design Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -359,6 +418,19 @@ function SeoContent() {
           <li><strong>Soft UI</strong>: Combine light + dark shadows for neumorphism effect</li>
           <li><strong>Hover effects</strong>: Increase Y offset and blur to create floating appearance</li>
           <li><strong>Performance</strong>: Large blur values can be expensive to render on mobile</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Notes and Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Color format</strong>: When typing into a color text field, use a full 6-digit hex code such as #RRGGBB so the rgba value is calculated correctly. Transparency is controlled separately with the Opacity slider.</li>
+          <li><strong>Slider ranges</strong>: Offset, blur, and spread are limited to the ranges listed above. If you need larger values, edit the numbers directly in the copied code.</li>
+          <li><strong>Simple preview box</strong>: Real pages contain text, images, and neighboring elements that change how a shadow feels, so check the result again after applying it.</li>
+          <li><strong>Dark backgrounds</strong>: Black shadows are barely visible on dark surfaces. Switch the preview background to a dark color to test, and consider a border or a lighter shadow color if needed.</li>
+          <li><strong>Animation</strong>: Transitioning box-shadow directly forces the browser to repaint every frame, which can add up when many elements animate at once.</li>
         </ul>
       </section>
 
@@ -376,6 +448,14 @@ function SeoContent() {
           {
             question: 'When should I use inset shadows?',
             answer: 'Use inset shadows for pressed button states, inner borders on input fields, and recessed card areas. It gives the feeling that the element is pushed inward.',
+          },
+          {
+            question: 'How is box-shadow different from filter: drop-shadow()?',
+            answer: 'box-shadow follows the rectangular (or rounded) box of the element. drop-shadow() follows the visible pixels, such as the outline of a transparent PNG or SVG, but it does not support spread or inset.',
+          },
+          {
+            question: 'Which shadow is drawn on top, Shadow 1 or Shadow 2?',
+            answer: 'In CSS, the shadow listed first is painted on top. This tool writes the code in card order, so Shadow 1 becomes the topmost layer.',
           },
         ]}
       />

@@ -388,6 +388,90 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Add images</strong> — Click the upload area and pick one or more files. You can add more later and they will be appended to the list.</li>
+          <li><strong>Set the quality</strong> — Use the slider (10-100%) or the 20/40/60/80/100% shortcut buttons. The default is 80%.</li>
+          <li><strong>Choose an output format</strong> — JPEG, PNG, or WebP. The result is saved in the selected format even if the original was different.</li>
+          <li><strong>Pick a max resolution</strong> — 800px, 1200px, 1920px, 2560px, or 4096px. The longer side is scaled down to that limit while the aspect ratio is preserved.</li>
+          <li><strong>Click Compress All</strong> — Images are processed one by one, and each item shows a Pending, Compressing, Done, or Failed status.</li>
+          <li><strong>Review and download</strong> — Check the original size, compressed size, and percentage saved for each file plus the overall totals, then download files individually or all at once. Downloaded files get a <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">_compressed</code> suffix.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Images that are already marked Done are skipped on the next run, so if you want to retry one with different settings, remove it and add it again.
+          When downloading several files, they are saved one after another rather than bundled into a ZIP, and your browser may ask for permission to download multiple files.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How Image Compression Reduces File Size
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          There are two main levers: <strong>reducing the resolution</strong> (fewer pixels) and <strong>encoding the same pixels more efficiently</strong>.
+          Many smartphone photos are 4000px or wider. Scaling the longer side down to 1920px cuts the pixel count to roughly a quarter, so there is simply much less data to store.
+        </p>
+        <p className="text-sm leading-relaxed">
+          The quality setting matters most for lossy formats (JPEG and WebP). Lossy compression discards fine color and detail information that the eye tends not to notice.
+          Lower quality means smaller files, but you may start to see blurring around edges or blocky artifacts. PNG is lossless, so changing the quality value usually has a smaller effect
+          than it does with JPEG or WebP. Saving a detailed photo as PNG often produces a larger file than the original JPEG.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📌 Common Use Cases
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Scenario</th>
+                <th className="text-left py-2 px-2">Suggested starting settings</th>
+                <th className="text-left py-2 px-2">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Blog posts and product pages</td><td className="py-2 px-2">WebP, 75-80%, 1200-1920px</td><td className="py-2 px-2">Balances page speed and visual quality</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Email and chat attachments</td><td className="py-2 px-2">JPEG, 70-80%, 1920px</td><td className="py-2 px-2">Widest compatibility on the receiving side</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Profile pictures and thumbnails</td><td className="py-2 px-2">JPEG or WebP, 60-80%, 800px</td><td className="py-2 px-2">Displayed small, so high resolution is wasted</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Logos, icons, transparent graphics</td><td className="py-2 px-2">PNG or WebP</td><td className="py-2 px-2">Keeps transparent areas intact</td></tr>
+              <tr><td className="py-2 px-2">Forms with upload size limits</td><td className="py-2 px-2">JPEG, 60-80%, 1200-1920px</td><td className="py-2 px-2">Lower step by step while checking text stays legible</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          These are general starting points only. Results depend on the image content, so always check the output before using it.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations and Things to Watch
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Transparency</strong> — JPEG does not support transparency, so converting a transparent PNG to JPEG will not keep the transparent areas. Use PNG or WebP if you need them.</li>
+          <li><strong>Already-compressed files</strong> — Images that were compressed before (for example, photos received through a messaging app) have little room left, so savings may be small.</li>
+          <li><strong>Repeated compression</strong> — Quality loss accumulates each time you re-save with lossy compression. Start from the original file whenever possible.</li>
+          <li><strong>No upscaling</strong> — The max resolution is only an upper limit. Images smaller than the limit are not enlarged.</li>
+          <li><strong>Device performance</strong> — Everything runs in your browser, so very large batches of high-resolution images may take a while on low-end devices.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Image Optimization and Page Speed
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Google uses <strong>Core Web Vitals</strong> as part of its page experience signals. One of them, <strong>LCP (Largest Contentful Paint)</strong>, measures how long it takes
+          for the largest visible element to render, and on many pages that element is an image. An LCP of 2.5 seconds or less is rated &quot;good.&quot;
+          Smaller, properly sized images download faster and can help improve LCP. If PageSpeed Insights suggests serving images in next-gen formats, converting to WebP is one way to address it.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 Image Format Comparison
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -440,6 +524,14 @@ function SeoContent() {
           {
             question: 'Why is there a max resolution setting?',
             answer: 'High-resolution images (4000px+) are unnecessarily large for web use. Limiting to 1920px (Full HD) significantly reduces file size with no visible quality difference.',
+          },
+          {
+            question: 'Can I compress animated GIFs?',
+            answer: 'You can upload a GIF, but the result is saved as a still JPEG, PNG, or WebP image, so the animation is not preserved. For animated files, a dedicated GIF tool is a better choice.',
+          },
+          {
+            question: 'What happens to photo metadata (EXIF)?',
+            answer: 'Because the image is re-encoded, metadata such as camera model or location is generally not carried over to the output file. If privacy matters, it is still worth checking the file properties of the result.',
           },
         ]}
       />

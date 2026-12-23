@@ -152,6 +152,18 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>입력 진수 선택</strong> — 오른쪽 드롭다운에서 지금 가진 숫자가 2진수·8진수·10진수·16진수 중 무엇인지 고릅니다. 기본값은 10진수입니다.</li>
+          <li><strong>숫자 입력</strong> — 변환할 값을 입력합니다. 16진수의 a~f는 소문자로 쳐도 자동으로 대문자로 바뀝니다.</li>
+          <li><strong>결과 확인</strong> — 입력하는 즉시 네 가지 진법 결과가 카드로 한꺼번에 표시됩니다. 별도의 변환 버튼은 없습니다.</li>
+          <li><strong>복사</strong> — 각 카드의 복사 버튼을 누르면 0b·0o·0x 접두사가 붙은 상태로 복사됩니다. 10진수는 접두사 없이 복사됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 진법별 특징 및 활용
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -209,6 +221,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 진법 변환 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          모든 진법은 <strong>자릿값</strong>이라는 같은 규칙을 따릅니다. 10진수 352가 3×100 + 5×10 + 2×1인 것처럼,
+          N진수의 각 자리는 오른쪽부터 N<sup>0</sup>, N<sup>1</sup>, N<sup>2</sup>…의 가중치를 가집니다.
+          변환은 이 규칙을 앞뒤로 적용하는 과정일 뿐입니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-3 list-disc list-inside">
+          <li>
+            <strong>N진수 → 10진수 (자릿값 더하기)</strong>: 각 자리 숫자에 자릿값을 곱해 모두 더합니다.
+            2진수 101010은 32 + 8 + 2 = 42, 16진수 2A는 2×16 + 10 = 42입니다.
+          </li>
+          <li>
+            <strong>10진수 → N진수 (나눗셈 반복)</strong>: 몫이 0이 될 때까지 N으로 나누고, 나머지를 아래에서 위로 읽습니다.
+            42를 2로 나누면 나머지가 0, 1, 0, 1, 0, 1 순서로 나오고, 거꾸로 읽으면 101010이 됩니다.
+          </li>
+          <li>
+            <strong>2진수 ↔ 8진수·16진수 (자리 묶기)</strong>: 10진수를 거치지 않아도 됩니다. 오른쪽부터 3자리씩 묶으면 8진수,
+            4자리씩 묶으면 16진수입니다. 101010은 101|010으로 8진수 52, 10110110은 1011|0110으로 16진수 B6이 됩니다.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 자주 쓰는 값 변환 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          개발 중에 자주 보게 되는 경계값들입니다. 255는 1바이트의 최댓값, 65535는 2바이트(16비트)의 최댓값이고,
+          4096처럼 2의 거듭제곱은 2진수로 1 뒤에 0만 이어지는 모양이 됩니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">10진수</th>
+                <th className="text-left py-2 px-2">2진수</th>
+                <th className="text-left py-2 px-2">8진수</th>
+                <th className="text-left py-2 px-2">16진수</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">42</td><td>101010</td><td>52</td><td>2A</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">100</td><td>1100100</td><td>144</td><td>64</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">255</td><td>11111111</td><td>377</td><td>FF</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1000</td><td>1111101000</td><td>1750</td><td>3E8</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">4096</td><td>1000000000000</td><td>10000</td><td>1000</td></tr>
+              <tr><td className="py-1.5 px-2">65535</td><td>1111111111111111</td><td>177777</td><td>FFFF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🛠️ 실무에서 진법을 만나는 순간
         </h2>
         <p className="text-sm leading-relaxed mb-3">
@@ -232,6 +299,15 @@ function SeoContent() {
             <strong>비트 플래그</strong> — 권한이나 옵션을 1, 2, 4, 8처럼 2의 거듭제곱으로 정의하면
             여러 값을 하나의 정수에 담을 수 있습니다. 읽기(1)+쓰기(2)=3, 여기에 실행(4)을 더하면 7이 되는 식입니다.
           </li>
+          <li>
+            <strong>서브넷 마스크 255.255.255.0</strong> — 점으로 나뉜 네 칸이 각각 8비트입니다. 255를 2진수로 바꾸면
+            11111111이므로 앞의 24비트가 1, 마지막 8비트가 0인 /24 네트워크라는 것을 알 수 있습니다.
+            이 도구는 숫자를 하나씩 변환하므로 칸마다 따로 입력하면 됩니다.
+          </li>
+          <li>
+            <strong>문자 코드</strong> — 영문 대문자 A는 10진수 65, 16진수 41, 2진수 1000001입니다.
+            유니코드 표기 U+AC00(한글 &lsquo;가&rsquo;)의 AC00을 16진수로 넣으면 10진수 44032가 나옵니다.
+          </li>
         </ul>
       </section>
 
@@ -247,6 +323,18 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 입력 시 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>정수만 변환됩니다</strong> — 소수점 이하는 버려집니다. 10진수로 3.75를 입력하면 3으로 처리됩니다.</li>
+          <li><strong>선택한 진수에 없는 문자</strong>가 나오면 그 앞까지만 읽습니다. 2진수 모드에서 1021을 넣으면 10까지만 인식해 결과가 2가 되니, 입력 진수 설정을 꼭 확인하세요.</li>
+          <li><strong>공백·구분자 없이</strong> 입력하세요. 1010 1010처럼 중간에 띄어 쓰면 공백 앞의 1010만 변환됩니다.</li>
+          <li><strong>매우 큰 수</strong>는 정밀도에 한계가 있습니다. 브라우저 자바스크립트가 정확히 다루는 정수는 9,007,199,254,740,991(2<sup>53</sup>−1)까지라서, 그보다 큰 값은 아랫자리가 달라질 수 있습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -256,7 +344,7 @@ function SeoContent() {
           },
           {
             question: '음수는 어떻게 변환하나요?',
-            answer: '이 도구는 양수만 지원합니다. 컴퓨터에서 음수는 2의 보수로 표현하며, 비트 수에 따라 다르게 표현됩니다.',
+            answer: '음수를 입력하면 각 진법 결과 앞에 마이너스 부호만 붙여 표시합니다(예: -5 → -101). 실제 컴퓨터 내부에서 쓰는 2의 보수 표현은 비트 수(8·16·32비트 등)에 따라 달라지므로 이 도구에서는 제공하지 않습니다.',
           },
           {
             question: '0b, 0o, 0x 접두사는 왜 쓰나요?',
@@ -267,12 +355,8 @@ function SeoContent() {
             answer: '16진수 한 자리가 2진수 네 자리와 정확히 대응하기 때문입니다. 8비트(1바이트)를 16진수 두 자리로 깔끔하게 표현할 수 있어 메모리 주소나 색상 코드 표기에 적합합니다.',
           },
           {
-            question: '리눅스 권한 755는 무슨 뜻인가요?',
-            answer: '8진수입니다. 각 자리를 3비트로 펼치면 111 101 101이 되어 소유자는 읽기·쓰기·실행, 그룹과 기타 사용자는 읽기·실행 권한을 갖는다는 의미입니다.',
-          },
-          {
-            question: '아주 큰 수도 정확하게 변환되나요?',
-            answer: '일반적인 범위의 정수는 정확히 변환됩니다. 다만 자바스크립트가 안전하게 다루는 정수 범위를 넘어서는 아주 큰 값은 오차가 생길 수 있으니 결과를 확인해 주세요.',
+            question: '입력할 때 0x 같은 접두사를 붙여도 되나요?',
+            answer: '16진수 모드에서는 0x1A처럼 0x를 붙여도 정상 인식됩니다. 2진수·8진수 모드에서는 0b, 0o 접두사를 인식하지 못해 결과가 0으로 나오므로 숫자 부분만 입력하세요.',
           },
         ]}
       />

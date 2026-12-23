@@ -366,6 +366,37 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>동영상 업로드</strong> — MP4, WebM 파일을 선택합니다. MOV(QuickTime)도 선택할 수 있지만 브라우저가 해당 코덱을 재생할 수 있어야 변환됩니다.</li>
+          <li><strong>구간 고르기</strong> — 미리보기 플레이어로 원하는 장면을 찾은 뒤 <strong>시작 시간</strong> 슬라이더(0.1초 단위)로 출발 지점을 맞춥니다.</li>
+          <li><strong>길이 정하기</strong> — 0.5초 단위로 최대 5초까지 설정할 수 있습니다. 화면 아래 <strong>예상 프레임</strong> 수가 함께 바뀌니 참고하세요.</li>
+          <li><strong>FPS·너비·품질 조절</strong> — FPS는 5~15, 너비는 160~480px(40px 단위), 품질은 1~20 범위입니다. 높이는 원본 비율에 맞춰 자동 계산됩니다.</li>
+          <li><strong>GIF 생성</strong> — 진행률 바에서 앞 절반은 프레임 추출, 뒤 절반은 GIF 인코딩 단계입니다.</li>
+          <li><strong>확인 후 다운로드</strong> — 결과 미리보기를 보고 마음에 들면 다운로드합니다. 파일명은 원본 이름에 .gif 확장자가 붙고, 버튼에 최종 용량이 표시됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 변환은 어떻게 이뤄지나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 별도 프로그램 설치 없이 브라우저 기능만으로 GIF를 만듭니다. 내부 과정은 크게 세 단계입니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>프레임 추출</strong> — 시작 시간부터 1/FPS초 간격으로 영상을 이동시키며, 각 시점의 화면을 지정한 너비의 캔버스에 그려 한 장씩 캡처합니다.</li>
+          <li><strong>색상 줄이기(양자화)</strong> — 캡처한 각 프레임의 색을 GIF가 담을 수 있는 256색 팔레트로 줄입니다. <strong>품질</strong> 값은 이때 색을 분석하는 샘플 간격으로, 숫자가 작을수록 더 촘촘히 분석해 색이 정확해지지만 시간이 오래 걸립니다.</li>
+          <li><strong>GIF 인코딩</strong> — 프레임마다 재생 간격(약 1000÷FPS 밀리초)을 지정해 하나의 애니메이션 GIF 파일로 묶습니다. 인코딩은 웹 워커에서 진행되어 작업 중에도 페이지가 멈추지 않습니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          영상 데이터는 처음부터 끝까지 내 기기 안에서만 처리되므로, 개인 영상이나 업무 화면 녹화처럼 외부에 올리기 꺼려지는 파일도 부담 없이 변환할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 설정 옵션 가이드
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -460,6 +491,32 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 이런 곳에 활용해요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>사용법 안내·매뉴얼</strong> — 버튼 클릭 한 번, 메뉴 이동 한 번처럼 짧은 화면 녹화를 GIF로 만들면 문서나 README에 바로 넣어 동작을 보여줄 수 있습니다.</li>
+          <li><strong>버그 리포트·업무 공유</strong> — 재현 과정을 3~4초 GIF로 첨부하면 영상 플레이어 없이도 이슈 트래커나 메신저에서 바로 재생됩니다.</li>
+          <li><strong>블로그·커뮤니티 게시글</strong> — 동영상 첨부가 번거로운 게시판에서도 GIF는 일반 이미지처럼 본문에 삽입됩니다.</li>
+          <li><strong>리액션 움짤</strong> — 직접 찍은 영상에서 표정이나 동작이 담긴 1~2초 구간만 잘라 반복 재생되는 움짤로 만들 수 있습니다.</li>
+          <li><strong>제품·디자인 미리보기</strong> — 애니메이션 효과나 UI 전환을 이메일, 기획서 등 영상 재생이 어려운 곳에서 보여줄 때 유용합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>프레임 상한 60장</strong> — 길이×FPS가 60을 넘으면 앞에서부터 60장까지만 담깁니다. 예를 들어 5초·15fps로 설정하면 실제로는 앞쪽 약 4초만 GIF가 됩니다. 5초를 다 담으려면 FPS를 12 이하로 낮추세요.</li>
+          <li><strong>소리 없음</strong> — GIF 포맷은 오디오를 지원하지 않아 결과물에 소리가 포함되지 않습니다.</li>
+          <li><strong>최대 너비 480px</strong> — 용량과 처리 속도를 고려한 제한입니다. 고해상도가 필요한 경우 GIF보다 영상 포맷이 적합합니다.</li>
+          <li><strong>브라우저 코덱 의존</strong> — 브라우저가 재생하지 못하는 영상(일부 HEVC·MOV 등)은 미리보기와 변환이 되지 않을 수 있습니다. 이럴 땐 MP4(H.264)로 먼저 변환해 보세요.</li>
+          <li><strong>기기 성능 영향</strong> — 모든 처리가 내 기기에서 이뤄지므로 오래된 스마트폰이나 저사양 PC에서는 변환이 느릴 수 있습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -474,10 +531,6 @@ function SeoContent() {
           {
             question: '변환에 시간이 오래 걸립니다.',
             answer: '프레임 수가 많거나(길이×FPS) 해상도가 높으면 변환 시간이 늘어납니다. 품질을 20에 가깝게 설정하면 더 빨리 변환됩니다.',
-          },
-          {
-            question: '같은 설정인데 어떤 영상은 용량이 훨씬 커요.',
-            answer: '프레임 간 변화량 차이 때문입니다. 배경이 고정된 장면은 잘 압축되지만, 화면 전체가 흔들리거나 전환되는 구간은 매 프레임이 새 이미지나 다름없어 몇 배로 커집니다.',
           },
           {
             question: '영상 파일이 서버로 업로드되나요?',

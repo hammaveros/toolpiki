@@ -390,6 +390,79 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 선택</strong> — 업로드 영역을 눌러 파일을 고릅니다. 여러 장을 한 번에 선택할 수 있고, 나중에 더 추가해도 목록에 이어서 붙습니다.</li>
+          <li><strong>압축 품질 조절</strong> — 슬라이더로 10~100% 사이를 정하거나 20/40/60/80/100% 버튼으로 바로 지정합니다. 기본값은 80%입니다.</li>
+          <li><strong>출력 형식 선택</strong> — JPEG, PNG, WebP 중 하나를 고릅니다. 원본 형식과 달라도 선택한 형식으로 변환되어 저장됩니다.</li>
+          <li><strong>최대 해상도 선택</strong> — 800px, 1200px, 1920px, 2560px, 4096px 중 고르면 가로·세로 중 긴 쪽이 그 값을 넘지 않도록 비율을 유지한 채 줄어듭니다.</li>
+          <li><strong>전체 압축</strong> — 버튼을 누르면 목록의 이미지가 한 장씩 순서대로 처리되고, 각 항목에 대기 중 / 압축 중 / 완료 / 실패 상태가 표시됩니다.</li>
+          <li><strong>결과 확인 후 다운로드</strong> — 파일별 원본 용량, 압축 후 용량, 절감 비율과 전체 합계를 확인한 뒤 개별 또는 전체 다운로드합니다. 파일명 뒤에는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">_compressed</code>가 붙습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          이미 완료된 이미지는 다시 압축하지 않으므로, 설정을 바꿔 다시 시도하고 싶다면 해당 항목을 삭제한 뒤 다시 올리면 됩니다.
+          여러 장을 전체 다운로드하면 ZIP으로 묶지 않고 파일이 하나씩 차례로 저장되며, 브라우저에 따라 &quot;여러 파일 다운로드 허용&quot; 확인 창이 뜰 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 이미지 압축은 어떻게 용량을 줄일까?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이미지 용량을 줄이는 방법은 크게 두 가지입니다. 하나는 <strong>해상도(픽셀 수)를 줄이는 것</strong>, 다른 하나는 <strong>같은 픽셀을 더 효율적으로 인코딩하는 것</strong>입니다.
+          스마트폰 사진은 가로 4000px 이상인 경우가 많은데, 긴 변을 1920px로 줄이면 픽셀 수가 대략 4분의 1 수준으로 줄어들어 그만큼 저장할 정보가 적어집니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          품질 값은 주로 손실 압축(JPEG, WebP)에서 의미가 있습니다. 손실 압축은 사람 눈이 잘 알아채지 못하는 미세한 색 변화와 세부 정보를 덜어내는 방식이라,
+          품질을 낮출수록 용량은 줄지만 경계선 주변 번짐이나 블록 모양 노이즈가 생길 수 있습니다. 반면 PNG는 무손실 형식이어서 품질 값을 바꿔도
+          JPEG·WebP만큼 용량 차이가 크지 않을 수 있습니다. 사진처럼 색이 복잡한 이미지를 PNG로 저장하면 오히려 용량이 커지는 경우도 흔합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📌 실제 활용 사례
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">상황</th>
+                <th className="text-left py-2 px-2">추천 설정 예시</th>
+                <th className="text-left py-2 px-2">이유</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">블로그·쇼핑몰 상세 이미지</td><td className="py-2 px-2">WebP, 75~80%, 1200~1920px</td><td className="py-2 px-2">페이지 로딩 속도와 화질의 균형</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">메신저·이메일 첨부</td><td className="py-2 px-2">JPEG, 70~80%, 1920px</td><td className="py-2 px-2">받는 쪽 기기·프로그램 호환성이 가장 넓음</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">SNS 프로필·썸네일</td><td className="py-2 px-2">JPEG 또는 WebP, 60~80%, 800px</td><td className="py-2 px-2">작게 표시되므로 큰 해상도가 불필요</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">로고·아이콘·투명 배경 이미지</td><td className="py-2 px-2">PNG 또는 WebP</td><td className="py-2 px-2">투명 영역 유지 필요</td></tr>
+              <tr><td className="py-2 px-2">업로드 용량 제한이 있는 서류 제출</td><td className="py-2 px-2">JPEG, 60~80%, 1200~1920px</td><td className="py-2 px-2">글자가 읽히는지 확인하며 단계적으로 낮추기</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          위 설정은 일반적인 출발점일 뿐이며, 이미지 내용에 따라 결과가 달라지니 압축 후 직접 확인하는 것을 권장합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>투명 배경</strong> — 투명 영역이 있는 PNG를 JPEG로 저장하면 JPEG가 투명도를 지원하지 않아 투명 부분이 유지되지 않습니다. 투명 배경이 필요하면 PNG나 WebP를 선택하세요.</li>
+          <li><strong>이미 압축된 파일</strong> — 메신저에서 받은 사진처럼 이미 압축된 이미지는 더 줄일 여지가 적어, 절감률이 낮거나 오히려 비슷한 용량이 나올 수 있습니다.</li>
+          <li><strong>반복 압축</strong> — 손실 압축을 여러 번 반복하면 화질 저하가 누적됩니다. 가능하면 원본 파일에서 한 번에 원하는 설정으로 압축하세요.</li>
+          <li><strong>업스케일 없음</strong> — 최대 해상도는 줄이는 기준일 뿐, 원본보다 작은 이미지를 크게 늘리지는 않습니다.</li>
+          <li><strong>기기 성능</strong> — 모든 처리가 사용 중인 기기의 브라우저에서 이뤄지므로, 매우 큰 이미지를 많이 올리면 저사양 기기에서는 시간이 걸릴 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 이미지 형식 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -484,6 +557,14 @@ function SeoContent() {
           {
             question: '최대 해상도 설정은 왜 필요한가요?',
             answer: '고해상도 이미지(4000px 이상)는 웹에서 불필요하게 큽니다. 1920px(Full HD)로 제한하면 화질 차이 없이 파일 크기를 크게 줄일 수 있습니다.',
+          },
+          {
+            question: '움직이는 GIF도 압축할 수 있나요?',
+            answer: 'GIF 파일을 올릴 수는 있지만, 결과는 JPEG·PNG·WebP 정지 이미지로 저장되어 애니메이션은 유지되지 않습니다. 움직이는 이미지를 그대로 줄이고 싶다면 GIF 전용 도구를 사용하는 편이 좋습니다.',
+          },
+          {
+            question: '사진에 들어 있는 촬영 정보(EXIF)는 어떻게 되나요?',
+            answer: '압축 과정에서 이미지를 새로 인코딩하기 때문에 촬영 기기·위치 같은 메타데이터는 일반적으로 결과 파일에 남지 않습니다. 다만 민감한 정보가 걱정된다면 결과 파일의 속성을 한 번 확인해 보세요.',
           },
         ]}
       />

@@ -340,6 +340,74 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>프리셋으로 시작</strong>: 없음·작게(4)·중간(12)·크게(24)·완전(50)·알약(100)·드롭·리프 중 원하는 모양에 가까운 프리셋을 누르면 네 모서리 값이 한 번에 채워집니다.</li>
+          <li><strong>단위 선택</strong>: 오른쪽 위 드롭다운에서 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">px</code> 또는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">%</code>를 고릅니다. 입력 범위는 px일 때 0~150, %일 때 0~50입니다.</li>
+          <li><strong>연결 여부 결정</strong>: &apos;연결&apos;을 체크하면 어느 모서리를 움직여도 네 모서리가 같은 값으로 바뀌고, 체크를 해제하면 좌상단·우상단·우하단·좌하단을 따로 조절할 수 있습니다.</li>
+          <li><strong>값 조절</strong>: 점선 상자 네 귀퉁이의 숫자 칸에 직접 입력하거나 아래 슬라이더를 드래그합니다. 점선 상자와 미리보기에 바로 반영됩니다.</li>
+          <li><strong>실제 크기로 확인</strong>: 미리보기 아래에서 너비·높이(50~300px)와 배경색을 바꿔, 버튼처럼 납작한 요소나 정사각형 아바타 등 실제 쓰일 비율에서 모양을 점검합니다.</li>
+          <li><strong>코드 복사</strong>: CSS 코드 영역의 복사 버튼으로 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">border-radius</code> 한 줄을 복사해 스타일시트에 붙여넣습니다. 미리보기용 너비·높이·배경색은 코드에 포함되지 않습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 둥근 모서리가 그려지는 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          border-radius의 각 값은 모서리에 들어가는 원(또는 타원)의 반지름입니다. 예를 들어 12px이면 반지름 12px짜리 원의 1/4 호가 모서리를 대신합니다.
+          % 단위는 가로 반지름은 요소의 너비, 세로 반지름은 요소의 높이를 기준으로 계산되기 때문에, 직사각형에 %를 쓰면 가로·세로 반지름이 달라져 모서리가 타원 모양으로 휘어집니다.
+          반면 px은 요소 크기와 상관없이 항상 같은 곡률을 유지하므로, 크기가 바뀌는 카드나 버튼에 일정한 둥글기를 주고 싶을 때 더 예측하기 쉽습니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          알약 모양에 9999px처럼 아주 큰 값을 쓰는 이유도 이 원리와 관련 있습니다. 반지름이 변 길이를 넘으면 브라우저가 모든 모서리를 같은 비율로 줄여 맞추기 때문에, 결과적으로 짧은 변의 절반이 반지름이 되어 양 끝이 완전한 반원이 됩니다.
+          이 도구의 &apos;알약&apos; 프리셋(100px)도 높이가 200px 이하인 요소에서는 같은 효과를 냅니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 실제 활용 사례
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">UI 요소</th>
+                <th className="text-left py-2 px-2">자주 쓰는 값</th>
+                <th className="text-left py-2 px-2">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">입력창·작은 버튼</td><td className="py-2 px-2">4~8px</td><td className="py-2 px-2">각진 느낌을 줄이면서 단정한 인상 유지</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">카드·모달</td><td className="py-2 px-2">12~24px</td><td className="py-2 px-2">면적이 큰 요소일수록 조금 더 큰 값이 자연스러움</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">태그·뱃지·칩</td><td className="py-2 px-2">9999px</td><td className="py-2 px-2">양 끝이 반원인 알약 모양</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">프로필 아바타</td><td className="py-2 px-2">50%</td><td className="py-2 px-2">정사각형 이미지를 원형으로 표시</td></tr>
+              <tr><td className="py-2 px-2 font-medium">말풍선</td><td className="py-2 px-2">한 모서리만 0</td><td className="py-2 px-2">꼬리 쪽 모서리를 각지게 남겨 방향성 표현 (드롭 프리셋과 유사)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          위 값은 많이 쓰이는 관례일 뿐 정답은 아닙니다. 서비스의 전체 톤에 맞춰 몇 가지 값을 정해 두고 반복해서 쓰는 것이 일관성 면에서 더 중요합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>코드 축약</strong>: 생성되는 코드는 값 패턴에 따라 자동으로 1~4개 값으로 줄여 표시됩니다. 위 표기법 표의 순서를 참고하면 축약된 코드도 쉽게 읽을 수 있습니다.</li>
+          <li><strong>단위 혼합 불가</strong>: 이 도구는 네 모서리에 같은 단위만 적용합니다. 일부는 px, 일부는 %처럼 섞어야 한다면 복사한 코드를 직접 수정해야 합니다.</li>
+          <li><strong>타원 문법 미지원</strong>: 가로/세로 반지름을 따로 주는 슬래시(/) 문법은 편집기에서 만들 수 없으니 필요하면 코드에 직접 추가하세요.</li>
+          <li><strong>프리셋 값은 현재 단위 기준</strong>: 프리셋은 숫자만 채우므로, % 단위 상태에서 &apos;알약&apos;을 누르면 100%가 되어 입력 범위(50)를 넘는 값이 들어갑니다. 원하는 결과가 아니면 단위를 먼저 확인하세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -354,6 +422,14 @@ function SeoContent() {
           {
             question: '타원형 모서리는 어떻게 만드나요?',
             answer: 'border-radius에 슬래시(/)를 사용하면 수평/수직 radius를 다르게 지정할 수 있습니다. 예: border-radius: 50% / 25%; 는 타원형 모서리를 만듭니다.',
+          },
+          {
+            question: '부모에 border-radius를 줬는데 안쪽 이미지가 모서리 밖으로 삐져나와요.',
+            answer: 'border-radius는 해당 요소 자신의 배경과 테두리만 둥글게 만듭니다. 자식 요소까지 모서리 모양으로 잘라내려면 부모에 overflow: hidden을 함께 지정하거나, 자식 이미지에도 같은 radius를 주면 됩니다.',
+          },
+          {
+            question: 'Tailwind CSS에서는 어떻게 쓰나요?',
+            answer: 'Tailwind의 rounded 계열 클래스를 쓰면 됩니다. 기본 설정 기준 rounded-md는 6px, rounded-lg는 8px, rounded-xl은 12px, rounded-full은 9999px입니다. 이 도구에서 만든 값이 기본 클래스와 맞지 않으면 rounded-[10px]처럼 임의 값 문법을 사용할 수 있습니다.',
           },
         ]}
       />

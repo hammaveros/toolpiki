@@ -221,6 +221,37 @@ function SeoContent() {
           웹사이트, 앱, 인포그래픽을 디자인할 때 <strong>색맹 사용자</strong>도 정보를 정확히 인식할 수 있는지 확인하는
           <strong>접근성(Accessibility) 검토</strong>에 필수입니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          헥스 코드 몇 개를 넣어 비교하는 색상 시뮬레이터와 달리, 이 도구는 <strong>완성된 이미지 전체</strong>를 변환합니다.
+          팔레트에서는 분명히 달라 보이던 색도 실제 화면에서는 얇은 선, 작은 글자, 인접한 영역과 맞닿으면서 섞여 보일 수 있습니다.
+          이런 문제는 결과물 전체를 봐야 드러나기 때문에, 원본과 시뮬레이션 이미지를 나란히 띄워 바로 비교할 수 있게 했습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>업로드 영역을 클릭해 이미지를 선택합니다. PNG, JPG, WebP 등 브라우저에서 열 수 있는 형식이면 됩니다.</li>
+          <li>기본값인 <strong>녹색맹(Deuteranopia)</strong> 시뮬레이션이 바로 적용됩니다.</li>
+          <li>적색맹, 청색맹, 전색맹 중 하나를 누르면 같은 이미지가 해당 유형으로 다시 변환됩니다.</li>
+          <li>왼쪽 원본과 오른쪽 시뮬레이션을 비교하며 범례, 상태 색상, 강조 표시가 여전히 구분되는지 확인합니다.</li>
+          <li><strong>시뮬레이션 이미지 다운로드</strong> 버튼으로 결과를 PNG로 저장해 팀원과 공유합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖼️ 실제 이미지로 확인하면 좋은 경우
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>차트·대시보드</strong> — 막대나 파이 조각이 범례와 제대로 연결되는지, 밝기가 비슷한 두 계열이 하나로 합쳐 보이지 않는지</li>
+          <li><strong>지도·히트맵</strong> — 낮음에서 높음으로 가는 색상 단계가 순서대로 읽히는지, 지역 경계선이 보이는지</li>
+          <li><strong>인포그래픽·발표 자료</strong> — 색으로 묶은 그룹과 강조 박스가 여전히 눈에 띄는지</li>
+          <li><strong>UI 스크린샷</strong> — 오류/성공 메시지, 토글의 켜짐/꺼짐, 선택된 탭을 색상 없이도 구분할 수 있는지</li>
+          <li><strong>상품 사진</strong> — 색상 옵션별 차이가 보이는지, 색상명을 텍스트로 따로 적어야 하는지</li>
+        </ul>
       </section>
 
       <section>
@@ -232,6 +263,11 @@ function SeoContent() {
           <li><strong className="text-gray-900 dark:text-white">청황 색맹</strong> — <strong>Tritanopia</strong>. 파랑/노랑 구별 곤란. 적록 색맹보다 드뭄</li>
           <li><strong className="text-gray-900 dark:text-white">전색맹</strong> — <strong>Achromatopsia</strong>. 색 구별 불가, 모두 회색 톤. 매우 드뭄</li>
         </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          적색맹은 빨간색이 어둡게 보이는 경향이 있어, 어두운 배경 위의 빨간 글씨는 거의 사라진 것처럼 보일 수 있습니다.
+          녹색맹은 밝기는 대체로 유지되지만 빨강·주황·초록이 비슷한 갈색·노란 계열로 몰립니다.
+          전색맹 모드는 밝기 정보만 남기기 때문에, 색 없이도 대비가 충분한지 점검하는 용도로도 쓸 수 있습니다.
+        </p>
       </section>
 
       <section>
@@ -275,6 +311,8 @@ function SeoContent() {
           <li><strong>빨강-초록 대신 파랑-주황</strong> 조합이 더 구별하기 쉬움</li>
           <li>그래프엔 <strong>점선/마커</strong> 등 시각적 구분 추가</li>
           <li><strong>명도 대비</strong> 확보 — WCAG 기준 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">4.5:1</code> 이상</li>
+          <li>별도의 색상 범례 대신 <strong>선이나 막대 바로 옆에 라벨</strong>을 붙이기</li>
+          <li>지도·히트맵 색상 단계마다 <strong>명도를 다르게</strong> 줘서 흑백에서도 순서가 유지되게 하기</li>
         </ul>
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 접근성 체크</p>
@@ -284,13 +322,21 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📏 시뮬레이션의 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>각 픽셀의 RGB 값에 <strong>고정된 변환 행렬</strong>을 곱하는 단순화된 모델이라, 실제 지각을 그대로 재현한 것이 아니라 근사치입니다.</li>
+          <li>각 모드는 원뿔세포 한 종류가 완전히 없는 경우를 가정합니다. 기능이 약해진 정도인 <strong>이상 삼색형 색각(색약)</strong>은 따로 표현하지 않으며, 이런 분들은 보통 결과보다 덜 극단적으로 봅니다.</li>
+          <li>모니터 색 보정, 화면 밝기, 주변 조명에 따라 같은 사람이라도 색이 다르게 보일 수 있습니다.</li>
+          <li>결과는 위험한 부분을 미리 찾아내는 <strong>디자인 검토 참고용</strong>으로 활용하고, 중요한 서비스라면 실제 색각 이상 사용자의 피드백도 함께 받아보세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
-          {
-            question: '색맹은 얼마나 흔한가요?',
-            answer: '전 세계 남성의 약 8%(12명 중 1명), 여성의 약 0.5%(200명 중 1명)가 색각 이상을 가지고 있습니다. 적록 색맹이 가장 흔합니다.',
-          },
           {
             question: '이 시뮬레이터로 색맹 여부를 진단할 수 있나요?',
             answer: '아닙니다. 이 도구는 색맹인 사람이 어떻게 보는지 시뮬레이션하는 용도입니다. 색맹 진단은 안과에서 이시하라 검사 등을 통해 확인할 수 있습니다.',
@@ -304,12 +350,12 @@ function SeoContent() {
             answer: '적록 색맹(Protanopia, Deuteranopia)입니다. 전체 색각 이상자의 대부분을 차지하므로 이 두 가지에서 정보가 구분되면 상당 부분 해결됩니다.',
           },
           {
-            question: '간단하게 자가 점검하는 방법이 있나요?',
-            answer: '화면을 흑백으로 놓고 보는 방법이 효과적입니다. 흑백에서도 구분되는 디자인이면 대부분의 색각 이상에서도 문제없이 읽힙니다.',
+            question: '다운로드되는 파일은 어떤 형식인가요?',
+            answer: '원본과 같은 픽셀 크기의 PNG로 저장되며, 파일 이름에 선택한 유형이 들어갑니다(예: colorblind-deuteranopia.png). JPG를 올려도 결과는 PNG로 저장됩니다.',
           },
           {
-            question: '시뮬레이션 결과가 실제와 완전히 같나요?',
-            answer: '과학적 모델에 기반한 근사치입니다. 개인마다 정도가 다르므로 경향을 파악하는 용도로 활용하고, 중요한 서비스라면 실제 사용자 테스트를 권장합니다.',
+            question: '투명 배경 PNG도 사용할 수 있나요?',
+            answer: '네. 색상 값만 변환하고 알파(투명도) 채널은 그대로 두기 때문에, 배경이 투명한 로고나 아이콘도 결과물에서 투명하게 유지됩니다.',
           },
         ]}
       />

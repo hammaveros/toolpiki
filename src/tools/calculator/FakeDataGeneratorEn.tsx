@@ -288,6 +288,69 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick your fields</strong>: Name, Email, and Phone are switched on by default, while Address and Company are listed but switched off. Click a field chip to toggle it, or click the × button to remove it from the list.</li>
+          <li><strong>Add more fields</strong>: Use the &quot;Add field&quot; buttons to append Job, Date, Number, UUID, Lorem, or any other type. Adding the same type again creates numbered keys such as email2 and email3.</li>
+          <li><strong>Set count and format</strong>: Enter a count between 1 and 100, then choose JSON or CSV output.</li>
+          <li><strong>Click Generate</strong>: The records appear in the result panel. Every click produces a fresh random set.</li>
+          <li><strong>Copy or download</strong>: Copy the output to your clipboard, or download it as fake-data.json or fake-data.csv.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Switching between JSON and CSV updates the existing result immediately, but if you change which fields are enabled you need to click Generate again.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 How Each Field Is Generated
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Date</strong>: A YYYY-MM-DD value between 1980 and 2023. Days are limited to 1 through 28, so edge cases like February 29 or the 31st never appear. Add those by hand when you test date logic.</li>
+          <li><strong>Number</strong>: An integer from 0 to 9999, output as a string. Convert it if your schema expects a numeric column.</li>
+          <li><strong>Company and Job</strong>: Picked at random from short built-in lists of generic company names and common job titles.</li>
+          <li><strong>UUID</strong>: Follows the version 4 layout but is built with the standard browser random function, so do not use it where unpredictability matters, such as security tokens.</li>
+          <li><strong>Lorem</strong>: A sentence of 8 to 19 lorem ipsum words, handy for post bodies, descriptions, and comment fields.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧪 What Makes Good Test Data
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Testing only with tidy values like &quot;John Smith, 555-1234&quot; tends to hide bugs that show up in production.
+          Useful test data mixes in <strong>boundary values and edge cases</strong>:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Very long names and addresses</strong>: reveal where layouts break or text needs truncation.</li>
+          <li><strong>Very short values</strong>: confirm that minimum-length validation is not too strict.</li>
+          <li><strong>Sorting checks</strong>: numbers stored as strings sort so that 10 comes before 2.</li>
+          <li><strong>Empty and null values</strong>: make sure optional fields do not break the screen when left blank.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Volume matters too. A list page that feels fast with 10 rows can slow down noticeably at 1,000, so check pagination and search with a realistic amount of data.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔒 Why Not Copy Real Production Data?
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Leak risk</strong>: development servers usually have weaker security and broader access than production.</li>
+          <li><strong>Accidental notifications</strong>: test runs can end up emailing or texting real customers.</li>
+          <li><strong>Legal limits</strong>: privacy laws generally restrict personal data to the purpose it was collected for, and testing may not qualify.</li>
+          <li><strong>Screenshots and demos</strong>: real names and contact details can slip into slides and documentation.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Realistic formats are usually all a test needs. If production data is truly required, anonymize names and contact details first.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Usage Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -295,6 +358,19 @@ function SeoContent() {
           <li><strong>UI development</strong>: Test layouts with varying name/address lengths</li>
           <li><strong>Demo environments</strong>: Prepare sample data for client presentations</li>
           <li><strong>Database seeding</strong>: Initialize development environments with seed data</li>
+          <li><strong>QA scenarios</strong>: Load records into a user list to check search, filters, and sorting</li>
+          <li><strong>Design mockups</strong>: Fill tables and cards in Figma or prototypes with believable names instead of placeholder text</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Cautions
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Values may match real contacts</strong>: phone numbers and emails are random but correctly formatted, and they use real email providers, so some may belong to actual people. Never send real messages or calls to them.</li>
+          <li><strong>No misuse</strong>: using fake details to sign up for real services, pass identity checks, enter promotions, or post reviews violates most terms of service and can carry legal consequences. Use this tool for development, testing, and design only.</li>
+          <li><strong>CSV is plain comma-separated</strong>: values are not quoted, and the Address field contains a comma (for example, a street followed by a city). When you export addresses as CSV, each address spills into an extra column and the rows no longer line up with the header, so use JSON or fix the column in a spreadsheet.</li>
         </ul>
       </section>
 
@@ -312,6 +388,14 @@ function SeoContent() {
           {
             question: 'Can I add multiple fields of the same type?',
             answer: 'Yes, you can add multiple fields of the same type. For example, adding two email fields creates email and email2 keys, each with different generated values.',
+          },
+          {
+            question: 'Is the generated data stored on a server?',
+            answer: 'No. Generation, copying, and downloading all happen inside your browser. Nothing is sent to or saved on a server.',
+          },
+          {
+            question: 'What if I need more than 100 records?',
+            answer: 'You can generate several batches and merge them, or loop over the exported file with a script. For load tests that need tens of thousands of rows, writing a dedicated seed script is usually more efficient.',
           },
         ]}
       />

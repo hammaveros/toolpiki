@@ -258,8 +258,24 @@ function SeoContent() {
 
         <div className="mt-4 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900 p-4 text-sm">
           <p className="font-semibold text-amber-900 dark:text-amber-200 mb-1">⚠️ Warning</p>
-          <p className="text-amber-800 dark:text-amber-300">A high strength score doesn't help if the password was <strong>leaked on another site</strong>. Use a unique password per site.</p>
+          <p className="text-amber-800 dark:text-amber-300">A high strength score doesn&apos;t help if the password was <strong>leaked on another site</strong>. Use a unique password per site.</p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Type a password</strong> — Enter the password you want to check. The score is recalculated instantly with every keystroke.</li>
+          <li><strong>Show or hide it</strong> — Click the eye icon on the right side of the field to reveal or mask the characters. Turn it on only to catch typos, and keep it off if someone can see your screen.</li>
+          <li><strong>Read the score</strong> — A colored bar shows a score from 0 to 100 along with one of five levels, from Very Weak to Very Strong.</li>
+          <li><strong>Review the analysis</strong> — A checklist marks whether the password has 8+ characters, lowercase letters, uppercase letters, numbers, and special characters, and shows the current length.</li>
+          <li><strong>Apply the tips</strong> — If something is missing or a penalty applies, up to three improvement tips appear. Adjust the password and watch how the score changes.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          If you would rather not type your real password, a test string with a similar length and mix of character types is enough to see which criteria you are missing.
+        </p>
       </section>
 
       <section>
@@ -285,6 +301,101 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Length Tiers and Variety Bonus</h3>
+        <p className="text-sm leading-relaxed">
+          Length is scored in tiers: 5 points for 5 characters or fewer, 10 for 6-7, 15 for 8-11, 25 for 12-15, and 30 for 16 or more.
+          The biggest jumps happen when you cross 8 and 12 characters. The variety bonus adds 15 points when all four character types
+          (lowercase, uppercase, numbers, special characters) are present, 10 points for three types, and nothing for two or fewer.
+        </p>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Penalties</h3>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Same character 3+ times in a row</strong> (e.g. aaa, 111) — minus 10 points</li>
+          <li><strong>Common patterns</strong> — If 123, abc, qwerty, password, or admin appears anywhere (case-insensitive), minus 15 points. The penalty applies only once, even if several patterns match.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          The symbols counted as special characters are{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'! @ # $ % ^ & * ( ) _ + - = [ ] { } ; \' : " \\ | , . < > / ?'}</code>.
+          Spaces, the tilde (~), the backtick (`), and non-Latin letters are not counted as special characters.
+        </p>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Strength Levels</h3>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Score</th>
+                <th className="text-left py-2 px-2">Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">80-100</td><td className="text-green-600 dark:text-green-400">Very Strong</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">60-79</td><td className="text-blue-600 dark:text-blue-400">Strong</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">40-59</td><td className="text-yellow-600 dark:text-yellow-400">Fair</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">20-39</td><td className="text-orange-600 dark:text-orange-400">Weak</td></tr>
+              <tr><td className="py-2 px-2 font-mono">0-19</td><td className="text-red-600 dark:text-red-400">Very Weak</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Meeting every positive criterion adds up to exactly 100 points. If penalties push the total below zero, the score is set to 0.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Why Length Beats Complexity
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The number of possible passwords grows as <strong>(character set size)<sup>length</sup></strong>.
+          Because length sits in the exponent, adding characters increases the search space far faster than adding symbol types.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Composition</th>
+                <th className="text-left py-2 px-2">Character set</th>
+                <th className="text-left py-2 px-2">Length</th>
+                <th className="text-left py-2 px-2">Entropy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Digits only</td><td className="font-mono">10</td><td className="font-mono">8</td><td className="font-mono">~27 bits</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">All 4 types</td><td className="font-mono">~94</td><td className="font-mono">8</td><td className="font-mono">~52 bits</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Lowercase only</td><td className="font-mono">26</td><td className="font-mono">16</td><td className="font-mono">~75 bits</td></tr>
+              <tr><td className="py-2 px-2">All 4 types</td><td className="font-mono">~94</td><td className="font-mono">16</td><td className="font-mono">~105 bits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          <strong>Entropy</strong> is calculated as length × log₂(character set size). Each extra bit doubles the number of guesses an attacker
+          needs, so 16 lowercase letters are stronger on paper than 8 characters mixing all four types. These numbers only hold when every
+          character is chosen <strong>truly at random</strong>, though. Human-made passwords contain words, names, and dates, so their real
+          entropy is much lower. Note that this tool does not calculate entropy itself; it uses the rule-based point system described above.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ When the Score Can Mislead You
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The score only looks at <strong>composition</strong>. These cases can score well and still be risky:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Previously leaked passwords</strong> — Attackers try breach lists first, no matter how complex the entries are.</li>
+          <li><strong>Predictable substitutions</strong> — Swaps like a to @, o to 0, or i to 1 are built into every cracking tool.</li>
+          <li><strong>Common endings</strong> — Appending 123!, a year, or an exclamation mark is a well-known habit.</li>
+          <li><strong>Small variations across sites</strong> — If one version leaks, the others are easy to guess.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          For example, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Summer2024!</code> uses all four
+          character types and avoids the common-pattern list, so it scores 85 (Very Strong) here, yet season + year + symbol is one of the first
+          shapes attackers try. On the other hand, a long passphrase of four random lowercase words earns only the length and lowercase points,
+          landing around 40 (Fair), even though it can be much harder to guess. Treat the score as a composition checklist, not a final verdict.
+        </p>
       </section>
 
       <section>
@@ -297,6 +408,26 @@ function SeoContent() {
           <li><strong>Avoid personal info</strong>: No birthdays, phone numbers, or names</li>
           <li><strong>Unique per site</strong>: Never reuse passwords across accounts</li>
         </ul>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Building a Passphrase</h3>
+        <p className="text-sm leading-relaxed">
+          The simplest method is to pick four or five unrelated words at random and join them together. Avoid famous quotes, song lyrics,
+          and proverbs, because well-known phrases are already in attack dictionaries. If a site requires uppercase letters, numbers, or
+          symbols, add a separator and a digit between the words to meet the policy without making the phrase harder to remember.
+        </p>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Using a Password Manager</h3>
+        <p className="text-sm leading-relaxed">
+          A password manager generates long, random, unique passwords for every site and stores them for you. You only need to remember
+          one master password, so make that one a long passphrase. Both browser-built-in managers and dedicated apps work for this.
+        </p>
+
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mt-5 mb-2">Turning On Two-Factor Authentication (2FA)</h3>
+        <p className="text-sm leading-relaxed">
+          2FA is the most reliable backup: even if your password leaks, the extra verification step can stop the login. It does not replace
+          a strong password, so use both together. Start with your email account, since access to it lets an attacker reset passwords on other
+          sites, then cover banking and cloud accounts. Authenticator apps and hardware security keys are generally considered safer than SMS codes.
+        </p>
       </section>
 
       <FaqSection
@@ -308,11 +439,19 @@ function SeoContent() {
           },
           {
             question: 'Is 80+ score safe enough?',
-            answer: 'Generally yes, 80+ is secure for most online services. However, financial or enterprise systems may have additional requirements like password history checks.',
+            answer: 'An 80+ score means the composition is solid for most online services. However, financial or enterprise systems may have additional requirements like password history checks, and the score cannot tell you whether a password has already been leaked.',
           },
           {
-            question: 'Should I use a password manager?',
-            answer: 'Highly recommended. Password managers generate and store unique strong passwords for each site, significantly improving your security.',
+            question: 'How do spaces and non-Latin characters affect the score?',
+            answer: 'Spaces and non-Latin letters do not count as lowercase, uppercase, numbers, or special characters, so they add no character-type points. They do count toward the length, so they still raise the length score.',
+          },
+          {
+            question: 'Should I change my password regularly?',
+            answer: 'Current security guidance no longer recommends forced periodic changes, because frequent changes push people toward simple, predictable patterns. Change a password right away if you suspect it has been exposed.',
+          },
+          {
+            question: 'Why do other strength checkers give a different result?',
+            answer: 'Each checker uses its own method. This tool uses rule-based points for length, character types, repeated characters, and common patterns, while others may compare against word lists or estimate cracking time. Use the score to see which criteria are missing rather than as an absolute measure.',
           },
         ]}
       />

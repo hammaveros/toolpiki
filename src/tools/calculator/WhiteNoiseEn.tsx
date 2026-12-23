@@ -503,36 +503,58 @@ function SeoContent() {
           </strong>{' '}
           No pre-recorded <strong>audio files are used at all</strong> — white, pink, and brown noise, along with
           rain and ocean waves, are all computed on the spot.
-          Useful for <strong>focus, sleep, tinnitus relief, and masking background noise</strong>.
+          Useful for <strong>focus, winding down before sleep, and masking background noise</strong>.
+          There is nothing to install and no sign-up: open the page, pick a sound, and press play.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Key takeaway</p>
           <p className="text-blue-800 dark:text-blue-300">
             <strong>Brown noise or ocean waves</strong> tend to suit sleep, while <strong>white or pink noise</strong> works well for focused work.
+            That said, which sound feels comfortable varies a lot from person to person, so the best approach is simply to listen and compare.
           </p>
         </div>
       </section>
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use It
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Choose a sound</strong> — pick one of five options: white, pink, or brown noise, rain, or ocean waves.</li>
+          <li><strong>Press Play</strong> — the browser starts generating the sound immediately. While it is playing, tapping another sound switches to it right away without stopping playback.</li>
+          <li><strong>Set the volume</strong> — use the slider (0 to 100%) to adjust the level inside the page. Start low and raise it gradually.</li>
+          <li><strong>Set a sleep timer (optional)</strong> — choose 15, 30, or 60 minutes. A countdown appears and playback stops automatically when it reaches zero. Leave it on Off to play until you stop it yourself.</li>
+          <li><strong>Stop</strong> — press Stop or close the tab to end playback.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Noise Color Comparison
         </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The &quot;color&quot; of a noise describes how its energy is spread across frequencies, borrowing the analogy of the light spectrum.
+          White noise has a flat spectrum, meaning equal power at every frequency, which the ear hears as a bright, hissy &quot;shhh&quot;.
+          Pink noise has power inversely proportional to frequency (1/f), dropping about 3 dB per octave. Because each octave ends up with roughly the same energy, it sounds more balanced and less harsh.
+          Brown noise (also called red or Brownian noise) follows a 1/f² curve, dropping about 6 dB per octave, so the low end dominates and it sounds like a deep rumble, similar to a distant waterfall or strong wind.
+          The pink and brown noise here are filter-based approximations designed for real-time generation, so they will not match the theoretical curves exactly.
+        </p>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b dark:border-gray-700">
-                <th className="text-left py-2 px-2">Type</th>
-                <th className="text-left py-2 px-2">Characteristics</th>
-                <th className="text-left py-2 px-2">Best For</th>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Type</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Characteristics</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Best For</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">White Noise</td><td>All frequencies evenly balanced, brightest and sharpest</td><td>Focus, masking background noise</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Pink Noise</td><td>Energy decreases at higher frequencies, sounds natural</td><td>Studying, light background sound</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Brown Noise</td><td>Low-frequency heavy, softest and deepest</td><td>Sleep, tinnitus relief</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Rain</td><td>Filtered white noise with subtle variation</td><td>Relaxation, reading</td></tr>
-              <tr><td className="py-2 px-2 font-medium">Ocean Waves</td><td>Brown noise with slow volume modulation</td><td>Meditation, unwinding</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">White Noise</td><td className="py-2 px-2">All frequencies evenly balanced, brightest and sharpest</td><td className="py-2 px-2">Focus, masking background noise</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Pink Noise</td><td className="py-2 px-2">Energy falls about 3 dB per octave, sounds natural</td><td className="py-2 px-2">Studying, light background sound</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Brown Noise</td><td className="py-2 px-2">Energy falls about 6 dB per octave, softest and deepest</td><td className="py-2 px-2">Winding down for sleep, low-pitched backdrop</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Rain</td><td className="py-2 px-2">Filtered white noise with subtle variation</td><td className="py-2 px-2">Relaxation, reading</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Ocean Waves</td><td className="py-2 px-2">Brown noise with slow volume modulation</td><td className="py-2 px-2">Meditation, unwinding</td></tr>
             </tbody>
           </table>
         </div>
@@ -557,13 +579,43 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-          💡 Tips for Effective Use
+          🏠 When It Comes in Handy
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Keep the volume low</strong>: A level quieter than normal conversation is safer for extended listening.</li>
+          <li><strong>Focus</strong> — in a cafe or open office where conversations come and go, a steady layer of noise makes sudden sounds stand out less. White and pink noise are common choices for studying or writing.</li>
+          <li><strong>Falling asleep</strong> — in a very quiet room, small noises can feel louder than they are. Many people play brown noise or ocean waves at a low level, and the sleep timer means it does not have to run all night.</li>
+          <li><strong>Noise masking</strong> — noise cannot remove sounds like neighbors, a humming fridge, or street traffic, but it can blend them into the background so they are less distracting. Brown noise tends to cover low rumbles better, while white noise covers higher-pitched sounds.</li>
+          <li><strong>Relaxing or meditating</strong> — rain and ocean waves change slowly in tone and volume, which some people find more pleasant than a perfectly steady noise.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Research on how background noise affects focus and sleep is mixed, and results differ widely between individuals. Some people find noise distracting rather than helpful, so if it does not work for you, try another type or skip it.
+          This tool is not a medical device; if sleep problems or ringing in the ears persist, talk to a healthcare professional.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛡️ Listening Safely
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Keep the volume low</strong>: A level quieter than normal conversation is safer for extended listening. Because noise stays constant, your ears adapt quickly, which makes it easy to keep nudging the volume up without noticing.</li>
+          <li><strong>Device volume matters too</strong>: The slider only controls the level inside this page. If your phone or computer volume is high, the sound can still be loud even with the slider set low.</li>
+          <li><strong>Be careful with earbuds for long sessions</strong>: Earbuds deliver sound right next to the eardrum, so the same setting reaches your ears louder. Take regular breaks, and for long background listening, speakers are gentler on the ears than headphones.</li>
           <li><strong>Use the sleep timer</strong>: Set it to 15-30 minutes if you don&apos;t need playback to continue after you fall asleep.</li>
+          <li><strong>Around babies</strong>: Place the device well away from the child&apos;s head rather than right beside it, and keep the volume as low as possible.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>Keep the tab open</strong>: Closing the browser tab stops playback immediately.</li>
-          <li><strong>Speakers over headphones</strong>: For long background listening sessions, speakers are gentler on the ears than headphones.</li>
+          <li><strong>One sound at a time</strong>: There is no mixer for layering several sounds together.</li>
+          <li><strong>Mono output</strong>: Sounds are generated on a single channel, so there is no left-right stereo spread.</li>
+          <li><strong>Synthesized, not recorded</strong>: Rain and ocean waves are shaped from noise, so they lack the detail of real field recordings, such as individual droplets or birdsong.</li>
+          <li><strong>Short loop</strong>: Noise is played from a buffer a few seconds long on repeat, so a very attentive listener may notice the repetition.</li>
         </ul>
       </section>
 
@@ -575,12 +627,8 @@ function SeoContent() {
             answer: 'No. There are no audio files or network requests at all. The waveform is calculated in real time inside your browser using the Web Audio API.',
           },
           {
-            question: "What's the difference between white, pink, and brown noise?",
-            answer: 'White noise mixes all frequencies evenly and sounds the brightest. Pink noise reduces the high end for a more natural sound. Brown noise is dominated by low frequencies and sounds the softest and deepest. The sound gets darker and lower as you move from white to pink to brown.',
-          },
-          {
             question: 'Does the audio keep playing if I switch to another tab?',
-            answer: 'Yes, playback continues even while viewing another tab or window. Closing the tab itself, however, stops it immediately.',
+            answer: 'On desktop, playback continues even while viewing another tab or window. Closing the tab itself, however, stops it immediately. On mobile, turning off the screen or switching apps may pause the audio depending on the browser and the power-saving rules of the operating system.',
           },
           {
             question: 'If the sleep timer is running, does changing the sound reset it?',
@@ -589,6 +637,10 @@ function SeoContent() {
           {
             question: 'I hear a brief click or gap in the sound.',
             answer: 'A very small discontinuity can occur at the loop boundary of the noise buffer. It is usually barely noticeable; lowering the volume slightly can help if it bothers you.',
+          },
+          {
+            question: 'I pressed Play but hear nothing.',
+            answer: 'Check that your device is not muted and that both the system volume and the volume slider on this page are above zero. Browsers only allow audio to start after a user action, so if it still stays silent, try pressing Stop and Play again or reloading the page.',
           },
         ]}
       />

@@ -416,6 +416,29 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">항목 입력</strong>: 처음에는 &apos;옵션 1~3&apos;이 들어 있습니다. 각 입력칸을 눌러 원하는 이름으로 바로 고치면 됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">항목 추가·삭제</strong>: 하단 &apos;새 항목 추가&apos; 칸에 입력하고 Enter 키나 추가 버튼을 누르면 룰렛에 칸이 하나 늘어납니다. 필요 없는 항목은 오른쪽 × 버튼으로 지웁니다. 항목은 최소 2개, 최대 12개까지 유지됩니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">가중치 조절(선택)</strong>: 숫자 칸에 1~1000 사이 값을 넣으면 옆에 실제 확률(%)이 바로 표시되고, 룰렛 조각 크기도 그 비율대로 다시 그려집니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">돌리기</strong>: &apos;돌리기!&apos; 버튼을 누르면 룰렛이 약 4초 동안 회전하다가 서서히 멈춥니다. 오른쪽 빨간 화살표가 가리키는 칸이 결과입니다.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">결과 확인·공유</strong>: 당첨 항목이 큰 글씨로 표시되고, 아래 공유 버튼으로 결과 링크를 보낼 수 있습니다. 같은 설정으로 다시 돌리고 싶으면 버튼만 한 번 더 누르면 됩니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           가중치 활용 예시
         </h2>
         <div className="overflow-x-auto">
@@ -483,6 +506,53 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 상황별 활용 사례
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 text-sm">
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-3">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">🍜 점심 메뉴</p>
+            <p className="leading-relaxed text-gray-600 dark:text-gray-400">
+              후보 메뉴를 적어 두고 돌리면 &quot;아무거나&quot;로 끝나지 않는 대화를 빠르게 정리할 수 있습니다. 어제 먹은 메뉴는 가중치를 낮추는 식으로 조절해 보세요.
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-3">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">🎤 발표·청소 순서</p>
+            <p className="leading-relaxed text-gray-600 dark:text-gray-400">
+              참가자 이름을 균등 가중치로 넣고 한 명씩 뽑습니다. 이미 뽑힌 사람은 × 버튼으로 지운 뒤 다시 돌리면 중복 없이 순서를 정할 수 있습니다.
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-3">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">🎲 모임 벌칙</p>
+            <p className="leading-relaxed text-gray-600 dark:text-gray-400">
+              노래 한 곡, 음료 사기, 사진 찍어 주기처럼 가벼운 벌칙을 넣어 분위기를 살립니다. 모두가 화면에서 돌아가는 과정을 보므로 결과에 대한 불만이 적습니다.
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-3">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">🎁 소규모 경품</p>
+            <p className="leading-relaxed text-gray-600 dark:text-gray-400">
+              사내 행사나 수업 이벤트에서 상품 종류를 칸으로 만들고 수량에 맞춰 가중치를 주면, 재고가 많은 상품이 더 자주 나오도록 맞출 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ 공정성과 주의사항
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          회전량은 브라우저의 난수 함수(Math.random)로 매번 새로 정해집니다. 5~10바퀴에 임의의 각도를 더한 만큼 돌기 때문에 버튼을 누르는 타이밍이나 이전 결과가 다음 결과에 영향을 주지 않습니다.
+          모든 계산은 사용자의 브라우저 안에서만 이루어지며, 입력한 항목이 서버로 전송되지 않습니다. 다만 공유 링크를 만들면 항목 이름과 가중치가 링크 주소에 담기므로 개인정보가 들어간 이름은 주의해서 공유하세요.
+        </p>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li>가중치를 바꾸면 확률도 바뀝니다. 여러 사람이 함께 쓸 때는 돌리기 전에 가중치 설정을 화면으로 공개하는 것이 좋습니다.</li>
+          <li>조각이 너무 작으면 룰렛 위 글자가 생략되지만 추첨 대상에서 빠지는 것은 아닙니다. 아래 항목 목록의 퍼센트로 확인할 수 있습니다.</li>
+          <li>이 도구는 일상적인 선택과 놀이를 위한 것으로, 금전이 오가는 도박이나 법적 효력이 필요한 공식 추첨에는 사용하지 마세요.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -501,6 +571,10 @@ function SeoContent() {
           {
             question: '한 번 돌린 결과를 친구에게 그대로 보여주려면?',
             answer: '결과 공유 버튼으로 생성된 링크에는 항목·가중치·당첨 인덱스·최종 각도까지 모두 인코딩되어 있어, 친구가 링크를 열면 같은 룰렛이 같은 자리에서 멈추는 애니메이션을 그대로 볼 수 있습니다.',
+          },
+          {
+            question: '항목을 13개 이상 넣을 수는 없나요?',
+            answer: '룰렛 한 판에 들어가는 항목은 최대 12개입니다. 칸이 더 많아지면 조각이 좁아져 글자를 알아보기 어렵기 때문입니다. 후보가 많다면 그룹을 나눠 1차로 돌린 뒤, 1차 당첨 항목끼리 다시 돌리는 방식으로 활용할 수 있습니다.',
           },
         ]}
       />

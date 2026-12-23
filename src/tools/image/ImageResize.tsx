@@ -236,6 +236,37 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 업로드</strong> — JPG, PNG, GIF, WebP 파일을 선택하면 원본 크기(가로×세로 px)가 표시됩니다.</li>
+          <li><strong>크기 입력</strong> — 너비 또는 높이 칸에 원하는 픽셀 값을 입력합니다. &apos;비율 유지&apos;가 켜져 있으면 나머지 한 쪽이 원본 비율에 맞춰 자동 계산됩니다.</li>
+          <li><strong>프리셋 활용</strong> — 50%, 75%, 150%, 200% 버튼은 원본 기준 배율로 크기를 채워 줍니다. HD, Full HD, Instagram, Twitter 버튼은 고정 규격을 넣고 비율 유지를 자동으로 끕니다.</li>
+          <li><strong>리사이즈 실행</strong> — &apos;리사이즈&apos; 버튼을 누르면 원본과 결과가 나란히 표시되어 바로 비교할 수 있습니다.</li>
+          <li><strong>다운로드</strong> — 결과는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">resized_너비x높이.png</code> 형식의 PNG 파일로 저장됩니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          비율 유지를 끄면 가로와 세로를 따로 지정할 수 있지만, 원본과 비율이 다르면 이미지가 늘어나거나 눌려 보입니다.
+          예를 들어 4:3 사진에 1280×720(16:9) 프리셋을 적용하면 가로로 살짝 늘어난 결과가 나옵니다. 구도를 지키면서
+          16:9로 맞추고 싶다면 먼저 자르기(크롭)로 비율을 맞춘 뒤 리사이즈하는 편이 자연스럽습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 이런 상황에서 쓰면 좋아요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>블로그·쇼핑몰 업로드</strong> — 스마트폰 원본(가로 4000px 안팎)을 본문 폭에 맞게 줄여 페이지 로딩을 가볍게</li>
+          <li><strong>업로드 규격 제한</strong> — &quot;가로 800px 이하&quot;처럼 사이트가 요구하는 크기에 정확히 맞추기</li>
+          <li><strong>썸네일·목록 이미지</strong> — 여러 상품 사진을 같은 수치로 하나씩 맞춰 목록 정렬을 깔끔하게</li>
+          <li><strong>발표 자료·문서</strong> — 슬라이드나 보고서에 넣을 이미지를 적당한 크기로 줄여 파일이 무거워지는 것 방지</li>
+          <li><strong>SNS 게시물</strong> — Instagram(1080×1080), Twitter(1200×675) 프리셋으로 플랫폼 규격에 바로 맞추기</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 플랫폼별 권장 이미지 크기
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -333,7 +364,7 @@ function SeoContent() {
           <li><strong>비율 유지</strong> — 이미지 왜곡 방지를 위해 가로세로 비율 잠금 권장</li>
           <li><strong>확대 주의</strong> — 원본보다 크게 확대하면 <strong>화질 저하</strong></li>
           <li><strong>용량 절감</strong> — 크기 <strong>50% 축소</strong> 시 용량 <strong>약 75% 감소</strong></li>
-          <li><strong>배치 처리</strong> — 여러 이미지를 같은 규격으로 맞출 때 유용</li>
+          <li><strong>규격 통일</strong> — 여러 이미지를 같은 규격으로 맞출 때는 같은 수치를 입력해 한 장씩 처리</li>
         </ul>
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 권장 크기</p>
@@ -345,16 +376,40 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 리사이즈는 어떻게 동작하나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 업로드한 이미지를 브라우저의 Canvas에 지정한 너비·높이로 다시 그린 뒤, 그 결과를 PNG로 내보냅니다.
+          크기가 바뀌면 원본 픽셀과 새 픽셀이 1:1로 대응하지 않기 때문에, 브라우저가 주변 픽셀 값을 섞어 새 픽셀의 색을
+          계산합니다. 이 과정을 <strong>보간(interpolation)</strong>이라고 부릅니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>축소</strong> — 여러 픽셀의 정보를 하나로 합치므로 정보는 줄지만 눈에 띄는 열화는 적은 편입니다.</li>
+          <li><strong>확대</strong> — 없는 픽셀을 주변 값으로 추정해 채우므로 새로운 디테일이 생기지 않고 경계가 흐릿해집니다.</li>
+          <li><strong>보간 방식</strong> — 구체적인 계산 방식과 선명도는 사용하는 브라우저 구현에 따라 조금씩 다를 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>결과는 항상 PNG</strong> — 원본이 JPG여도 PNG로 저장됩니다. PNG는 무손실 형식이라 사진은 크기를 줄였는데도 원본 JPG보다 용량이 커질 수 있습니다. 용량이 중요하면 리사이즈 후 압축·포맷 변환 도구로 한 번 더 처리하세요.</li>
+          <li><strong>움직이는 GIF</strong> — Canvas는 한 장면만 그리므로 애니메이션 GIF는 첫 프레임만 정지 이미지로 저장됩니다.</li>
+          <li><strong>도트(픽셀) 그래픽</strong> — 보간이 적용되어 확대 시 각진 픽셀 경계가 부드럽게 번질 수 있습니다.</li>
+          <li><strong>아주 큰 크기</strong> — 지나치게 큰 값을 넣으면 기기 메모리나 브라우저의 Canvas 크기 제한 때문에 처리가 느려지거나 실패할 수 있습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
           {
             question: '리사이즈하면 화질이 떨어지나요?',
             answer: '크기를 줄일 때는 화질 손실이 거의 없습니다. 하지만 원본보다 크게 확대하면 픽셀이 보간되어 화질이 저하됩니다. 가능하면 원본 크기 이하로만 조절하세요.',
-          },
-          {
-            question: '비율 유지와 자유 조절의 차이는 무엇인가요?',
-            answer: '비율 유지는 가로를 바꾸면 세로도 자동 조절되어 이미지가 찌그러지지 않습니다. 자유 조절은 원하는 크기로 설정할 수 있지만 이미지가 늘어나거나 압축될 수 있습니다.',
           },
           {
             question: '이미지가 서버로 업로드되나요?',
@@ -370,7 +425,7 @@ function SeoContent() {
           },
           {
             question: '투명 배경 PNG를 리사이즈하면 배경이 유지되나요?',
-            answer: 'PNG로 저장하면 투명도가 그대로 유지됩니다. 다만 JPEG로 변환하면 투명 영역이 흰색이나 검은색으로 채워지므로, 투명 배경이 필요하면 PNG나 WebP를 선택하세요.',
+            answer: '네, 이 도구는 결과를 PNG로 저장하므로 투명 영역이 그대로 유지됩니다. 다만 나중에 다른 도구에서 JPEG로 변환하면 투명 영역이 흰색이나 검은색으로 채워지므로, 투명 배경이 필요하면 PNG나 WebP 형식을 유지하세요.',
           },
         ]}
       />

@@ -389,6 +389,48 @@ function SeoContent() {
       </div>
 
       <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">사용 방법</h2>
+        <ol className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
+          <li><strong>모드를 고릅니다.</strong> 이미 써 둔 글이 있으면 &quot;텍스트 입력&quot;, 슬라이드 장수만 정해졌다면 &quot;슬라이드 계산&quot;, 발표 시간만 받았다면 &quot;목표 시간 역산&quot;을 선택하세요.</li>
+          <li><strong>속도를 정합니다.</strong> 천천히 / 보통 / 빠르게 중 하나를 고르면 버튼 아래에 해당 속도(텍스트 모드는 읽기 속도, 나머지 모드는 발표 속도)가 표시됩니다. 처음이라면 &quot;보통&quot;으로 시작하는 것이 무난합니다.</li>
+          <li><strong>값을 입력합니다.</strong> 텍스트 모드는 원고를 붙여넣고, 슬라이드 모드는 장수와 장당 시간(30초~3분)을, 목표 시간 모드는 분 단위 시간을 입력하거나 5·10·15·20·30분 버튼을 누릅니다.</li>
+          <li><strong>결과를 확인합니다.</strong> 입력과 동시에 읽기 시간·발표 시간, 권장 원고 분량(한글 글자 수와 영어 단어 수), 권장 슬라이드 수 등이 바로 계산됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">계산 원리</h2>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+          텍스트 모드에서는 입력한 글에서 <strong>한글 음절(가~힣)의 개수</strong>와 <strong>영어 단어(연속된 알파벳 묶음)의 개수</strong>를 따로 셉니다.
+          그다음 &quot;한글 글자 수 ÷ 한글 속도 + 영어 단어 수 ÷ 영어 속도&quot;로 시간을 구합니다.
+          숫자, 공백, 문장부호, 이모지는 시간 계산에 들어가지 않기 때문에 숫자나 표 위주의 글은 실제보다 짧게 나올 수 있습니다.
+          화면에 함께 보이는 &quot;전체 글자&quot;는 공백과 기호까지 포함한 길이, &quot;전체 단어&quot;는 띄어쓰기 기준으로 나눈 덩어리 수입니다.
+        </p>
+        <div className="overflow-x-auto text-sm mt-3">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white">
+              <tr>
+                <th className="text-left py-2 px-2">속도 단계</th>
+                <th className="text-left py-2 px-2">한글 읽기</th>
+                <th className="text-left py-2 px-2">영어 읽기</th>
+                <th className="text-left py-2 px-2">한글 발표</th>
+                <th className="text-left py-2 px-2">영어 발표</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-600 dark:text-gray-400">
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="py-1.5 px-2">천천히</td><td className="px-2">300자/분</td><td className="px-2">150단어/분</td><td className="px-2">200자/분</td><td className="px-2">100단어/분</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="py-1.5 px-2">보통</td><td className="px-2">500자/분</td><td className="px-2">250단어/분</td><td className="px-2">330자/분</td><td className="px-2">160단어/분</td></tr>
+              <tr className="border-t border-gray-200 dark:border-gray-700"><td className="py-1.5 px-2">빠르게</td><td className="px-2">700자/분</td><td className="px-2">350단어/분</td><td className="px-2">470자/분</td><td className="px-2">230단어/분</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 mt-3">
+          예를 들어 한글 1,000자 원고를 &quot;보통&quot;으로 계산하면 읽기는 1,000 ÷ 500 = 2분, 발표는 1,000 ÷ 330 ≈ 3분 2초가 나옵니다.
+          슬라이드 모드는 &quot;장수 × 장당 시간&quot;으로 전체 시간을 구한 뒤 선택한 발표 속도를 곱해 권장 원고 분량을 보여 줍니다.
+        </p>
+      </div>
+
+      <div>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">활용 사례</h2>
         <ul className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 space-y-2 list-disc list-inside">
           <li><strong>블로그 글 작성</strong> — 일반적으로 최적 길이는 <strong>5~10분(2,500~5,000자)</strong></li>
@@ -453,6 +495,17 @@ function SeoContent() {
         </p>
       </div>
 
+      <div>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">주의사항과 한계</h2>
+        <ul className="text-sm leading-relaxed text-gray-600 dark:text-gray-400 space-y-2 list-disc list-inside">
+          <li><strong>한자·일본어 등 다른 문자</strong>는 한글이나 영어로 인식되지 않아 시간 계산에서 빠집니다.</li>
+          <li><strong>숫자가 많은 글</strong>(통계, 연도, 금액 등)은 소리 내어 읽으면 시간이 더 걸리지만 계산에는 반영되지 않습니다.</li>
+          <li><strong>슬라이드 모드</strong>는 모든 장에 같은 시간을 배정하는 단순 계산입니다. 표지나 목차처럼 짧게 넘기는 장이 있다면 평균값으로 조정해 입력하세요.</li>
+          <li><strong>권장 슬라이드 수</strong>는 1장당 1분을 가정한 값이라, 이미지 위주 발표와 설명 위주 발표는 실제 장수가 크게 다를 수 있습니다.</li>
+          <li>가장 정확한 방법은 계산값으로 원고 분량을 맞춘 뒤 <strong>실제로 소리 내어 한 번 리허설</strong>하며 시간을 재 보는 것입니다.</li>
+        </ul>
+      </div>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -460,7 +513,6 @@ function SeoContent() {
           { question: '발표 시간은 어떻게 계산되나요?', answer: '발표 시간은 읽기 속도와 별개의 발표 전용 속도(분당 200~470자)로 계산됩니다. 실제 발표에서는 강조, 쉼, 청중 반응 등으로 읽기보다 상당히 느려지기 때문입니다.' },
           { question: '슬라이드당 적정 시간은 얼마인가요?', answer: '일반적으로 슬라이드당 1~2분이 권장됩니다. 내용이 많은 슬라이드는 2~3분, 제목이나 전환 슬라이드는 30초 정도가 적당합니다.' },
           { question: '10분 발표에는 원고를 몇 자 써야 하나요?', answer: '한국어 발표 속도를 분당 300자로 잡으면 약 3,000자, A4 2장 정도입니다. 질의응답이 포함된다면 배정 시간의 70~80%만 원고로 채우는 것이 안전합니다.' },
-          { question: '계산 결과와 실제 시간이 차이 나요.', answer: '글의 난이도, 읽는 목적, 표와 그림의 양에 따라 실제 시간은 달라집니다. 계산값은 절대적인 예측이 아니라 분량을 가늠하는 기준점으로 활용하세요.' },
           { question: '입력한 원고가 서버로 전송되나요?', answer: '아니요. 계산은 브라우저 안에서만 이루어지며 입력한 원고가 서버로 전송되거나 저장되지 않습니다. 미공개 발표 자료도 안심하고 확인할 수 있습니다.' },
         ]}
       />

@@ -766,14 +766,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-          💡 Usage Tips
+          🧭 How to Use Each Feature
+        </h2>
+        <div className="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">📎 Merge PDFs</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Select the <strong>Merge</strong> tab at the top.</li>
+              <li>Click the upload area and choose your PDF files. You can pick several at once, and any files you add later are appended to the end of the list.</li>
+              <li>Check the size and page count shown for each file, then use the ↑↓ buttons to set the order. Click Remove to drop a file you do not need.</li>
+              <li>Click <strong>Merge &amp; Download</strong>. The files are joined from top to bottom and saved with a name that includes the file count, such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">merged_3files.pdf</code>.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">✂️ Split a PDF (Extract Pages)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Open the <strong>Split</strong> tab and select a single PDF. The total page count appears once the file is read.</li>
+              <li>Under Split Mode, choose <strong>Extract a page range</strong> or <strong>Each page as a separate file</strong>.</li>
+              <li>For a range, type the first and last page, like <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>. For a single page, just type one number, like <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">3</code>.</li>
+              <li>Click <strong>Split</strong>. The results appear in a list where you can download each file or use Download All. Output names follow the pattern <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">filename_p2-5.pdf</code> or <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">filename_p1.pdf</code>.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">🖼️ Convert Images to PDF</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Open the <strong>Images → PDF</strong> tab and select one or more JPG or PNG images.</li>
+              <li>Use the thumbnail previews to confirm the content, and reorder with the ↑↓ buttons. The list order becomes the page order in the PDF.</li>
+              <li>Click <strong>Convert to PDF</strong> to save <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">images.pdf</code>, with one image per page.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📂 Practical Use Cases
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Merge order</strong> — use the ↑↓ buttons in the file list to reorder files before merging.</li>
-          <li><strong>Range format</strong> — for splitting, enter page ranges with a hyphen, e.g. <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>.</li>
-          <li><strong>Encrypted PDFs</strong> — password-protected PDFs are not supported. Remove the password first.</li>
-          <li><strong>Image page size</strong> — each page is sized to match the original image, so there is no quality loss.</li>
+          <li><strong>Submitting documents</strong> — when an application asks for a single file, combine separate items such as a pay stub, a bank statement, and a copy of your ID with Merge. Photos taken with your phone can be turned into a PDF first and then merged with the rest.</li>
+          <li><strong>Cleaning up scans</strong> — if you scanned a stack of unrelated documents into one long file, use range extraction to pull each document out into its own PDF.</li>
+          <li><strong>Sharing only what matters</strong> — when someone needs one chapter of a long report, extract just those pages so the recipient does not have to scroll through the whole thing.</li>
+          <li><strong>Collecting receipts</strong> — expense reports and reimbursement claims often require one file of proof. Convert receipt photos into a single PDF in the order you want.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔒 How In-Browser Processing Works
+        </h2>
+        <p className="text-sm leading-relaxed">
+          This tool uses pdf-lib, a JavaScript library, to read PDFs and build new documents. When you select a file,
+          your browser loads its contents into memory to count the pages, and the merged, split, or converted result
+          is also generated inside the browser and downloaded directly. No request sends your file contents to a
+          server along the way. The flip side is that your file list only lives on the page: refreshing or closing
+          the tab clears it, so download each result as soon as it is ready.
+        </p>
         <div className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 p-4 text-sm">
           <p className="font-semibold text-emerald-900 dark:text-emerald-200 mb-1">🔒 Privacy note</p>
           <p className="text-emerald-800 dark:text-emerald-300">
@@ -781,6 +828,34 @@ function SeoContent() {
             Safe to use even with sensitive contracts or personal documents.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Encrypted PDFs</strong> — password-protected PDFs are not supported. Remove the password in a PDF viewer first.</li>
+          <li><strong>Damaged files</strong> — a file that cannot be read shows an error in the list. When merging, it is skipped and only the valid files are combined.</li>
+          <li><strong>Very large documents</strong> — everything runs in your device&apos;s memory rather than on a server, so very large files or documents with a huge number of pages may be slow or cause the browser to stop responding, especially on phones with limited memory.</li>
+          <li><strong>One range at a time</strong> — range extraction accepts a single continuous range. Comma-separated lists such as 1,3,5 are not supported; run the split again for each range you need.</li>
+          <li><strong>Image formats</strong> — only JPG and PNG can be converted. Convert HEIC, WebP, or other formats to JPG or PNG first.</li>
+          <li><strong>No editing features</strong> — the tool does not rotate pages, compress file size, edit text, or add watermarks.</li>
+          <li><strong>Document-level extras</strong> — because pages are copied into a new document, document-level information such as bookmarks (the outline) may not carry over to the output.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💡 Usage Tips
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Merge order</strong> — use the ↑↓ buttons in the file list to reorder files before merging.</li>
+          <li><strong>Range format</strong> — for splitting, enter page ranges with a hyphen, e.g. <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>.</li>
+          <li><strong>Removing or reordering pages</strong> — split the PDF into one file per page, then merge back only the pages you want in the order you want. This gives you a copy with pages removed or rearranged.</li>
+          <li><strong>Image page size</strong> — each page is sized to match the original image, so there is no quality loss. High-resolution photos produce large pages, so choose a fit-to-page option in your print settings when printing.</li>
+          <li><strong>Download All</strong> — files are downloaded one after another, so your browser may ask whether to allow multiple downloads. Allow it to receive every file.</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -791,12 +866,20 @@ function SeoContent() {
             answer: 'No. All merge, split, and conversion operations happen entirely in your browser — files are never uploaded to or stored on a server.',
           },
           {
-            question: 'Can I merge or split encrypted PDFs?',
-            answer: 'No, password-protected PDFs are not supported. Please remove the password using a PDF viewer or another tool first, then try again.',
+            question: 'Is there a limit on how many files I can merge?',
+            answer: 'You need at least two, and there is no fixed maximum. Because every file is processed in your device memory, more and larger files simply take longer.',
           },
           {
-            question: 'What image formats are supported for Images → PDF?',
-            answer: 'JPG (JPEG) and PNG are supported. Each uploaded image becomes a page sized to its original dimensions.',
+            question: 'Does splitting change my original PDF?',
+            answer: 'No. The original file is left untouched. The tool only creates new PDF files containing the pages you selected.',
+          },
+          {
+            question: 'Will merging or splitting reduce quality?',
+            answer: 'No. Page content is copied as-is without recompression, so text and images look the same as in the original, and text that was selectable stays selectable.',
+          },
+          {
+            question: 'Can I use it on my phone?',
+            answer: 'Yes, it works in modern mobile browsers. Pick PDFs or photos from your device in the file picker, and the results are saved to your browser download location.',
           },
         ]}
       />

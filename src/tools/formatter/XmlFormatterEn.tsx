@@ -57,6 +57,73 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🪜 How to Use It
+        </h2>
+        <ol className="list-decimal pl-5 space-y-1 text-sm leading-relaxed">
+          <li>Paste your XML into the <strong>XML Input</strong> box on the left. It can be a single compressed line or an already-indented document.</li>
+          <li>Set the <strong>Indent</strong> value (1 to 8 spaces). Two spaces is a common choice; four spaces is easier to scan for deeply nested files.</li>
+          <li>Click <strong>Format</strong>. The input is parsed first, and if it is not well-formed you will see an &quot;Invalid XML.&quot; message instead of a result.</li>
+          <li>Or click <strong>Minify</strong> to collapse whitespace between tags into a compact single line.</li>
+          <li>Use the copy button above the <strong>Result</strong> panel to grab the output, or <strong>Clear</strong> to reset both panels.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Before and After Example
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A typical API response arrives as one long line. Formatting with 2-space indentation puts every element on its own line,
+          with child elements indented one level deeper than their parent. Note that text content is also placed on its own line.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Input</p>
+            <pre className="p-3 rounded bg-gray-50 dark:bg-gray-800/50 text-xs font-mono overflow-x-auto text-gray-800 dark:text-gray-200">{`<order id="7"><item><sku>A1</sku></item></order>`}</pre>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Formatted (2 spaces)</p>
+            <pre className="p-3 rounded bg-gray-50 dark:bg-gray-800/50 text-xs font-mono overflow-x-auto text-gray-800 dark:text-gray-200">{`<order id="7">
+  <item>
+    <sku>
+      A1
+    </sku>
+  </item>
+</order>`}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How Formatting Works
+        </h2>
+        <p className="text-sm leading-relaxed">
+          When you click Format, the tool first hands your input to the browser&apos;s built-in XML parser. If the parser reports an error,
+          such as an unclosed tag, mismatched case, or an unescaped ampersand, formatting stops. If the document parses cleanly, the
+          tool removes whitespace between tags, splits the text into individual tags and text pieces, and writes each one on a new line.
+          An opening tag increases the indent level, a closing tag decreases it, and self-closing tags like{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<br/>'}</code> keep the current level.
+          The XML declaration line is kept at the top without indentation. Everything runs locally in your browser, so the XML you paste
+          is not uploaded anywhere.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💼 Practical Use Cases
+        </h2>
+        <ul className="list-disc pl-5 space-y-1 text-sm leading-relaxed">
+          <li><strong>Reading SOAP envelopes:</strong> nested Header and Body elements become easy to follow once indented.</li>
+          <li><strong>Reviewing build files:</strong> quickly check dependency blocks in a Maven pom.xml or Android manifest.</li>
+          <li><strong>Inspecting feeds:</strong> see the structure of RSS items or Atom entries, including titles, links, and dates.</li>
+          <li><strong>Checking syntax before deploy:</strong> a failed Format tells you the file is not well-formed before it breaks a config loader.</li>
+          <li><strong>Shrinking payloads:</strong> minify XML before embedding it in a test fixture, a log line, or a string constant.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 XML vs JSON Comparison
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -86,6 +153,19 @@ function SeoContent() {
         </p>
       </div>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🚧 Limitations to Keep in Mind
+        </h2>
+        <ul className="list-disc pl-5 space-y-1 text-sm leading-relaxed">
+          <li>The error message only says the XML is invalid; it does not point to the exact line or column of the problem.</li>
+          <li>Comments, CDATA sections, and DOCTYPE lines are indented like opening tags, so lines after them may appear one level too deep.</li>
+          <li>Minify does not validate the input, and it collapses repeated whitespace everywhere, including inside text content and attribute values.</li>
+          <li>Text between tags is moved onto its own line when formatting, which is fine for reading but changes whitespace in mixed-content documents.</li>
+          <li>Schema validation against a DTD or XSD is not performed.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -100,6 +180,14 @@ function SeoContent() {
           {
             question: 'When should I use CDATA sections?',
             answer: 'Use <![CDATA[ ... ]]> when including HTML or special characters (<, >, &) as text without escaping them.',
+          },
+          {
+            question: 'Does formatting change the meaning of my XML?',
+            answer: 'Element names, attributes, and their order stay the same. Only whitespace and line breaks change. Because text values gain surrounding line breaks and spaces, use the formatted output for reading and keep the original if exact text values matter.',
+          },
+          {
+            question: 'Why does Minify work on XML that Format rejects?',
+            answer: 'Minify only strips whitespace and does not parse the document. Run Format first if you want to confirm the XML is well-formed.',
           },
         ]}
       />

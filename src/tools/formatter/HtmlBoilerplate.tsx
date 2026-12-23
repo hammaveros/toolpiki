@@ -330,6 +330,92 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>기본 설정</strong>에서 페이지 제목과 설명을 입력합니다. 입력값은 {'<title>'}과 description 메타태그에 바로 반영됩니다.</li>
+          <li><strong>언어</strong>(한국어·영어·일본어·중국어)와 <strong>문자셋</strong>(UTF-8·EUC-KR)을 고릅니다. 언어는 {'<html lang="...">'} 속성으로 들어갑니다.</li>
+          <li><strong>옵션</strong>에서 Viewport, Favicon, Open Graph, Twitter Card, Google Analytics 중 필요한 항목만 체크합니다.</li>
+          <li><strong>라이브러리</strong>에서 CSS(Tailwind·Bootstrap 5·CSS Reset)와 JavaScript(jQuery·Alpine.js)를 선택합니다.</li>
+          <li>오른쪽 <strong>생성된 HTML</strong> 영역에서 결과를 확인하고 복사 버튼으로 가져가 index.html 등으로 저장하면 됩니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          설정을 바꿀 때마다 결과가 실시간으로 다시 만들어지므로, 옵션을 하나씩 켜고 끄면서 어떤 태그가 추가되는지 비교해 보면 각 태그의 역할을 익히는 데도 도움이 됩니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 생성되는 코드 구조 이해하기
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          생성 결과는 크게 {'<head>'}와 {'<body>'} 두 영역으로 나뉩니다. {'<head>'}에는 브라우저와 검색 엔진, SNS가 읽는 정보가 들어가고, {'<body>'}에는 화면에 보이는 내용과 스크립트가 들어갑니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">태그</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">역할</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<!DOCTYPE html>'}</td>
+                <td className="px-3 py-2">브라우저가 표준 모드로 렌더링하도록 알림. 빠지면 호환(쿼크) 모드로 동작할 수 있음</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<meta charset>'}</td>
+                <td className="px-3 py-2">문서 인코딩 지정. 한글 깨짐을 막으려면 {'<head>'} 앞쪽에 두는 것이 원칙</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<meta name="viewport">'}</td>
+                <td className="px-3 py-2">모바일에서 화면 폭에 맞춰 표시. 없으면 데스크톱 폭으로 축소되어 보임</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">{'<link rel="icon">'}</td>
+                <td className="px-3 py-2">브라우저 탭 아이콘(favicon.ico)과 iOS 홈 화면 아이콘(apple-touch-icon.png) 경로</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono text-xs">og:* / twitter:*</td>
+                <td className="px-3 py-2">링크 공유 시 표시되는 제목·설명·이미지 카드 정보</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono text-xs">{'<script>'}</td>
+                <td className="px-3 py-2">jQuery·Alpine.js·Bootstrap JS·Analytics는 {'<body>'} 하단에 배치되어 화면 표시를 막지 않음</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 이런 상황에 쓰기 좋아요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>빠른 프로토타입</strong> — Tailwind나 Bootstrap CDN을 붙인 HTML 한 장으로 아이디어를 바로 화면에 띄워볼 때</li>
+          <li><strong>랜딩 페이지·이벤트 페이지</strong> — Open Graph와 Twitter Card를 켜서 공유용 메타태그를 한 번에 준비할 때</li>
+          <li><strong>HTML 학습</strong> — 옵션을 켜고 끄며 표준 문서 구조와 메타태그의 의미를 직접 확인할 때</li>
+          <li><strong>레거시 환경 대응</strong> — EUC-KR 인코딩을 쓰는 기존 시스템에 맞춰 페이지를 만들어야 할 때</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 복사 후 꼭 확인할 것
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>og:url, og:image, twitter:image에는 <strong>example.com 예시 주소</strong>가 들어 있으므로 실제 도메인과 이미지 경로로 바꿔야 합니다.</li>
+          <li>Google Analytics의 <strong>G-XXXXXXXXXX</strong>는 자리표시자입니다. 본인 측정 ID로 교체하지 않으면 데이터가 수집되지 않습니다.</li>
+          <li>Favicon 링크는 사이트 루트의 /favicon.ico, /apple-touch-icon.png를 가정하므로 해당 파일을 직접 준비해야 합니다.</li>
+          <li>제목·설명에 큰따옴표(&quot;)를 넣으면 속성 값이 중간에 끊길 수 있습니다. 필요하면 &amp;quot;로 바꿔 주세요.</li>
+          <li>EUC-KR은 기존 시스템 호환용입니다. 새 프로젝트라면 웹 표준 권장값인 UTF-8을 쓰는 편이 안전합니다.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
         <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 실무 팁</p>
         <p className="text-blue-800 dark:text-blue-300">
@@ -352,6 +438,14 @@ function SeoContent() {
           {
             question: 'Google Analytics 코드는 어디에 넣어야 하나요?',
             answer: '보통 </body> 직전에 넣지만, Google은 <head> 내부 삽입을 권장합니다. 이 도구는 body 하단에 생성하며, 필요시 위치를 수동 조정하세요.',
+          },
+          {
+            question: 'Bootstrap을 선택하면 JS 파일도 따로 추가해야 하나요?',
+            answer: '아니요. Bootstrap 5를 고르면 CSS 링크와 함께 bootstrap.bundle.min.js가 body 하단에 자동으로 들어갑니다. 번들 버전이라 드롭다운·툴팁에 필요한 Popper도 포함되어 있습니다.',
+          },
+          {
+            question: 'lang 속성은 왜 지정해야 하나요?',
+            answer: '스크린 리더가 올바른 발음 규칙으로 읽고, 브라우저 번역 기능과 검색 엔진이 페이지 언어를 판단하는 데 참고합니다. 접근성 측면에서도 지정하는 것이 권장됩니다.',
           },
         ]}
       />

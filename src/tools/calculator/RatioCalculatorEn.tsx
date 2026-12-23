@@ -342,6 +342,31 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Pick one of the three modes at the top. Every result updates as you type, so there is no calculate button to press.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            <strong>Ratio Calc</strong>: Enter the original width and height to see the simplified whole-number ratio (for example 16 : 9) and the decimal ratio (width ÷ height, four decimal places).
+            In the &quot;Calculate same ratio&quot; row, type <strong>only one</strong> value, width or height, and the other is filled in automatically to two decimal places.
+          </li>
+          <li>
+            <strong>Common Ratios buttons</strong>: The 1:1, 4:3, 3:2, 16:9, 16:10, 21:9, 9:16 and 2:3 buttons fill the original size with the shorter side set to 1000.
+            For instance, 16:10 becomes 1600×1000 and simplifies to 8 : 5, while 16:9 is rounded to 1778×1000, so the whole-number ratio may read 889 : 500. In that case, rely on the decimal ratio of 1.7780.
+          </li>
+          <li>
+            <strong>Screen Ratio</strong>: Enter a resolution to get the simplified ratio, the aspect ratio (two decimal places), the diagonal in pixels, and the megapixel count.
+          </li>
+          <li>
+            <strong>Golden Ratio</strong>: Enter a base value to get the larger value (multiplied by φ) and the smaller value (divided by φ), both to four decimal places.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Common Screen/Image Ratios
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -362,6 +387,94 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 How a Ratio Is Simplified
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Divide both width and height by their <strong>greatest common divisor (GCD)</strong> to get the simplest whole-number ratio.
+          For 1920×1080 the GCD is 120, so 1920 ÷ 120 : 1080 ÷ 120 = <strong>16:9</strong>. The same method turns 1024×768 (GCD 256) into 4:3.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Marketing names do not always match the math. A 2560×1080 &quot;21:9&quot; ultrawide actually simplifies to 64:27, and a 3440×1440 panel simplifies to 43:18.
+          Both are close to 21:9 (2.33) but not identical, which is why the decimal ratio is often the more useful number to compare.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ✏️ Resizing Formula with Worked Examples
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          To resize while keeping proportions, scale the missing side by the original ratio. The &quot;Calculate same ratio&quot; row uses exactly this formula.
+        </p>
+        <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm font-mono space-y-1 text-gray-800 dark:text-gray-200">
+          <p>new height = new width × (original height ÷ original width)</p>
+          <p>new width = new height × (original width ÷ original height)</p>
+        </div>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside mt-3">
+          <li><strong>Downscaling video</strong>: 1920×1080 resized to a width of 1280 gives 1280 × 1080 ÷ 1920 = <strong>720</strong>, so the output is 1280×720.</li>
+          <li><strong>Enlarging a portrait post</strong>: 1080×1350 (4:5) resized to a width of 1440 gives 1440 × 1350 ÷ 1080 = <strong>1800</strong>, so the output is 1440×1800.</li>
+          <li><strong>Resizing a photo</strong>: a 6000×4000 (3:2) image set to a height of 1200 gives 1200 × 6000 ÷ 4000 = <strong>1800</strong>, so the output is 1800×1200.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          If the result has decimals, round it to the nearest whole pixel, since image dimensions must be integers. A one-pixel difference from rounding is practically invisible.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖥️ Reading the Screen Ratio Results
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The diagonal is a <strong>pixel count</strong> calculated with the Pythagorean theorem, √(width² + height²), and megapixels are width × height ÷ 1,000,000.
+          Divide the diagonal pixel count by the physical screen size in inches to get pixel density (PPI).
+          For example, a 27-inch 2560×1440 monitor works out to 2937 ÷ 27 ≈ 108.8 PPI.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Resolution</th>
+                <th className="text-left py-2 px-2">Ratio</th>
+                <th className="text-left py-2 px-2">Aspect</th>
+                <th className="text-left py-2 px-2">Diagonal (px)</th>
+                <th className="text-left py-2 px-2">Megapixels</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1280×720</td><td>16:9</td><td>1.78</td><td>1469</td><td>0.92 MP</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1366×768</td><td>683:384</td><td>1.78</td><td>1567</td><td>1.05 MP</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1920×1080</td><td>16:9</td><td>1.78</td><td>2203</td><td>2.07 MP</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">2560×1440</td><td>16:9</td><td>1.78</td><td>2937</td><td>3.69 MP</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">3440×1440</td><td>43:18</td><td>2.39</td><td>3729</td><td>4.95 MP</td></tr>
+              <tr><td className="py-1.5 px-2">3840×2160</td><td>16:9</td><td>1.78</td><td>4406</td><td>8.29 MP</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The common laptop resolution 1366×768 is sold as 16:9, but it reduces exactly to 683:384. Its aspect value of 1.78 shows it is effectively the same as 16:9 (1.7778).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ✨ Golden Ratio (φ) Examples
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The golden ratio φ equals (1 + √5) ÷ 2, approximately 1.618034. It is the proportion where the ratio of the longer part to the shorter part equals the ratio of the whole to the longer part,
+          which is why 1 ÷ φ = φ − 1 ≈ 0.618034.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>Base value 100 gives a larger value of 161.8034 and a smaller value of 61.8034</li>
+          <li>Splitting a 1000px page by the golden ratio gives a main column of about 618px and a sidebar of about 382px</li>
+          <li>For type scales, a 26px heading pairs with body text of about 26 ÷ φ ≈ 16px</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Treat the golden ratio as a starting point rather than a strict rule. Real layouts are usually adjusted for readability and the amount of content.
+        </p>
       </section>
 
       <section>
@@ -390,6 +503,14 @@ function SeoContent() {
           {
             question: 'What happens if the aspect ratio does not match?',
             answer: 'The image will appear stretched or squashed. Common solutions are cropping the image or adding letterboxing (black bars) to maintain the correct proportions.',
+          },
+          {
+            question: 'My photo got cropped after uploading. Why?',
+            answer: 'The platform expected a different ratio and cropped it automatically. Prepare feed posts at 1:1 or 4:5 and Shorts or Reels at 9:16 before uploading so your composition stays intact.',
+          },
+          {
+            question: 'Can I enter decimal values?',
+            answer: 'Yes. Decimals work for the decimal ratio, resizing and golden ratio results. The simplified whole-number ratio rounds width and height to integers first, so use the decimal ratio when your inputs are fractional.',
           },
         ]}
       />

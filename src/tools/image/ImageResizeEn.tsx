@@ -236,6 +236,77 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Upload an image</strong> — pick a JPG, PNG, GIF, or WebP file. The original dimensions (width × height in px) are shown right away.</li>
+          <li><strong>Enter a size</strong> — type a pixel value into Width or Height. With &quot;Keep aspect ratio&quot; checked, the other side is calculated automatically from the original proportions.</li>
+          <li><strong>Use a preset</strong> — the 50%, 75%, 150%, and 200% buttons scale from the original size. The HD, Full HD, Instagram, and Twitter buttons fill in fixed dimensions and switch aspect ratio lock off.</li>
+          <li><strong>Click Resize</strong> — the original and the result appear side by side so you can compare them.</li>
+          <li><strong>Download</strong> — the result is saved as a PNG named <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">resized_WIDTHxHEIGHT.png</code>.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Turning aspect ratio lock off lets you set width and height independently, but if the new proportions differ from
+          the original, the picture will look stretched or squeezed. For example, applying the 1280×720 (16:9) preset to a
+          4:3 photo makes it look slightly wider than it should. If you need a 16:9 image without distortion, crop it to
+          16:9 first and then resize.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ Common Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Blogs and online stores</strong> — shrink phone photos (often around 4000px wide) to fit your content column so pages load faster.</li>
+          <li><strong>Upload limits</strong> — meet requirements such as &quot;max 800px wide&quot; on forms, forums, or marketplaces.</li>
+          <li><strong>Consistent thumbnails</strong> — enter the same numbers for each product photo so grid layouts line up neatly.</li>
+          <li><strong>Slides and documents</strong> — reduce images before inserting them so presentations and reports stay lightweight.</li>
+          <li><strong>Social posts</strong> — use the Instagram (1080×1080) or Twitter (1200×675) presets to match platform specs quickly.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 Dimensions vs. File Size
+        </h2>
+        <p className="text-sm leading-relaxed">
+          File size grows roughly with the total pixel count (width × height). Halving both width and height leaves
+          one quarter of the pixels, so the file typically ends up around a quarter of its former size. Going from
+          4000×3000 (12 megapixels) to 1920×1440 (about 2.8 megapixels) removes more than three quarters of the pixel
+          data. The exact result depends on image content: flat areas like sky or plain backgrounds compress very well,
+          while detailed scenes such as foliage or crowds stay larger.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Resize vs. Crop vs. Compress
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Method</th>
+                <th className="text-left py-2 px-2">What changes</th>
+                <th className="text-left py-2 px-2">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Resize</td><td>Pixel count; the whole frame is kept</td><td>Fitting a target size</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Crop</td><td>Framing; unwanted edges are removed</td><td>Changing aspect ratio cleanly</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Compress</td><td>Encoding quality; dimensions stay the same</td><td>Cutting file size further</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          When you need a much smaller file, resize first and compress afterwards. Compressing first and then resizing
+          means you are scaling an image that has already lost detail.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 Recommended Image Sizes by Platform
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -266,7 +337,7 @@ function SeoContent() {
           <li><strong>Keep aspect ratio</strong> — prevents image distortion</li>
           <li><strong>Avoid upscaling</strong> — enlarging beyond original <strong>reduces quality</strong></li>
           <li><strong>File size savings</strong> — <strong>50% smaller dimensions</strong> = <strong>~75% smaller file</strong></li>
-          <li><strong>Batch processing</strong> — format multiple images to the same specs</li>
+          <li><strong>Consistent specs</strong> — to match several images, enter the same values and process them one at a time</li>
         </ul>
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Recommended sizes</p>
@@ -276,6 +347,34 @@ function SeoContent() {
             YouTube thumbnail: <code className="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-xs font-mono">1280×720</code>.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How Resizing Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The tool draws your image onto an HTML Canvas at the width and height you choose, then exports the result as
+          a PNG. Because the new pixels no longer line up one-to-one with the original ones, the browser estimates each
+          new pixel by blending nearby source pixels. This step is called <strong>interpolation</strong>.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Downscaling</strong> merges several pixels into one, so information is reduced but visible degradation is usually small.</li>
+          <li><strong>Upscaling</strong> fills in missing pixels by estimation. No new detail is created, so edges look softer.</li>
+          <li><strong>Browser differences</strong> — the exact interpolation method and sharpness can vary slightly between browsers.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Output is always PNG</strong> — even a JPG source is saved as PNG. PNG is lossless, so a resized photo can end up larger than the original JPG. If file size matters, run the result through a compression or format conversion tool afterwards.</li>
+          <li><strong>Animated GIFs</strong> — a canvas holds a single frame, so only the first frame is saved as a still image.</li>
+          <li><strong>Pixel art</strong> — smoothing is applied during scaling, so crisp pixel edges may blur when enlarged.</li>
+          <li><strong>Very large dimensions</strong> — extreme values can run into device memory or browser canvas size limits, making processing slow or causing it to fail.</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -292,6 +391,14 @@ function SeoContent() {
           {
             question: 'Are images uploaded to a server?',
             answer: 'No, all processing uses the browser Canvas API locally. Your image data never leaves your device, ensuring complete privacy.',
+          },
+          {
+            question: 'Is EXIF data (camera, location) kept after resizing?',
+            answer: 'No. Because the image is redrawn on a canvas, metadata such as camera model and GPS location is not included in the downloaded file. This also makes the tool handy for stripping personal details before sharing a photo.',
+          },
+          {
+            question: 'Does a transparent PNG stay transparent?',
+            answer: 'Yes. The result is saved as PNG, which supports transparency, so transparent areas are preserved. If you later convert it to JPEG elsewhere, those areas will be filled with a solid color.',
           },
         ]}
       />

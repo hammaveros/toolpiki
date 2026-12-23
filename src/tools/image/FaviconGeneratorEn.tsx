@@ -209,6 +209,37 @@ function SeoContent() {
           Upload once and auto-generate icons for <strong>browser tabs, bookmarks, iOS/Android home screens, and PWA splash screens</strong>.
           Download icons individually or all at once, with ready-to-use <strong>HTML code</strong> included.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          The word favicon is short for &quot;favorite icon&quot;. It originally meant the tiny image shown next to a page in a
+          bookmarks list, but today it appears in browser tabs, history, bookmarks, mobile home screen shortcuts, and next to
+          your site name in search results. When someone has a dozen tabs open, the favicon is often the only thing that tells
+          them which tab is yours, so a clear icon is a small detail that has a real effect on recognition.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Upload an image</strong> — pick your logo or symbol. A square image of 512x512 or larger gives the cleanest result.</li>
+          <li><strong>Click Generate Favicons</strong> — eight PNG files are created at once: 16, 32, 48, 64, 128, 180, 192, and 512 pixels.</li>
+          <li><strong>Check the previews</strong> — look closely at 16x16 and 32x32 to make sure the design is still readable.</li>
+          <li><strong>Download</strong> — click any size card to save that single file, or use Download All to save all eight one after another. Some browsers will ask you to allow multiple downloads.</li>
+          <li><strong>Copy the HTML</strong> — press Copy Code and paste the link tags into the head section of your pages.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ✂️ What Happens to Non-Square Images?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Every favicon size is square. If you upload a wide or tall image, the tool keeps the original aspect ratio, scales the
+          image until the shorter side fills the square, and then <strong>crops from the center</strong>. This means a wide wordmark
+          logo will lose the letters on its left and right edges. If you want the whole logo visible, add padding in an image editor
+          to make it square before uploading. Transparent PNG sources keep their transparency, and every output is saved as PNG.
+        </p>
       </section>
 
       <section>
@@ -233,6 +264,49 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The tool also outputs 48x48, 64x64, and 128x128. These are handy for Windows shortcuts, browser extension listings,
+          and search results: Google requires a square favicon and recommends one larger than 48x48 pixels.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 Adding Favicons to Your HTML
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Upload the files to your site, then add link tags inside{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<head>'}</code>.
+          The browser picks the size that best fits each context, so listing several sizes is normal.
+        </p>
+        <pre className="p-3 rounded bg-gray-900 text-gray-100 text-xs font-mono overflow-x-auto">
+{`<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">`}
+        </pre>
+        <p className="text-sm leading-relaxed mt-3">
+          The downloaded files are named with their size, such as{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">favicon-192x192.png</code>.
+          If you rename them, update each href to match. To make a site installable as a PWA, you also need a web app manifest
+          that lists the 192x192 and 512x512 icons; this tool does not create the manifest file itself.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔁 When the Old Favicon Will Not Go Away
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Browsers cache favicons aggressively. If you replaced the file but still see the old icon, it is usually a cache issue
+          rather than a code issue. Try these steps in order:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Hard refresh</strong> — <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Ctrl+Shift+R</code> (or <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Cmd+Shift+R</code> on Mac).</li>
+          <li><strong>Open the icon URL directly</strong> — confirm the new file is actually deployed.</li>
+          <li><strong>Add a version query</strong> — for example <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">favicon-32x32.png?v=2</code> so the browser treats it as a new file.</li>
+          <li><strong>Use a private window</strong> — it starts with an empty cache.</li>
+          <li><strong>Purge your CDN</strong> — edge servers may still hold the old file after a deploy.</li>
+        </ul>
       </section>
 
       <section>
@@ -255,6 +329,18 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>PNG output only</strong> — the tool does not create .ico, SVG, or manifest files.</li>
+          <li><strong>Small sources get blurry</strong> — generating 512x512 from a 200px image means upscaling, which softens edges.</li>
+          <li><strong>iOS home screen icons</strong> — iOS may fill transparent areas of an apple-touch-icon with a solid color, so a 180x180 image with its own background is the safer choice.</li>
+          <li><strong>Android maskable icons</strong> — some launchers crop icons into circles or other shapes. No extra safe-zone padding is added here, so give edge-to-edge logos some margin first.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -269,6 +355,14 @@ function SeoContent() {
           {
             question: 'Do I still need an ICO file?',
             answer: 'Modern browsers support PNG favicons well. ICO files are only needed for legacy IE compatibility.',
+          },
+          {
+            question: 'My icon is hard to see in dark mode. What can I do?',
+            answer: 'A dark logo on a transparent background disappears on dark browser tabs. Add a solid brand-colored background or a light outline so the icon stays visible in both light and dark themes.',
+          },
+          {
+            question: 'Is my image uploaded to a server?',
+            answer: 'No. Resizing is done with the Canvas API in your browser, and the image never leaves your device, so unreleased logos are safe to use.',
           },
         ]}
       />

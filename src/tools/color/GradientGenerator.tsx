@@ -262,6 +262,70 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법 (단계별)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>유형 선택</strong>: 상단에서 선형·원형·원뿔형 중 하나를 고릅니다. 선택 즉시 위쪽 미리보기 영역이 바뀝니다.</li>
+          <li><strong>각도 지정</strong>: 선형과 원뿔형에서는 0°부터 315°까지 45° 간격의 각도 버튼이 나타납니다. 원형은 중심에서 퍼지는 구조라 각도 옵션이 표시되지 않습니다.</li>
+          <li><strong>색상 편집</strong>: 각 색상 행에서 컬러 피커를 누르거나 HEX 코드(예: #3b82f6)를 직접 입력하고, 오른쪽 숫자 칸에 0~100 사이 위치(%)를 적습니다.</li>
+          <li><strong>색상 추가·삭제</strong>: &quot;+ 색상 추가&quot;를 누르면 마지막 색 위치에서 20% 뒤(최대 100%)에 새 색이 생깁니다. 색이 3개 이상일 때만 ✕ 버튼으로 지울 수 있어 최소 2색은 항상 유지됩니다.</li>
+          <li><strong>프리셋·랜덤 활용</strong>: 일출, 바다, 보라, 숲, 밤하늘 프리셋을 누르면 색 구성만 바뀌고 유형과 각도는 그대로 유지됩니다. 랜덤 버튼은 무작위 두 색과 무작위 각도를 한 번에 만들어 줍니다.</li>
+          <li><strong>코드 복사</strong>: 하단 CSS 코드 영역의 복사 버튼을 누르면 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">background: ...;</code> 형태의 한 줄이 클립보드에 담깁니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 CSS 각도는 어느 방향일까?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          linear-gradient의 각도는 색이 <strong>흘러가는 방향</strong>을 뜻합니다. 0°는 위쪽을 향하고, 숫자가 커질수록 시계 방향으로 돕니다.
+          그래서 0°는 첫 번째 색이 아래에서 시작해 위로 올라가고, 90°는 왼쪽에서 오른쪽으로 흐릅니다.
+          원뿔형에서는 같은 숫자가 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">from 90deg</code>처럼 회전이 시작되는 지점을 정합니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">각도</th>
+                <th className="text-left py-2 px-2">선형 그라데이션 흐름</th>
+                <th className="text-left py-2 px-2">같은 의미의 키워드</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">0°</td><td>아래 → 위</td><td className="font-mono">to top</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">90°</td><td>왼쪽 → 오른쪽</td><td className="font-mono">to right</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">135°</td><td>좌상단 → 우하단 대각선</td><td>정사각형일 때 to bottom right와 동일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">180°</td><td>위 → 아래 (CSS 기본값)</td><td className="font-mono">to bottom</td></tr>
+              <tr><td className="py-2 px-2 font-medium">270°</td><td>오른쪽 → 왼쪽</td><td className="font-mono">to left</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          참고로 45°·135° 같은 각도는 요소 비율과 상관없이 고정된 기울기를 유지하지만, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">to bottom right</code> 같은 키워드는 요소의 모서리를 향하도록 각도가 자동 계산됩니다. 가로로 긴 배너에서 둘의 모양이 다르게 보이는 이유입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 생성되는 CSS 코드 읽는 법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 색상 스톱을 위치(%) 순서대로 자동 정렬한 뒤 코드를 만듭니다. 입력 순서가 뒤섞여 있어도 결과 코드는 0%에서 100% 방향으로 정리되어 나옵니다.
+          유형별로 만들어지는 코드 형태는 다음과 같습니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>선형</strong>: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%)</code> — 첫 값이 방향, 그 뒤가 색과 위치입니다.</li>
+          <li><strong>원형</strong>: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">radial-gradient(circle, ...)</code> — 요소 중앙에서 시작하는 정원 형태이며, 크기는 CSS 기본값(가장 먼 모서리까지)이 적용됩니다.</li>
+          <li><strong>원뿔형</strong>: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">conic-gradient(from 90deg, ...)</code> — 중심을 기준으로 지정한 각도에서 출발해 시계 방향으로 한 바퀴 돕니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          두 스톱 사이 거리가 짧을수록 색이 급하게 바뀌고, 길수록 부드럽게 섞입니다. 예를 들어 0%와 100% 대신 40%와 60%에 두 색을 두면 가운데 20% 구간에서만 전환이 일어나 경계가 또렷한 배경이 됩니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 그라데이션 디자인 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -287,6 +351,32 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖼️ 실제 활용 사례
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>랜딩 페이지 히어로 영역</strong>: 선형 135°에 같은 계열 두 색을 넣으면 이미지 없이도 배경을 채울 수 있어 페이지 용량을 줄이는 데 도움이 됩니다.</li>
+          <li><strong>이미지 위 글자 가독성 확보</strong>: 사진 위에 투명→검정 방향의 선형 그라데이션을 한 겹 깔면 하단 캡션이 잘 읽힙니다. 이때 background에 그라데이션과 이미지를 콤마로 나란히 적으면 됩니다.</li>
+          <li><strong>버튼·배지 강조</strong>: 작은 요소는 색 차이가 큰 조합보다 명도만 살짝 다른 두 색이 덜 부담스럽습니다.</li>
+          <li><strong>원형 진행 표시·파이 차트</strong>: 원뿔형에서 같은 위치에 두 색을 이어 붙이면(예: 색 A 0%~70%, 색 B 70%~100%) 진행률 70%를 표현하는 원판을 만들 수 있습니다. border-radius: 50%를 함께 주면 원 모양이 됩니다.</li>
+          <li><strong>썸네일·SNS 카드 배경</strong>: 웹이 아닌 이미지 제작 도구에서도 HEX 코드를 그대로 옮겨 같은 색 조합을 재현할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 이 도구의 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>각도 버튼은 45° 단위</strong>입니다. 랜덤 버튼을 누르면 0~359° 사이의 임의 각도가 들어가지만, 23°처럼 원하는 값을 직접 입력하는 칸은 없으므로 필요하면 복사한 코드의 deg 숫자를 직접 고쳐 쓰세요.</li>
+          <li><strong>원형은 중앙 고정 정원</strong>으로 출력됩니다. 타원(ellipse)이나 중심 위치 변경(at top left 등)이 필요하면 복사한 코드에 직접 덧붙여야 합니다.</li>
+          <li><strong>투명도 조절 UI는 없습니다.</strong> 컬러 피커는 HEX 6자리 기준이므로 반투명 색이 필요하면 출력 코드의 색을 rgba() 값으로 바꿔 주세요.</li>
+          <li><strong>가독성 확인</strong>: 그라데이션 위에 글자를 올릴 때는 가장 밝은 지점과 가장 어두운 지점 모두에서 글자가 잘 보이는지 확인해야 합니다. 한쪽 끝에서만 대비가 충분한 경우가 흔합니다.</li>
+          <li><strong>색 띠(밴딩) 현상</strong>: 넓은 영역에 비슷한 어두운 색끼리 그라데이션을 주면 모니터에 따라 계단처럼 줄무늬가 보일 수 있습니다. 색 차이를 조금 키우거나 중간 스톱을 추가하면 완화됩니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -305,6 +395,10 @@ function SeoContent() {
           {
             question: '그라데이션을 텍스트에 적용할 수 있나요?',
             answer: '가능합니다. background로 그라데이션을 깐 뒤 background-clip: text와 color: transparent를 함께 적용하면 글자 안에 그라데이션이 채워집니다. 단, 작은 폰트에서는 색 전환이 잘 보이지 않으므로 굵고 큰 헤딩에 사용하는 것이 효과적입니다.',
+          },
+          {
+            question: '복사한 코드를 Tailwind CSS에서 쓰려면 어떻게 하나요?',
+            answer: 'Tailwind의 임의 값(arbitrary value) 문법을 쓰면 됩니다. bg-[linear-gradient(90deg,#3b82f6_0%,#8b5cf6_100%)]처럼 괄호 안에 함수를 넣고, 공백은 밑줄(_)로 바꿔 적습니다. 코드가 길어지면 style 속성이나 별도 CSS 클래스로 두는 편이 관리하기 쉽습니다.',
           },
         ]}
       />

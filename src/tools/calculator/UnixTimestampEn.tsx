@@ -219,6 +219,18 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Copy the current value</strong>: The top card shows the current timestamp in seconds, refreshed every second. Use the copy button to grab it.</li>
+          <li><strong>Timestamp to date</strong>: Enter a number and press Convert. The result is shown in three formats: your local time (with weekday), ISO 8601, and UTC. Inputs longer than 10 digits are treated as milliseconds; anything shorter is treated as seconds.</li>
+          <li><strong>Quick buttons</strong>: Now, Today Start, Tomorrow, 1 Week and 1 Month fill in the matching timestamp and convert it instantly. Today Start and Tomorrow mean local midnight in your browser&apos;s timezone.</li>
+          <li><strong>Date to timestamp</strong>: Pick a date and a time (hours and minutes), then press Convert to get the value in both seconds and milliseconds.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Key Timestamp References
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -238,6 +250,105 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🌍 One Timestamp, Many Local Times
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A timestamp has no timezone of its own. It always marks an absolute moment, and a timezone is applied only when the value is displayed.
+          The same number therefore reads differently depending on where you are:
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Timestamp 1735689600 shown in</th>
+                <th className="text-left py-2 px-2">Local time</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">UTC / London (GMT)</td><td>2025-01-01 00:00</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">New York (EST, UTC-5)</td><td>2024-12-31 19:00</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2">Los Angeles (PST, UTC-8)</td><td>2024-12-31 16:00</td></tr>
+              <tr><td className="py-2 px-2">Tokyo (JST, UTC+9)</td><td>2025-01-01 09:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          Because daylight saving time shifts local offsets during the year, the safest practice is to <strong>store UTC timestamps and convert only for display</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 Handy Durations in Seconds
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          These values come up constantly when setting token lifetimes, cache TTLs and cookie expiry.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Duration</th>
+                <th className="text-left py-2 px-2">Seconds</th>
+                <th className="text-left py-2 px-2">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1 minute</td><td className="font-mono">60</td><td>Short polling interval</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1 hour</td><td className="font-mono">3,600</td><td>Access token expiry</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1 day</td><td className="font-mono">86,400</td><td>Session length, daily cache</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">1 week</td><td className="font-mono">604,800</td><td>Refresh token</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">30 days</td><td className="font-mono">2,592,000</td><td>Static asset cache</td></tr>
+              <tr><td className="py-1.5 px-2">1 year (365 days)</td><td className="font-mono">31,536,000</td><td>Long-lived cookie</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💻 Seconds or Milliseconds? It Depends on the Language
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Mixing up seconds and milliseconds is the most common timestamp bug. Treat a millisecond value as seconds and you land tens of thousands of years in the future;
+          treat seconds as milliseconds and you get a date in January 1970.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Environment</th>
+                <th className="text-left py-2 px-2">Get current time</th>
+                <th className="text-left py-2 px-2">Unit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">JavaScript</td><td className="font-mono">Date.now()</td><td>Milliseconds</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Java</td><td className="font-mono">System.currentTimeMillis()</td><td>Milliseconds</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Python</td><td className="font-mono">time.time()</td><td>Seconds (float)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Go</td><td className="font-mono">time.Now().Unix()</td><td>Seconds</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">MySQL</td><td className="font-mono">UNIX_TIMESTAMP()</td><td>Seconds</td></tr>
+              <tr><td className="py-1.5 px-2">Linux shell</td><td className="font-mono">date +%s</td><td>Seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Detection by length</strong>: The unit is chosen by digit count. Microsecond (16-digit) or nanosecond (19-digit) values would be misread as milliseconds, so divide them by 1,000 or 1,000,000 first.</li>
+          <li><strong>Date input uses your local timezone</strong>: Date-to-timestamp conversion interprets the date and time in your browser&apos;s timezone. To get the value for a specific UTC time, add your UTC offset to it (in UTC-5, for example, enter 19:00 on the previous day to get 00:00 UTC).</li>
+          <li><strong>Minute precision</strong>: The time field accepts hours and minutes only, so the seconds part of a date-to-timestamp result is always 0.</li>
+          <li><strong>1 Month means 30 days</strong>: The quick button adds exactly 2,592,000 seconds rather than one calendar month, so the day of month can drift.</li>
+          <li><strong>Values after 2038</strong>: Your browser calculates with a 64-bit range, so dates after 2038 convert correctly. Storing the same value in a 32-bit integer column or an older system can still wrap it to a negative number.</li>
+        </ul>
       </section>
 
       <section>
@@ -266,6 +377,14 @@ function SeoContent() {
           {
             question: 'Can timestamps be negative?',
             answer: 'Yes, dates before 1970 are represented as negative timestamps. Example: 1969-12-31 23:59:59 UTC is -1.',
+          },
+          {
+            question: 'Why is my converted time off by several hours?',
+            answer: 'The Local row uses your device timezone, while the ISO 8601 and UTC rows show UTC. The gap between them is your UTC offset, which may also change with daylight saving time. Check which row you are reading.',
+          },
+          {
+            question: 'Does Unix time count leap seconds?',
+            answer: 'No. Unix time assumes every day has exactly 86,400 seconds and ignores leap seconds, which keeps date arithmetic simple. The difference from atomic time rarely matters outside of scientific or high-precision timing work.',
           },
         ]}
       />

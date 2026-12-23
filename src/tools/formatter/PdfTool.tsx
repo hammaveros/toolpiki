@@ -766,14 +766,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-          💡 사용 팁
+          🧭 기능별 사용 방법
+        </h2>
+        <div className="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">📎 PDF 병합</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>상단 탭에서 <strong>병합</strong>을 선택합니다.</li>
+              <li>업로드 영역을 클릭해 PDF 파일을 고릅니다. 여러 개를 한 번에 선택할 수 있고, 나중에 더 추가해도 목록 뒤에 이어 붙습니다.</li>
+              <li>목록에서 파일별 크기와 페이지 수를 확인하고, ↑↓ 버튼으로 합칠 순서를 맞춥니다. 필요 없는 파일은 삭제 버튼으로 뺍니다.</li>
+              <li><strong>병합해서 다운로드</strong>를 누르면 위에서부터 차례대로 이어 붙인 PDF가 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">merged_3files.pdf</code>처럼 파일 개수가 들어간 이름으로 저장됩니다.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">✂️ PDF 분할 (페이지 추출)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li><strong>분할</strong> 탭에서 PDF 파일 하나를 선택하면 총 페이지 수가 표시됩니다.</li>
+              <li>분할 방식에서 <strong>페이지 범위 지정</strong> 또는 <strong>각 페이지를 개별 파일로</strong>를 고릅니다.</li>
+              <li>범위 지정이라면 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>처럼 시작과 끝 페이지를, 한 페이지만 필요하면 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">3</code>처럼 숫자 하나만 입력합니다.</li>
+              <li><strong>분할하기</strong>를 누르면 결과 파일 목록이 나타나고, 파일별로 내려받거나 전체 다운로드를 할 수 있습니다. 파일 이름은 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">원본이름_p2-5.pdf</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">원본이름_p1.pdf</code> 형태로 붙습니다.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">🖼️ 이미지를 PDF로 변환</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li><strong>이미지 → PDF</strong> 탭에서 JPG 또는 PNG 이미지를 여러 장 선택합니다.</li>
+              <li>썸네일 미리보기로 내용을 확인하면서 ↑↓ 버튼으로 순서를 정합니다. 목록 순서가 그대로 PDF의 페이지 순서가 됩니다.</li>
+              <li><strong>PDF로 변환</strong>을 누르면 이미지 한 장이 한 페이지로 들어간 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">images.pdf</code> 파일이 저장됩니다.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📂 이런 때 유용합니다
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>병합 순서</strong> — 목록의 ↑↓ 버튼으로 파일 순서를 원하는 대로 바꾼 뒤 병합하세요.</li>
-          <li><strong>범위 표기</strong> — 분할 시 페이지 범위는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>처럼 하이픈으로 입력합니다.</li>
-          <li><strong>암호화된 PDF</strong> — 암호가 걸린 PDF는 지원하지 않습니다. 먼저 암호를 해제한 뒤 이용하세요.</li>
-          <li><strong>이미지 페이지 크기</strong> — 이미지 원본 크기에 맞춰 페이지가 생성되므로, 화질 손실 없이 그대로 담깁니다.</li>
+          <li><strong>서류 제출</strong> — 재직증명서, 통장 사본, 신분증 사본처럼 따로 받은 서류를 하나의 파일로 내야 할 때 병합으로 묶을 수 있습니다. 휴대폰으로 찍은 서류 사진은 이미지 → PDF로 먼저 문서 파일로 만든 뒤 함께 병합하면 됩니다.</li>
+          <li><strong>스캔본 정리</strong> — 스캐너로 여러 문서를 한 번에 스캔해서 한 파일에 섞여 있다면, 페이지 범위 지정 분할로 문서별 파일을 따로 뽑아낼 수 있습니다.</li>
+          <li><strong>필요한 부분만 공유</strong> — 수십 페이지짜리 보고서에서 특정 장만 메일로 보내야 할 때 해당 범위만 추출하면 받는 사람도 필요한 내용만 확인할 수 있습니다.</li>
+          <li><strong>영수증·증빙 모으기</strong> — 경비 정산이나 지원금 신청처럼 여러 장의 영수증 사진을 하나의 증빙 파일로 제출할 때 편리합니다.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔒 브라우저 안에서 처리되는 방식
+        </h2>
+        <p className="text-sm leading-relaxed">
+          이 도구는 pdf-lib라는 자바스크립트 라이브러리로 PDF를 읽고 새 문서를 만듭니다. 파일을 선택하면
+          브라우저가 파일 내용을 메모리로 읽어 페이지 수를 확인하고, 병합·분할·변환 결과도 브라우저 안에서
+          생성된 뒤 곧바로 다운로드됩니다. 이 과정에서 파일 내용을 서버로 보내는 요청은 없습니다. 대신 작업
+          목록은 페이지에만 임시로 유지되므로, 새로고침하거나 탭을 닫으면 사라집니다. 필요한 결과물은 그때그때
+          내려받아 두세요.
+        </p>
         <div className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 p-4 text-sm">
           <p className="font-semibold text-emerald-900 dark:text-emerald-200 mb-1">🔒 개인정보 안내</p>
           <p className="text-emerald-800 dark:text-emerald-300">
@@ -781,6 +828,34 @@ function SeoContent() {
             민감한 계약서나 개인 문서도 안심하고 사용할 수 있습니다.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>암호화된 PDF</strong> — 암호가 걸린 PDF는 지원하지 않습니다. PDF 뷰어 등에서 암호를 먼저 해제한 뒤 이용하세요.</li>
+          <li><strong>손상된 파일</strong> — 읽을 수 없는 파일은 목록에 오류 문구가 표시되고, 병합할 때는 해당 파일을 제외한 정상 파일만 합쳐집니다.</li>
+          <li><strong>대용량 문서</strong> — 서버가 아니라 사용 중인 기기의 메모리로 처리하기 때문에, 용량이 매우 크거나 페이지가 아주 많은 파일은 느려지거나 브라우저가 응답하지 않을 수 있습니다. 메모리가 적은 스마트폰에서는 특히 그렇습니다.</li>
+          <li><strong>범위는 한 구간씩</strong> — 한 번에 하나의 연속된 범위만 추출할 수 있고, 1,3,5처럼 쉼표로 여러 페이지를 지정하는 방식은 지원하지 않습니다.</li>
+          <li><strong>이미지 형식</strong> — JPG와 PNG만 변환됩니다. HEIC, WebP 등 다른 형식은 먼저 JPG나 PNG로 바꿔 주세요.</li>
+          <li><strong>편집 기능 없음</strong> — 페이지 회전, 용량 압축, 텍스트 수정, 워터마크 추가 같은 기능은 제공하지 않습니다.</li>
+          <li><strong>문서 부가 정보</strong> — 페이지를 새 문서로 복사하는 방식이라, 원본의 책갈피(목차) 같은 문서 단위 정보는 결과물에 남지 않을 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💡 사용 팁
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>병합 순서</strong> — 목록의 ↑↓ 버튼으로 파일 순서를 원하는 대로 바꾼 뒤 병합하세요.</li>
+          <li><strong>범위 표기</strong> — 분할 시 페이지 범위는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">2-5</code>처럼 하이픈으로 입력합니다.</li>
+          <li><strong>페이지 빼기·순서 바꾸기</strong> — 각 페이지를 개별 파일로 분할한 다음, 필요한 페이지만 원하는 순서로 다시 병합하면 특정 페이지를 빼거나 순서를 바꾼 PDF를 만들 수 있습니다.</li>
+          <li><strong>이미지 페이지 크기</strong> — 이미지 원본 크기에 맞춰 페이지가 생성되므로, 화질 손실 없이 그대로 담깁니다. 다만 고해상도 사진은 페이지 크기도 크게 잡히니, 인쇄할 때는 프린터 설정에서 용지에 맞춤을 선택하는 것이 좋습니다.</li>
+          <li><strong>전체 다운로드</strong> — 여러 파일을 연달아 내려받기 때문에 브라우저가 여러 파일 다운로드를 허용할지 물을 수 있습니다. 허용해야 모든 파일이 저장됩니다.</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -791,12 +866,20 @@ function SeoContent() {
             answer: '아니요. 모든 병합·분할·변환 작업은 사용자의 브라우저 안에서만 처리되며, 파일이 서버로 전송되거나 저장되지 않습니다.',
           },
           {
-            question: '암호화된 PDF도 병합하거나 분할할 수 있나요?',
-            answer: '아니요, 암호가 걸린 PDF는 지원하지 않습니다. PDF 뷰어나 다른 도구로 암호를 먼저 해제한 뒤 이용해 주세요.',
+            question: '한 번에 병합할 수 있는 파일 개수에 제한이 있나요?',
+            answer: '최소 2개가 필요하고, 별도로 정해 둔 최대 개수는 없습니다. 다만 모든 파일을 기기 메모리에서 처리하므로 파일이 많고 클수록 시간이 더 걸립니다.',
           },
           {
-            question: '이미지 → PDF 변환에서 지원하는 이미지 형식은 무엇인가요?',
-            answer: 'JPG(JPEG)와 PNG를 지원합니다. 업로드한 각 이미지는 원본 크기 그대로 한 페이지로 들어갑니다.',
+            question: '분할하면 원본 PDF가 바뀌나요?',
+            answer: '아니요. 원본 파일은 그대로 두고, 선택한 페이지를 담은 새 PDF 파일만 만들어 다운로드합니다.',
+          },
+          {
+            question: '병합하거나 분할한 PDF의 화질이 떨어지나요?',
+            answer: '페이지 내용을 다시 압축하지 않고 그대로 복사하기 때문에 글자와 이미지 품질은 원본과 같습니다. 원본에서 선택 가능하던 텍스트도 그대로 유지됩니다.',
+          },
+          {
+            question: '스마트폰에서도 사용할 수 있나요?',
+            answer: '네, 최신 모바일 브라우저에서 동작합니다. 파일 선택 창에서 기기에 저장된 PDF나 사진을 고르면 되고, 결과물은 브라우저의 다운로드 위치에 저장됩니다.',
           },
         ]}
       />

@@ -661,6 +661,43 @@ function SeoContent() {
           그래픽 편집기 없이 <strong>플로우차트, 시퀀스, ER, 간트, 파이 차트, 마인드맵</strong> 등 9종 이상을 만들 수 있습니다.
           <strong>GitHub·Notion·GitLab</strong>에서 기본 지원하여 개발 문서·기술 블로그에서 표준처럼 쓰입니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          이 페이지는 Mermaid 코드를 입력하면 바로 옆 미리보기 창에 다이어그램을 그려 주는 온라인 에디터입니다.
+          별도 프로그램 설치나 회원가입 없이 브라우저에서 바로 작성하고, 완성된 결과를 SVG 또는 PNG 파일로 내려받을 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          텍스트로 그리는 다이어그램, 무엇이 다른가요?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          일반적인 그림 도구는 상자를 놓고 선을 직접 이어 붙이는 방식이라, 단계 하나를 끼워 넣으면 주변 도형을 전부 다시 배치해야 합니다.
+          Mermaid는 반대로 <strong>&quot;무엇이 무엇과 연결되는지&quot;만 텍스트로 적고, 배치와 선 그리기는 렌더러가 자동으로 처리</strong>합니다.
+          예를 들어 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'A --> B'}</code> 한 줄이면 A에서 B로 가는 화살표가 생기고,
+          중간에 단계를 추가해도 레이아웃이 알아서 다시 계산됩니다.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          다이어그램이 코드이기 때문에 Git으로 버전 관리를 할 수 있고, 변경 내역도 일반 코드처럼 줄 단위 diff로 확인할 수 있습니다.
+          문서와 다이어그램이 같은 저장소에 함께 있으니 &quot;그림은 옛날 버전인데 설명만 바뀐&quot; 상황을 줄이기 쉽습니다.
+          대신 도형 위치를 픽셀 단위로 직접 지정하는 방식은 아니므로, 디자인 시안처럼 배치가 중요한 그림에는 그래픽 도구가 더 맞습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          사용 방법
+        </h2>
+        <ol className="text-sm space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">템플릿 선택</strong> — 상단에서 플로우차트, 시퀀스, ER 등 원하는 종류를 누르면 예제 코드가 에디터에 채워집니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">코드 수정</strong> — 노드 이름과 연결을 내 상황에 맞게 바꿉니다. 입력을 멈추고 약 0.5초가 지나면 미리보기가 자동으로 갱신됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">테마 고르기</strong> — 기본·다크·포레스트·뉴트럴 중에서 고를 수 있으며, 사이트가 다크모드일 때 기본 테마는 어두운 테마로 자동 전환됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">확대·이동</strong> — 미리보기의 −/+ 버튼으로 10%~1000% 범위에서 확대·축소하고, Ctrl(Mac은 Cmd)+마우스 휠로도 조절할 수 있습니다. 큰 다이어그램은 Shift를 누른 채 드래그하면 화면을 옮길 수 있고, 배율 표시 버튼을 누르면 원래 크기로 돌아옵니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">내보내기·공유</strong> — SVG 또는 PNG 버튼으로 파일을 저장하고, 공유 링크 버튼으로 현재 코드가 담긴 주소를 클립보드에 복사합니다. 코드 자체는 에디터 오른쪽 위 복사 버튼으로 가져갈 수 있습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          작성 중인 코드는 브라우저에 자동 저장되므로, 같은 브라우저로 다시 방문하면 마지막으로 작업하던 코드가 그대로 불러와집니다.
+        </p>
       </section>
 
       <section>
@@ -748,6 +785,72 @@ function SeoContent() {
         </p>
       </div>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          실제 활용 사례
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">회원가입·결제 흐름 정리</strong> — 기획 단계에서 분기 조건을 플로우차트로 그려 두면 예외 케이스를 빠뜨렸는지 한눈에 확인할 수 있습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">API 연동 문서</strong> — 클라이언트, 서버, 외부 서비스 사이의 요청·응답 순서를 시퀀스 다이어그램으로 남기면 신규 팀원이 구조를 빨리 이해합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">DB 설계 리뷰</strong> — 테이블 간 1:N, N:M 관계를 ER 다이어그램으로 그려 PR 설명에 첨부하면 리뷰어가 스키마 변경을 파악하기 쉽습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">일정 공유</strong> — 간트 차트로 작업 순서와 선후 관계를 정리하면 회의 자료나 주간 보고에 그대로 넣을 수 있습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">브랜치 전략 설명</strong> — Git 그래프로 feature·hotfix 브랜치가 언제 갈라지고 합쳐지는지 보여 주면 협업 규칙을 설명하기 수월합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          SVG와 PNG 내보내기 비교
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-3 font-semibold">항목</th>
+                <th className="text-left py-2 px-3 font-semibold">SVG</th>
+                <th className="text-left py-2 px-3 font-semibold">PNG</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-600 dark:text-gray-400">
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">형식</td>
+                <td className="py-2 px-3">벡터 (확대해도 선명)</td>
+                <td className="py-2 px-3">비트맵 이미지 (고해상도로 변환)</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">배경</td>
+                <td className="py-2 px-3">다이어그램 원본 그대로</td>
+                <td className="py-2 px-3">라이트모드는 흰색, 다크모드는 어두운 배경으로 채움</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 px-3">적합한 곳</td>
+                <td className="py-2 px-3">웹 페이지, 문서, 추가 편집</td>
+                <td className="py-2 px-3">슬라이드, 메신저, SNS, 이미지만 받는 곳</td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3">참고</td>
+                <td className="py-2 px-3">벡터 편집 프로그램에서 열어 수정 가능</td>
+                <td className="py-2 px-3">아주 큰 다이어그램은 브라우저 캔버스 한계 때문에 배율이 자동으로 낮아짐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          자주 막히는 문법과 주의사항
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li>노드 이름에 괄호나 특수문자가 들어가면 모양 기호로 해석될 수 있습니다. 이럴 땐 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'A["결제 (카드)"]'}</code>처럼 큰따옴표로 감싸세요.</li>
+          <li>플로우차트에서 소문자 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">end</code>를 노드 이름으로 쓰면 서브그래프 종료 키워드와 겹쳐 오류가 납니다. <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">End</code>처럼 대문자를 섞어 쓰는 것이 안전합니다.</li>
+          <li>첫 줄의 선언(<code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">graph TD</code>, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">sequenceDiagram</code> 등)이 빠지거나 오타가 있으면 아무것도 그려지지 않습니다.</li>
+          <li><code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">%%</code>로 시작하는 줄은 주석으로 처리되어 다이어그램에 표시되지 않습니다.</li>
+          <li>Mermaid는 버전에 따라 지원 문법이 조금씩 다릅니다. 여기서 잘 보이던 코드가 다른 서비스에서 깨진다면, 해당 서비스가 쓰는 Mermaid 버전이 오래된 것일 수 있습니다.</li>
+          <li>노드가 수십 개를 넘어가면 자동 배치 결과가 복잡해집니다. 서브그래프로 묶거나 다이어그램을 여러 개로 나누는 편이 읽기 좋습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -766,6 +869,10 @@ function SeoContent() {
           {
             question: '다이어그램이 렌더링되지 않아요',
             answer: '구문에 오류가 있을 수 있습니다. 오류 메시지를 확인하고, 템플릿을 참고하여 문법을 수정해 보세요.',
+          },
+          {
+            question: '입력한 코드가 서버로 전송되나요?',
+            answer: '다이어그램 렌더링은 브라우저 안에서 이루어지고, 코드는 사용 중인 브라우저 저장소에만 보관됩니다. 다만 공유 링크에는 코드가 인코딩되어 주소에 포함되므로, 민감한 내용이 담긴 링크는 공유 대상을 신경 써 주세요.',
           },
         ]}
       />

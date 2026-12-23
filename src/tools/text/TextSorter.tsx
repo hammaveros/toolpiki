@@ -157,6 +157,82 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧭 사용 방법</h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>텍스트 붙여넣기</strong> — 정렬할 항목을 한 줄에 하나씩 입력하거나, 엑셀·메모장 등에서 복사한 목록을 그대로 붙여넣습니다. 줄바꿈을 기준으로 항목이 나뉩니다.</li>
+          <li><strong>정렬 방식 선택</strong> — 오름차순, 내림차순, 길이순(2가지), 무작위, 역순 중 원하는 버튼을 누릅니다. 별도의 실행 버튼 없이 입력이나 옵션이 바뀌면 결과가 바로 갱신됩니다.</li>
+          <li><strong>대소문자 구분 설정</strong> — 영문이 섞인 목록이라면 필요에 따라 체크박스를 켜거나 끕니다. 가나다순·알파벳순 정렬에만 영향을 줍니다.</li>
+          <li><strong>결과 복사</strong> — 결과 칸 오른쪽 위의 복사 버튼으로 정렬된 텍스트를 클립보드에 담아 원하는 곳에 붙여넣습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔍 정렬은 어떤 기준으로 이루어지나요?</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          가나다순·알파벳순 정렬은 단순히 문자 코드 값을 비교하지 않고, 브라우저에 내장된 <strong>한국어 로케일 비교 규칙</strong>을 사용합니다.
+          그래서 한글은 사전에서 보던 가나다 순서대로, 영문은 a부터 z 순서대로 자연스럽게 배치됩니다.
+          대소문자 구분을 끄면 모든 줄을 소문자로 바꾼 상태에서 비교하므로 &apos;Apple&apos;과 &apos;apple&apos;을 같은 글자로 취급합니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          길이순 정렬은 각 줄의 글자수를 세어 비교하며, 띄어쓰기와 줄 끝의 공백도 한 글자로 계산됩니다.
+          역순은 내용과 관계없이 입력한 순서만 거꾸로 뒤집고, 무작위는 줄 순서를 섞어 매번 다른 결과를 보여줍니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📊 정렬 결과 예시</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          입력이 &apos;바나나 / apple / 사과 / Cherry / 키위&apos; 다섯 줄일 때 정렬 방식별 결과는 대략 다음과 같습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">정렬 방식</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">오름차순</td>
+                <td className="px-3 py-2">apple, Cherry, 바나나, 사과, 키위</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">내림차순</td>
+                <td className="px-3 py-2">키위, 사과, 바나나, Cherry, apple</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">길이순 (짧은→긴)</td>
+                <td className="px-3 py-2">사과, 키위, 바나나, apple, Cherry</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">역순</td>
+                <td className="px-3 py-2">키위, Cherry, 사과, apple, 바나나</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">무작위</td>
+                <td className="px-3 py-2">실행할 때마다 달라짐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs leading-relaxed mt-2 text-gray-500 dark:text-gray-400">
+          ※ 한글과 영문이 섞였을 때의 상대적 위치는 브라우저의 로케일 구현에 따라 다를 수 있습니다. 길이가 같은 줄은 입력 순서를 유지합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ 주의사항과 한계</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>숫자는 글자로 비교됩니다</strong> — &apos;10&apos;이 &apos;2&apos;보다 앞에 오는 것처럼, 숫자 크기가 아닌 첫 글자부터 차례로 비교합니다. 번호 순서가 중요하면 01, 02처럼 자릿수를 맞춰 두세요.</li>
+          <li><strong>앞뒤 공백이 그대로 남습니다</strong> — 줄 앞에 띄어쓰기가 있으면 정렬 위치가 달라질 수 있고, 길이순에서도 공백이 글자수에 포함됩니다.</li>
+          <li><strong>중복 줄은 제거되지 않습니다</strong> — 같은 내용이 여러 번 있으면 모두 결과에 남습니다. 중복 정리가 필요하면 별도 도구를 함께 쓰세요.</li>
+          <li><strong>이모지 등 일부 특수문자</strong>는 화면상 한 글자여도 내부적으로 2글자 이상으로 계산될 수 있어 길이순 결과가 예상과 다를 수 있습니다.</li>
+          <li><strong>무작위 섞기는 가벼운 용도</strong>에 적합합니다. 공정성이 엄격하게 요구되는 공식 추첨에는 검증된 추첨 방식을 사용하는 것이 좋습니다.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">💡 정렬 팁</p>
         <p className="text-indigo-800 dark:text-indigo-300">
@@ -167,9 +243,10 @@ function SeoContent() {
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
-          { question: '한글과 영어가 섞여 있으면 어떻게 정렬되나요?', answer: '한글 로케일 기준으로 정렬되며, 일반적으로 영어가 먼저, 한글이 뒤에 배치됩니다. 대소문자 구분 옵션을 켜면 대문자와 소문자가 별도로 분리되어 정렬됩니다.' },
+          { question: '한글과 영어가 섞여 있으면 어떻게 정렬되나요?', answer: '한국어 로케일 기준으로 비교하며, 일반적인 브라우저 환경에서는 영문이 먼저, 한글이 뒤에 배치됩니다. 대소문자 구분을 켜면 철자가 같은 단어(예: Apple과 apple) 사이의 순서까지 대소문자를 따져 정합니다.' },
           { question: '빈 줄도 정렬에 포함되나요?', answer: '네, 빈 줄도 하나의 줄로 취급되어 정렬에 포함됩니다. 빈 줄은 길이가 0이므로 길이순 정렬 시 맨 앞에 위치하게 됩니다.' },
           { question: '정렬할 수 있는 줄 수에 제한이 있나요?', answer: '브라우저에서 처리하므로 특별한 제한은 없지만, 수만 줄 이상의 대량 텍스트는 처리 시간이 다소 걸릴 수 있습니다. 일반적인 사용에서는 문제 없이 빠르게 정렬됩니다.' },
+          { question: '입력한 텍스트가 서버로 전송되나요?', answer: '아니요. 정렬은 모두 브라우저 안에서 처리되며, 입력한 목록을 서버로 보내지 않습니다. 명단처럼 민감한 데이터도 비교적 안심하고 정리할 수 있습니다.' },
         ]}
       />
     </div>

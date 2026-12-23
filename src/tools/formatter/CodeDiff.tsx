@@ -311,6 +311,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>왼쪽 <strong>원본 코드</strong> 칸에 변경 전 내용을 붙여 넣습니다.</li>
+          <li>오른쪽 <strong>수정된 코드</strong> 칸에 변경 후 내용을 붙여 넣습니다.</li>
+          <li>별도 버튼 없이 입력이 멈추고 약 0.3초 뒤 자동으로 비교 결과가 표시됩니다. 내용을 고치면 결과도 바로 다시 계산됩니다.</li>
+          <li><strong>통합 보기</strong>와 <strong>분할 보기</strong> 버튼으로 화면 형태를 바꿉니다.</li>
+          <li>오른쪽 위 요약(<span className="text-green-600 dark:text-green-400">+추가</span> / <span className="text-red-600 dark:text-red-400">-삭제</span> / 동일 줄 수)으로 변경 규모를 먼저 확인한 뒤, 색칠된 줄을 따라 내려가며 세부 내용을 봅니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           🛠️ 이런 상황에 써보세요
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -320,6 +333,21 @@ function SeoContent() {
           <li><strong>Postman API 응답 JSON</strong> 두 개를 붙여 필드 추가/삭제를 확인할 때</li>
           <li><strong>Slack 코드 스니펫</strong>과 IDE 현재 코드를 비교할 때</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧠 Myers diff는 어떻게 동작하나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          diff 알고리즘의 목표는 원본을 수정본으로 바꾸는 데 필요한 <strong>가장 짧은 편집 목록</strong>을 찾는 것입니다.
+          두 텍스트를 줄 목록으로 나눈 뒤, 양쪽에 공통으로 남는 줄(최장 공통 부분 수열)을 최대한 길게 유지하고 나머지를 삭제·추가로 표현합니다.
+          Myers 알고리즘은 편집 횟수가 적을수록 빨리 끝나는 구조라, 큰 파일이라도 바뀐 부분이 적으면 가볍게 계산됩니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          이 도구에는 &apos;수정됨&apos;이라는 별도 상태가 없습니다. 한 줄의 일부만 바뀌어도 그 줄은 <strong>원본 줄 삭제 + 새 줄 추가</strong> 한 쌍으로 표시됩니다.
+          그래서 3줄을 고쳤다면 요약에는 보통 +3 / -3처럼 나타납니다.
+        </p>
       </section>
 
       <section>
@@ -344,12 +372,60 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔎 결과 화면 읽는 법
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">표시</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">의미</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 text-green-600 dark:text-green-400 font-mono">+ 녹색 줄</td>
+                <td className="px-3 py-2">수정본에만 있는 줄 (추가됨)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 text-red-600 dark:text-red-400 font-mono">- 빨간 줄</td>
+                <td className="px-3 py-2">원본에만 있는 줄 (삭제됨)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">색 없는 줄</td>
+                <td className="px-3 py-2">양쪽이 완전히 같은 줄</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono">왼쪽 두 숫자 열</td>
+                <td className="px-3 py-2">통합 보기에서 각각 원본 줄 번호, 수정본 줄 번호. 한쪽에만 있는 줄은 반대쪽 번호가 비어 있습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 잘 쓰는 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>JSON/YAML 비교 전</strong> 같은 포맷터로 정렬해두면 들여쓰기로 인한 <strong>가짜 diff</strong>가 사라집니다.</li>
           <li>로그 파일 비교 시 <strong>타임스탬프 열</strong>은 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">sed/awk</code>로 제거하고 붙이면 실제 변경만 보입니다.</li>
           <li><strong>50,000줄 이상</strong>은 대용량으로 자르고, <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">git diff --stat</code>으로 먼저 후보를 좁히세요.</li>
+          <li>한 줄에 너무 많은 내용이 몰린 압축(minified) 코드는 한 글자만 바뀌어도 줄 전체가 바뀐 것으로 나오므로, 먼저 포맷터로 여러 줄로 펼친 뒤 비교하는 게 좋습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📌 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>공백 무시 옵션이 없습니다.</strong> 들여쓰기 칸 수, 탭과 스페이스, 줄 끝 공백이 다르면 다른 줄로 판정됩니다.</li>
+          <li><strong>대소문자도 구분</strong>합니다. 키워드 대소문자만 바꾼 SQL도 변경으로 표시됩니다.</li>
+          <li>한쪽 끝에만 빈 줄(마지막 줄바꿈)이 있으면 맨 아래에 빈 줄 하나가 추가 또는 삭제로 나올 수 있습니다.</li>
+          <li>분할 보기는 양쪽 표를 각각 그리기 때문에, 추가·삭제 줄 수가 다르면 좌우 행 위치가 어긋날 수 있습니다. 위치 대응이 중요할 땐 통합 보기가 정확합니다.</li>
+          <li>결과는 화면에만 표시되며 패치 파일(.patch) 내보내기 기능은 없습니다.</li>
         </ul>
       </section>
 
@@ -379,6 +455,10 @@ function SeoContent() {
           {
             question: '문자나 단어 단위로도 비교되나요?',
             answer: '현재 버전은 라인 단위까지만 지원합니다. 한 줄 안에서 어느 글자가 바뀌었는지 보고 싶다면 텍스트 비교 도구를 함께 쓰는 편이 빠릅니다.',
+          },
+          {
+            question: '프로그래밍 언어를 선택해야 하나요?',
+            answer: '아니요. 문법을 해석하지 않고 줄 단위 문자열로만 비교하므로 JavaScript, Python, SQL, YAML, 일반 문서 등 어떤 텍스트든 그대로 붙여 넣으면 됩니다. 대신 문법 하이라이트는 제공하지 않습니다.',
           },
         ]}
       />

@@ -796,7 +796,7 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">Team Picker randomly divides participants into your desired number of teams.</strong>{' '}
-          Choose <strong>2 to 8 teams</strong> — members are distributed evenly via <strong>round-robin</strong>, even when numbers don't split equally.
+          Choose <strong>2 to 8 teams</strong> — members are distributed evenly via <strong>round-robin</strong>, even when numbers do not split equally.
           All participants are shuffled randomly before assignment, ensuring <strong>fair team formation</strong>.
           Perfect for sports matches, project groups, board games, workshops, and more.
         </p>
@@ -807,6 +807,19 @@ function SeoContent() {
             <strong>7 people into 3 teams</strong> → 3, 2, 2. Round-robin guarantees <strong>at most 1-person difference</strong>.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Enter the names</strong> — separate them with commas or put one name per line. Extra spaces and blank lines are ignored, and the number of recognized participants appears below the box.</li>
+          <li><strong>Pick the number of teams</strong> — use the +/- buttons or type a number from 2 to 8. If you ask for more teams than there are people, the tool shows a message instead of running.</li>
+          <li><strong>Choose a view mode</strong> — &quot;Instant&quot; shows the final teams at once, while &quot;One by One&quot; reveals each person and their team in turn, at a Fast or Slow pace.</li>
+          <li><strong>Click Divide Teams</strong> — during a One by One reveal you can press Skip to jump straight to the same final result.</li>
+          <li><strong>Finish up</strong> — rename teams by clicking their titles, then save the result as a PNG image or WebM video, or send it with a share link.</li>
+        </ol>
       </section>
 
       <section>
@@ -846,6 +859,66 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed">
+          <p>
+            <strong className="text-gray-900 dark:text-white">Classroom group projects</strong> — paste the class roster one name per line and set the number of groups.
+            Random assignment keeps close friends from always clustering together, and running One by One on the classroom screen lets students watch the draw happen, which tends to cut down on complaints.
+            Rename the teams to &quot;Group A&quot; or to the project topic, then save an image to post with the assignment.
+          </p>
+          <p>
+            <strong className="text-gray-900 dark:text-white">Company workshops and training</strong> — mix people from different departments into breakout groups.
+            Because the participant list stays saved in your browser, you can reshuffle the same roster for the morning and afternoon sessions to get fresh combinations.
+          </p>
+          <p>
+            <strong className="text-gray-900 dark:text-white">Pickup sports</strong> — for five-a-side soccer or a basketball run, keep the team count at 2.
+            If you want new sides halfway through, one Reshuffle gives you a new split, and the share link lets everyone in the group chat check which side they are on.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          When the Numbers Do Not Divide Evenly
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The tool first shuffles the full list, then deals people out like cards: Team 1, Team 2, Team 3, and back to Team 1.
+          Leftover people therefore go to the <strong>lowest-numbered teams first</strong>, and no team is ever more than one person bigger than another.
+          Which people land on which team is random every time, but the team sizes depend only on the head count and the number of teams.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-3 font-semibold">People</th>
+                <th className="text-left py-2 px-3 font-semibold">2 teams</th>
+                <th className="text-left py-2 px-3 font-semibold">3 teams</th>
+                <th className="text-left py-2 px-3 font-semibold">4 teams</th>
+              </tr>
+            </thead>
+            <tbody className="text-gray-600 dark:text-gray-400 font-mono">
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1.5 px-3">7</td><td>4·3</td><td>3·2·2</td><td>2·2·2·1</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1.5 px-3">10</td><td>5·5</td><td>4·3·3</td><td>3·3·2·2</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-1.5 px-3">13</td><td>7·6</td><td>5·4·4</td><td>4·3·3·3</td></tr>
+              <tr><td className="py-1.5 px-3">20</td><td>10·10</td><td>7·7·6</td><td>5·5·5·5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          If the split looks awkward, try a different team count. Thirteen people in 4 teams gives 4·3·3·3, which is fairly even,
+          while 5 teams gives 3·3·3·2·2 with more variation.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          Tips for Fair Teams
+        </h2>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Uneven skill levels</strong> — the tool does not know who is good at what. For competitive games, run the strongest players and the rest as two separate draws with the same team count, then combine the matching teams.</li>
+          <li><strong>Agree on reshuffles in advance</strong> — rerolling until one person likes the result undermines trust. Decide beforehand whether one reshuffle is allowed.</li>
+          <li><strong>Finalize the roster first</strong> — if someone joins after the draw, it is cleaner to rerun the whole thing than to squeeze them in by hand.</li>
+          <li><strong>Draw in public</strong> — a One by One reveal on a shared screen is easier to accept than a result one person generated privately.</li>
+        </ul>
       </section>
 
       <section>
@@ -853,9 +926,10 @@ function SeoContent() {
           Tips
         </h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
-          <li><strong>Comma or newline</strong> separated names</li>
+          <li><strong>Comma or newline</strong> separated names — a column copied from a spreadsheet works as is</li>
           <li><strong>Click team names</strong> to customize them</li>
           <li><strong>Auto-saved</strong> — participant lists persist on next visit</li>
+          <li><strong>Save Image / Save Video</strong> — download all teams as a PNG, or as a WebM clip where members fill in one at a time (video needs a browser that supports recording)</li>
           <li><strong>Share feature</strong> sends team assignments</li>
         </ul>
       </section>
@@ -864,16 +938,24 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
-            question: 'What if the number of people does not divide evenly?',
-            answer: 'Using round-robin distribution, one person is assigned at a time in order. Some teams may have one more member. For example, 7 people into 3 teams results in two teams of 3 and one team of 2.',
+            question: 'Will people who open my share link see the same teams?',
+            answer: 'Yes. The link stores the participant list, the team count, and the random seed used for that draw, so the same teams are rebuilt on their screen. Custom team names are not included, so they appear as Team 1, Team 2, and so on.',
           },
           {
-            question: 'What if I do not like the team assignments?',
-            answer: 'Click the "Reshuffle" button to generate a new random combination. You can try as many times as needed until you get satisfactory results.',
+            question: 'Are the names sent to a server?',
+            answer: 'No. The draw runs entirely in your browser, and the list is kept in local browser storage so it is there on your next visit. Keep in mind that a share link contains the names, so anyone you send it to can read them.',
           },
           {
-            question: 'Can I change team names?',
-            answer: 'Yes! Click on the team name in the results to edit it directly. Change "Team 1" to "Red Team", "Tigers", or any name you prefer.',
+            question: 'What if two people have the same name?',
+            answer: 'Duplicate names are not removed; each entry counts as a separate person. To avoid confusion in the results, add an initial or a note, such as "Alex K" and "Alex M".',
+          },
+          {
+            question: 'Does pressing Skip change the result?',
+            answer: 'No. The teams are decided the moment you click Divide Teams. The One by One mode only reveals that result step by step, and Skip jumps to the same final teams.',
+          },
+          {
+            question: 'How many people can I add?',
+            answer: 'There is no practical limit on participants, so groups of several dozen work fine. You can choose 2 to 8 teams, and you need at least 2 names and at least as many people as teams.',
           },
         ]}
       />

@@ -275,6 +275,77 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Enter a value</strong>: Type the number you want to convert and pick its source unit (px, rem, em, pt, vw or vh) from the dropdown.</li>
+          <li><strong>Use a preset</strong>: The 8px, 12px, 14px, 16px, 20px, 24px, 32px, 1rem, 1.5rem and 2rem buttons fill in both the value and the unit in one click.</li>
+          <li><strong>Adjust the base values</strong>: If your project does not use a 16px root font-size, change it here. For vw and vh results, enter the viewport width and height you are designing for. The defaults are 1920 by 1080.</li>
+          <li><strong>Read and copy</strong>: All six units appear as cards, and the unit you typed in is highlighted with a blue ring. The copy button on each card copies the value with its unit attached, such as 0.8750rem.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Under the hood, the converter first turns your input into pixels and then divides that pixel value into every other unit. Pixels and points are shown with two decimal places, while rem, em, vw and vh are shown with four, so round them to whatever precision your codebase prefers.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔢 Quick Conversion Table
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          These values assume a 16px root font-size and a 1920 by 1080 viewport. Changing the base values changes the rem, vw and vh columns accordingly.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">
+                <th className="text-left py-2 px-2">px</th>
+                <th className="text-left py-2 px-2">rem</th>
+                <th className="text-left py-2 px-2">pt</th>
+                <th className="text-left py-2 px-2">vw (1920)</th>
+                <th className="text-left py-2 px-2">vh (1080)</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">8px</td><td className="py-2 px-2">0.5rem</td><td className="py-2 px-2">6pt</td><td className="py-2 px-2">0.4167vw</td><td className="py-2 px-2">0.7407vh</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">12px</td><td className="py-2 px-2">0.75rem</td><td className="py-2 px-2">9pt</td><td className="py-2 px-2">0.625vw</td><td className="py-2 px-2">1.1111vh</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">14px</td><td className="py-2 px-2">0.875rem</td><td className="py-2 px-2">10.5pt</td><td className="py-2 px-2">0.7292vw</td><td className="py-2 px-2">1.2963vh</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">16px</td><td className="py-2 px-2">1rem</td><td className="py-2 px-2">12pt</td><td className="py-2 px-2">0.8333vw</td><td className="py-2 px-2">1.4815vh</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">20px</td><td className="py-2 px-2">1.25rem</td><td className="py-2 px-2">15pt</td><td className="py-2 px-2">1.0417vw</td><td className="py-2 px-2">1.8519vh</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">24px</td><td className="py-2 px-2">1.5rem</td><td className="py-2 px-2">18pt</td><td className="py-2 px-2">1.25vw</td><td className="py-2 px-2">2.2222vh</td></tr>
+              <tr><td className="py-2 px-2">32px</td><td className="py-2 px-2">2rem</td><td className="py-2 px-2">24pt</td><td className="py-2 px-2">1.6667vw</td><td className="py-2 px-2">2.9630vh</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Real-World Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Turning a design mockup into code</strong>: Design tools usually hand you font sizes and spacing in pixels. Converting them to rem means the whole layout scales when a visitor raises the default font size in their browser.</li>
+          <li><strong>Sizing for a specific device width</strong>: Set the viewport width to a phone size such as 375 and you will see that 16px equals about 4.2667vw at that width.</li>
+          <li><strong>Planning hero section heights</strong>: On a 1080px tall screen, enter 540px and the vh card shows 50vh, which helps you check viewport-based section heights before writing CSS.</li>
+          <li><strong>Print stylesheets</strong>: When an @media print block uses points, you can map your screen pixel values to pt. For example, 16px is 12pt.</li>
+          <li><strong>Projects using the 62.5% trick</strong>: If your html font-size is set to 10px, change the root font-size field to 10 and every rem result follows that base.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ♿ Choosing Units with Accessibility in Mind
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Many people with low vision raise their browser&apos;s default font size to 18px or 20px. Body text set in fixed pixels ignores that preference, while text set in rem respects it.
+          WCAG success criterion 1.4.4 (Resize Text) asks that text can be scaled up to 200% without assistive technology and without losing content or functionality, so relative units for text and key spacing are the safer choice.
+          Font sizes defined only in vw can fail to grow when the user zooms, which is why many developers wrap them in clamp() with rem-based minimum and maximum values.
+          Values that should stay thin regardless of zoom, such as border widths, are fine to keep in px.
+        </p>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -289,6 +360,14 @@ function SeoContent() {
           {
             question: 'Why is 16px the default?',
             answer: 'Most browsers set their default font-size to 16px. Therefore 1rem = 16px. Some developers use the 62.5% trick (setting html font-size to 62.5%) to make 1rem = 10px for easier calculations.',
+          },
+          {
+            question: 'Why do rem and em show the same result here?',
+            answer: 'The converter cannot know the actual font-size of a parent element, so it uses the root font-size you entered as the reference for em as well. If the parent element has a different font size, enter that value in the root font-size field and read the em card.',
+          },
+          {
+            question: 'Are my values sent to a server?',
+            answer: 'No. Every calculation runs instantly in your browser, and the numbers and base values you enter are never sent anywhere.',
           },
         ]}
       />

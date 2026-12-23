@@ -154,6 +154,21 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use the Percentage Calculator
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Pick a mode</strong>: Choose one of the four buttons at the top based on the value you want to find. Each button shows its formula in small text underneath.</li>
+          <li><strong>Enter the first value</strong>: The label changes with the mode (Percentage, Part Value, or Original Value). Type a plain number.</li>
+          <li><strong>Enter the second value</strong>: This is the Base Value, Whole Value, Increase Rate, or Decrease Rate. Do not type the % sign; just the number.</li>
+          <li><strong>Read the result</strong>: As soon as both fields are filled, the answer appears instantly along with the exact formula using your numbers. There is no calculate button to press.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          Results are rounded to two decimal places and large numbers are shown with thousands separators. Because the answer updates live, you can tweak either input to compare scenarios side by side, such as different discount levels or raise amounts.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Percentage Calculation Types
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -173,6 +188,36 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 How Percentages Work, With Worked Examples
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          &quot;Percent&quot; literally means &quot;per hundred.&quot; 20% is the same as 0.2 and 3% is the same as 0.03, so every percentage problem comes down to <strong>turning the percent into a decimal and then multiplying or dividing</strong>. For an increase you multiply by 1 plus the rate (1.1, 1.25), and for a decrease you multiply by 1 minus the rate (0.9, 0.85). Keep that rule in mind and most everyday questions become one-step calculations.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Situation</th>
+                <th className="text-left py-2 px-2">Mode and inputs</th>
+                <th className="text-left py-2 px-2">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">15% tip on a $64 bill</td><td className="py-2 px-2">A% of B (15, 64)</td><td className="py-2 px-2">$9.60 tip</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">42 correct answers out of 60</td><td className="py-2 px-2">A is what % of B? (42, 60)</td><td className="py-2 px-2">70% score</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">$250 item with 7% sales tax</td><td className="py-2 px-2">A + B% increase (250, 7)</td><td className="py-2 px-2">$267.50 total</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Monthly sales $8,000 to $9,200</td><td className="py-2 px-2">A is what % of B? (9200, 8000)</td><td className="py-2 px-2">115%, so +15%</td></tr>
+              <tr><td className="py-2 px-2 font-medium">$100 item, 10% off then 20% off</td><td className="py-2 px-2">Decrease twice (100, 10) then (90, 20)</td><td className="py-2 px-2">$72 (28% off in total)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The calculator has no dedicated &quot;percent change&quot; mode, but the fourth example shows the workaround: divide the new value by the old value, then subtract 100%. A result below 100% means a decrease; for example, 85% means the value dropped by 15%.
+        </p>
       </section>
 
       <section>
@@ -235,6 +280,19 @@ function SeoContent() {
           <li><strong>Academics</strong>: Score conversion, attendance rate, accuracy, percentile ranking</li>
           <li><strong>Health</strong>: Body fat percentage change, progress toward a weight goal</li>
           <li><strong>Investing</strong>: Return on investment, drawdown, percent change versus purchase price</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Common Mistakes to Avoid
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Using the wrong base</strong>: A percentage is always a percentage of something. The same $20 difference is 25% of $80 but 20% of $100, so check which number belongs in the denominator.</li>
+          <li><strong>Entering zero as the whole</strong>: In the &quot;A is what % of B?&quot; mode, a whole value of 0 means dividing by zero, which never gives a meaningful answer.</li>
+          <li><strong>Decreasing by more than 100%</strong>: A decrease rate above 100 produces a negative result. If the quantity cannot go below zero, such as a price, double-check the input.</li>
+          <li><strong>Rounding drift</strong>: The display rounds to two decimals. If you feed a rounded result into another calculation, tiny differences can build up, so for money it is best to round only once at the final step.</li>
+          <li><strong>Assuming tax and fee rates</strong>: The sales tax and tip rates on this page are examples. Actual rates vary by state, city, and situation, so confirm the current rate before relying on a figure.</li>
         </ul>
       </section>
 

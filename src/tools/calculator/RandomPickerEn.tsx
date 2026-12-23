@@ -354,6 +354,43 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use It
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Choose <strong>Number Draw</strong> or <strong>List Draw</strong> at the top, then follow the steps below.
+          Switching modes clears the current draw history.
+        </p>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Number Draw</strong>: enter a minimum and a maximum, then set how many numbers to pick. Tick &quot;Allow duplicates&quot; if the same number may come up more than once.</li>
+          <li><strong>Quick presets</strong>: the 1-100 (6 picks), 1-10 and 1-50 (5 picks) buttons fill in the range and count for you in one click.</li>
+          <li><strong>List Draw</strong>: paste names or items, one per line, and enter how many to pick. Leading and trailing spaces are trimmed and blank lines are ignored.</li>
+          <li>Press <strong>Draw Numbers</strong> or <strong>Draw Items</strong>. The result appears after about half a second, and the newest draw is highlighted with a blue ring.</li>
+          <li>Up to 10 previous draws stay listed below the newest one. Use <strong>Clear History</strong> to wipe them all at once.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How the Random Draw Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Each random value starts as a 32-bit integer from the browser&apos;s{' '}
+          <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">crypto.getRandomValues()</code>.
+          That integer is divided by 2 to the power of 32, giving a number from 0 up to (but not including) 1, which is then scaled to the size of your range and rounded down.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>No duplicates</strong>: every number in the range is placed in a pool, the pool is shuffled with the <strong>Fisher-Yates algorithm</strong>, and the first N values are taken. They are then sorted from smallest to largest so they are easy to read.</li>
+          <li><strong>Allow duplicates</strong>: each pick is an independent draw from the full range, so repeats are possible. Results are shown in the order they were drawn.</li>
+          <li><strong>List Draw</strong>: your whole list is shuffled the same way and items are taken from the front. The output is not sorted, so the display order can be used directly as a random running order.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Fisher-Yates produces every possible ordering with equal probability, so an entry&apos;s position in your list gives it no advantage or disadvantage.
+          Unlike <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">Math.random()</code>, which is a formula-based pseudo-random generator, the Web Crypto source draws on entropy collected by the operating system, which makes the next value practically impossible to predict.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Usage Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -361,6 +398,37 @@ function SeoContent() {
           <li><strong>Team order</strong>: Enter team member names and pick presentation order</li>
           <li><strong>Prize draws</strong>: Input participant list and select number of winners</li>
           <li><strong>Task assignment</strong>: Enter task list and randomly distribute</li>
+          <li><strong>Full rotation</strong>: In List Draw, set the count to the total number of entries to get a complete random order in which everyone appears exactly once</li>
+          <li><strong>Dice stand-in</strong>: Set 1 to 6, pick 1, with duplicates allowed, and each draw behaves like a single die roll</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Running a Fair Giveaway
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Disputes over a draw rarely come from the random numbers themselves. They usually come from how the draw was run. Settle these points in advance:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Lock the entry list first</strong> &mdash; editing the list after a draw undermines trust in the result. Publish the list before you draw.</li>
+          <li><strong>Make names unique</strong> &mdash; if two people share a name, add a number or initial so the winner is unambiguous.</li>
+          <li><strong>Announce redraw rules</strong> &mdash; state what happens if a winner does not respond, and when a redraw will take place.</li>
+          <li><strong>Draw all winners at once</strong> &mdash; picking the full number of winners in a single draw is cleaner than running the tool repeatedly.</li>
+          <li><strong>Show the process</strong> &mdash; screen-sharing or recording the draw makes the outcome far easier for participants to accept.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Watch Out For
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Nothing happens when you click</strong> &mdash; this means the minimum is larger than the maximum, or duplicates are off and the count is larger than the range (for example, 11 picks from 1-10). Adjust the inputs and try again.</li>
+          <li><strong>Decimals</strong> &mdash; number fields are read as whole numbers, so anything after the decimal point is dropped. An empty minimum is treated as 1 and an empty maximum as 100.</li>
+          <li><strong>Very large ranges</strong> &mdash; with duplicates off, the tool builds a list of every number in the range before shuffling, so a range in the millions can make the browser slow.</li>
+          <li><strong>Repeated list entries</strong> &mdash; a name entered on two lines counts as two separate entries and has twice the chance of winning. That is useful for weighting by number of entries, but remove accidental duplicates first.</li>
+          <li><strong>Asking for more items than you have</strong> &mdash; in List Draw, the count is capped at the number of entries in the list.</li>
         </ul>
       </section>
 
@@ -368,16 +436,24 @@ function SeoContent() {
         title="Frequently Asked Questions"
         faqs={[
           {
-            question: 'Are the results truly random?',
-            answer: 'Yes, we use the crypto.getRandomValues() API which provides cryptographically secure random numbers. This is far more unpredictable and fair than Math.random().',
+            question: 'Why are the numbers sorted in the result?',
+            answer: 'With duplicates turned off, picked numbers are sorted in ascending order so they are easy to check, like lottery numbers. With duplicates allowed, and in List Draw, results are shown in the order they were drawn.',
           },
           {
-            question: 'Can the same number appear multiple times?',
-            answer: 'In number mode, check "Allow duplicates" to enable repeated numbers. By default, all picked numbers are unique.',
+            question: 'How do I draw again without picking the same winner?',
+            answer: 'Every List Draw starts from the full list, so an earlier winner can come up again. Delete the winner from the list before drawing again, or pick all the winners you need in one draw, since a single draw never selects the same entry twice.',
           },
           {
             question: 'Where is the draw history stored?',
             answer: 'Draw history is stored only in browser memory. It clears when you refresh the page and is never sent to any server.',
+          },
+          {
+            question: 'Is my participant list uploaded anywhere?',
+            answer: 'No. The list you paste and the results are processed entirely inside your browser, so lists containing real names or contact details never leave your device.',
+          },
+          {
+            question: 'How many entries can a list hold?',
+            answer: 'There is no fixed limit; it depends on your browser memory, and lists of several thousand lines work fine. Very long lists may cause a brief pause right after pasting.',
           },
         ]}
       />

@@ -238,6 +238,79 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <p className="text-sm leading-relaxed mb-2">
+          Switch between the two modes with the buttons at the top.
+        </p>
+        <div className="space-y-3 text-sm leading-relaxed">
+          <div>
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">Image → Base64 (encode)</p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Drop an image file onto the upload area or click it to pick a file.</li>
+              <li>A preview of the uploaded image appears, and the Base64 string is generated right away.</li>
+              <li>Use the <strong>Include Data URL prefix</strong> checkbox to add or remove the leading <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">data:image/png;base64,</code> part. Toggling it updates the output instantly.</li>
+              <li>Check the size shown next to the output (B/KB/MB), then grab the result with the copy button.</li>
+            </ol>
+          </div>
+          <div>
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">Base64 → Image (decode)</p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Paste a Base64 string into the input box. It works with or without the Data URL prefix.</li>
+              <li>Click <strong>Convert</strong>. The tool guesses the format from the leading characters, loads the image, and shows a preview.</li>
+              <li>If the image renders correctly, save it with <strong>Download</strong>. Use <strong>Clear</strong> to start over with a new value.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How Base64 Encoding Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-2">
+          An image file is binary data, so it cannot be dropped as-is into text formats such as HTML, CSS, or JSON.
+          Base64 takes the binary input <strong>3 bytes (24 bits) at a time</strong>, splits each group into
+          <strong> four 6-bit chunks</strong>, and maps every chunk to one of 64 characters: A-Z, a-z, 0-9, + and /.
+          When the last group is shorter than 3 bytes, one or two <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">=</code> padding characters are added at the end.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Because every 3 bytes become 4 characters, the output is roughly 4/3 the size of the original.
+          The table below shows approximate sizes calculated from that ratio (prefix not included).
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Original</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Base64 (approx.)</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Inline?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">3KB icon</td><td className="py-2 px-2">4KB</td><td className="py-2 px-2">Good fit</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">30KB banner</td><td className="py-2 px-2">40KB</td><td className="py-2 px-2">Depends on the case</td></tr>
+              <tr><td className="py-2 px-2">300KB photo</td><td className="py-2 px-2">400KB</td><td className="py-2 px-2">Keep as external file</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Real-World Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Inline icons in CSS</strong> — put tiny icons straight into a stylesheet to save separate image requests.</li>
+          <li><strong>Self-contained reports</strong> — bundle charts or logos into a single HTML file you can share without attachments.</li>
+          <li><strong>API request bodies</strong> — many APIs that accept images in a JSON field expect raw Base64 without the prefix.</li>
+          <li><strong>Debugging</strong> — when a log line or API response contains a Base64 blob, paste it into decode mode to see what image it actually is.</li>
+          <li><strong>Test fixtures</strong> — keep small sample images as string constants in unit tests or mock data.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 Image Format Base64 Signatures
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -278,6 +351,18 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Detection scope</strong> — input without a prefix is matched against JPEG, PNG, GIF, and WebP signatures only; anything else is assumed to be PNG. For SVG, BMP, or other formats, paste the full Data URL with its prefix.</li>
+          <li><strong>What the size means</strong> — the size next to the output is the byte count of the generated string (with or without the prefix), not the original file size.</li>
+          <li><strong>No image editing</strong> — the file is encoded exactly as uploaded, with no resizing or compression. Compress the image first if you need a shorter string.</li>
+          <li><strong>Not a security measure</strong> — Base64 is an encoding, not encryption. Anyone can turn the string back into the original image.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -292,6 +377,14 @@ function SeoContent() {
           {
             question: 'Can you detect image format from Base64?',
             answer: 'Yes, the starting characters indicate the format. This tool auto-detects signatures like /9j/ (JPEG) and iVBOR (PNG).',
+          },
+          {
+            question: 'Why do I get an "Invalid image data" error?',
+            answer: 'Common causes are a truncated string or extra text picked up while copying, such as quotes or a variable name. Remove anything before or after the value and paste the complete string again. It also helps to check that the MIME type in the prefix matches the real format.',
+          },
+          {
+            question: 'Why is the downloaded file always named .png?',
+            answer: 'The download is always saved as decoded_image.png, but the file content is exactly the data you entered. If it was JPEG or WebP data, simply rename the file extension to match the original format.',
           },
         ]}
       />

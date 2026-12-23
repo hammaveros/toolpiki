@@ -245,6 +245,20 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>In the <strong>Foreground (Text)</strong> field, pick a color with the color picker or type a 6-digit HEX code such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#2563eb</code>.</li>
+          <li>Set the <strong>Background</strong> color the same way. You can paste HEX values straight from your design file.</li>
+          <li>Check the live preview at the top to see how large, regular, and small text actually look on that background.</li>
+          <li>Read the contrast ratio and grade (AAA, AA, AA Large, or Fail), then review the four WCAG 2.1 cards to see which criteria pass.</li>
+          <li>Use the <strong>swap button</strong> to flip foreground and background. The ratio stays the same because it does not depend on order, but the preview helps you compare an inverted design.</li>
+          <li>Click a <strong>preset</strong> (Default, Dark Mode, Link, Warning, Success, Low Contrast) to load a common pairing instantly.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 WCAG Contrast Ratio Requirements
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -271,11 +285,83 @@ function SeoContent() {
           💡 Accessible Design Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Body text</strong>: Meet AA (4.5:1) minimum, aim for AAA (7:1) when possible</li>
-          <li><strong>Placeholders</strong>: Keep hint text at 3:1 or higher</li>
+          <li><strong>Body text</strong>: Meet AA (4.5:1) minimum, aim for AAA (7:1) when possible. Gray #767676 on white is exactly 4.54:1, a classic borderline case.</li>
+          <li><strong>Placeholders</strong>: Keep hint text at 3:1 or higher. The light gray #CCCCCC on white is only 1.61:1.</li>
           <li><strong>Error messages</strong>: Use red color + icons to avoid relying on color alone</li>
           <li><strong>Link text</strong>: Add underline or bold to distinguish from surrounding text</li>
           <li><strong>Dark mode</strong>: Apply the same contrast standards as light mode</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 How the Contrast Ratio Is Calculated
+        </h2>
+        <p className="text-sm leading-relaxed">
+          The ratio is computed as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">(L1 + 0.05) / (L2 + 0.05)</code>, where L1 is the <strong>relative luminance</strong> of the lighter color and L2 that of the darker one.
+          Relative luminance is found by converting each sRGB channel to a linear value (gamma correction) and taking a weighted sum: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">0.2126 R + 0.7152 G + 0.0722 B</code>.
+          Green gets the largest weight because human vision is most sensitive to it. That is why pure yellow (<code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#FFFF00</code>) on white scores only <strong>1.07:1</strong> and is nearly invisible.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Luminance ranges from 0 (pure black) to 1 (pure white), so the ratio always falls between 1:1 (identical colors) and 21:1 (black on white).
+          The 0.05 offset accounts for ambient light and screen flare.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎨 Preset Pairings Compared
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Here are the built-in presets run through the same formula, rounded to two decimal places.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Preset</th>
+                <th className="text-left py-2 px-2">Text / Background</th>
+                <th className="text-left py-2 px-2">Ratio</th>
+                <th className="text-left py-2 px-2">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Default</td><td className="py-2 px-2 font-mono">#000000 / #ffffff</td><td className="py-2 px-2">21.00:1</td><td className="py-2 px-2">AAA (maximum)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Dark Mode</td><td className="py-2 px-2 font-mono">#e5e7eb / #1f2937</td><td className="py-2 px-2">11.86:1</td><td className="py-2 px-2">AAA</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Link</td><td className="py-2 px-2 font-mono">#2563eb / #ffffff</td><td className="py-2 px-2">5.17:1</td><td className="py-2 px-2">AA (normal text passes, AAA fails)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Warning</td><td className="py-2 px-2 font-mono">#ffffff / #dc2626</td><td className="py-2 px-2">4.83:1</td><td className="py-2 px-2">AA</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Success</td><td className="py-2 px-2 font-mono">#ffffff / #16a34a</td><td className="py-2 px-2">3.30:1</td><td className="py-2 px-2">AA Large (large text only)</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Low Contrast</td><td className="py-2 px-2 font-mono">#9ca3af / #f3f4f6</td><td className="py-2 px-2">2.31:1</td><td className="py-2 px-2">Fail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The <strong>Success</strong> row is worth noting. White text on a green button is a very common pattern, yet at 3.30:1 it fails AA for normal-sized text.
+          Either make the label large and bold, or pick a darker green.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ When This Tool Helps
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Design system tokens</strong>: Test each text and background token pairing and document which combinations are safe for body copy.</li>
+          <li><strong>Adding a dark theme</strong>: Confirm that colors that passed in light mode still pass on dark surfaces.</li>
+          <li><strong>Banners and thumbnails</strong>: Before placing white text on a colored background, check it against the right threshold for its size (4.5:1 normal, 3:1 large).</li>
+          <li><strong>Fixing audit findings</strong>: When an automated audit flags low contrast, nudge the color step by step until you find the closest passing shade.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>Input must be a <strong>6-digit HEX</strong> value (e.g. #1f2937). Three-digit shorthand like #fff, 8-digit values with alpha, and rgb() notation are not calculated, so expand them first.</li>
+          <li>For semi-transparent colors, gradients, or text over images, what matters is the final blended color on screen. Sample the lowest-contrast spot and test that color separately.</li>
+          <li>The WCAG 2.x formula ignores font weight and size. Very thin typefaces can be harder to read than the ratio suggests.</li>
+          <li>The grade is based on the number alone. Whether your text actually qualifies as &quot;large text&quot; is something you need to judge from its real size and weight.</li>
         </ul>
       </section>
 
@@ -293,6 +379,14 @@ function SeoContent() {
           {
             question: 'Does passing contrast checks guarantee accessibility?',
             answer: 'No, contrast ratio is just one aspect of accessibility. You should also consider keyboard navigation, screen reader compatibility, focus indicators, meaningful alt text, and many other factors.',
+          },
+          {
+            question: 'What if my brand color fails the contrast check?',
+            answer: 'Keep the brand color for accents such as headers, buttons, and illustrations, and define a separate, darker text color for body copy. For example, if brand-500 is too light for text, add brand-700 or brand-900 as a text-only token.',
+          },
+          {
+            question: 'Do logos and disabled buttons need to meet contrast requirements?',
+            answer: 'WCAG 2.1 SC 1.4.3 exempts text that is part of a logo or brand name, purely decorative text, and text in inactive (disabled) user interface components. Even so, if users still need to read a disabled label, keeping it reasonably legible is good practice.',
           },
         ]}
       />

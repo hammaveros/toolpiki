@@ -360,6 +360,23 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Enter the loan amount</strong>: Type the amount you plan to borrow. Thousands separators are added automatically.</li>
+          <li><strong>Enter the annual interest rate</strong>: Use the yearly rate in percent. The calculator divides it by 12 and applies that monthly rate to the remaining balance each month. A rate of 0% or less is not calculated.</li>
+          <li><strong>Set the loan term</strong>: Enter a number and choose either Years or Months.</li>
+          <li><strong>Add a grace period (optional)</strong>: Enter the number of interest-only months. The grace period counts toward the total term, so it must be shorter than the term.</li>
+          <li><strong>Pick a repayment type</strong>: Fixed Payment, Fixed Principal, or Interest Only. Results update instantly.</li>
+          <li><strong>Review the results</strong>: Check the monthly payment, total interest, and total payment, then open the schedule to see principal, interest, and balance for every month, or download it as a CSV file.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          When a grace period is set, the Monthly Payment card shows the first payment after the grace period ends, when principal repayment begins. The interest-only payments made during the grace period are listed at the top of the schedule.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Repayment Method Comparison
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -393,6 +410,59 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 Worked Example: $10,000 at 6% for 12 Months
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A 6% annual rate equals 0.5% per month. Here is the same loan, with no grace period, under each repayment type. The calculator rounds each month to the cent, so on-screen values may differ by a few cents (approximate figures).
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Method</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">First Payment</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Last Payment</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Total Interest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Fixed Payment</td><td className="py-2 px-2">about $860.66</td><td className="py-2 px-2">about $860.66</td><td className="py-2 px-2">about $327.97</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Fixed Principal</td><td className="py-2 px-2">about $883.33</td><td className="py-2 px-2">about $837.50</td><td className="py-2 px-2">$325.00</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Interest Only</td><td className="py-2 px-2">$50.00</td><td className="py-2 px-2">$10,050.00</td><td className="py-2 px-2">$600.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          You can check the fixed-principal figure by hand: principal × monthly rate × (months + 1) ÷ 2, or $10,000 × 0.005 × 13 ÷ 2 = $325. Interest-only charges interest on the full balance every month, so $50 × 12 = $600. Over one year the gap between methods is small, but it widens quickly on longer terms. For example, $100,000 at 5% over 20 years costs roughly $58,390 in interest with fixed payments versus roughly $50,210 with fixed principal.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💡 General Ways to Pay Less Interest
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Shorter term</strong>: At the same rate, a shorter term means the balance shrinks faster, so total interest drops noticeably, at the cost of a higher monthly payment.</li>
+          <li><strong>Keep the grace period short</strong>: During interest-only months the balance does not go down at all, so every extra month adds interest without reducing what you owe.</li>
+          <li><strong>Extra principal payments</strong>: Paying down principal early lowers the balance that future interest is charged on. Check your contract for prepayment penalties first.</li>
+          <li><strong>Shop around for rates</strong>: Even a small rate difference adds up over many years. Try a few rates in this calculator to see the effect on total interest.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Estimates only</strong>: Results assume the rate you enter stays the same for the whole term. This tool is for reference and is not financial advice.</li>
+          <li><strong>Lenders calculate differently</strong>: Real loans may use daily interest accrual, different rounding rules, or adjusted payment dates, so actual amounts can vary slightly.</li>
+          <li><strong>Fees are not included</strong>: Origination fees, closing costs, insurance, taxes held in escrow, and prepayment penalties are not part of the calculation.</li>
+          <li><strong>Not an approval</strong>: A result here does not mean you qualify for that loan. Lenders set limits and rates based on income, credit, collateral, and regulations.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -407,6 +477,14 @@ function SeoContent() {
           {
             question: 'Can I calculate adjustable-rate mortgages (ARM)?',
             answer: 'This calculator uses fixed rates. ARMs require recalculation at each rate adjustment period. For ARM simulations, specialized tools are needed.',
+          },
+          {
+            question: 'How much is due in the final month of an interest-only loan?',
+            answer: 'The last payment includes the entire principal plus that month\'s interest. The exact amount appears in the final row of the schedule.',
+          },
+          {
+            question: 'What is in the CSV download?',
+            answer: 'Each row lists the month number, payment, principal, interest, and remaining balance, so you can open it in Excel or Google Sheets to track payments or total the interest by year.',
           },
         ]}
       />

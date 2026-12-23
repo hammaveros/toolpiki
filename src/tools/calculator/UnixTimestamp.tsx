@@ -222,6 +222,18 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>현재 값 복사</strong>: 맨 위 카드에 1초마다 갱신되는 현재 타임스탬프(초)가 표시됩니다. 복사 버튼으로 바로 가져다 쓸 수 있습니다.</li>
+          <li><strong>타임스탬프 → 날짜</strong>: 숫자를 입력하고 변환을 누르면 로컬 시간(요일 포함), ISO 8601, UTC 세 가지 형식으로 결과가 나옵니다. 11자리 이상이면 밀리초, 그 이하는 초로 처리합니다.</li>
+          <li><strong>빠른 버튼</strong>: 지금·오늘 시작·내일 시작·1주 후·1달 후 버튼을 누르면 해당 시점의 타임스탬프가 입력되고 바로 변환됩니다. 오늘·내일 시작은 브라우저 시간대 기준 자정입니다.</li>
+          <li><strong>날짜 → 타임스탬프</strong>: 날짜와 시각(시:분)을 고르고 변환을 누르면 초 단위와 밀리초 단위 값이 함께 표시됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 주요 타임스탬프 참조
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -304,6 +316,49 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          💻 언어별로 단위가 다릅니다
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          초와 밀리초 혼동은 타임스탬프 버그의 가장 흔한 원인입니다. 자바스크립트와 자바는 기본이 밀리초이고,
+          대부분의 서버 언어와 DB 함수는 초를 돌려줍니다. 밀리초 값을 초로 착각해 그대로 넣으면 수만 년 뒤 날짜가,
+          반대로 초를 밀리초로 해석하면 1970년 1월 근처 날짜가 나옵니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">환경</th>
+                <th className="text-left py-2 px-2">현재 시각 얻기</th>
+                <th className="text-left py-2 px-2">단위</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">JavaScript</td><td className="font-mono">Date.now()</td><td>밀리초</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Java</td><td className="font-mono">System.currentTimeMillis()</td><td>밀리초</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Python</td><td className="font-mono">time.time()</td><td>초 (소수점 포함)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">Go</td><td className="font-mono">time.Now().Unix()</td><td>초</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2">MySQL</td><td className="font-mono">UNIX_TIMESTAMP()</td><td>초</td></tr>
+              <tr><td className="py-1.5 px-2">Linux 셸</td><td className="font-mono">date +%s</td><td>초</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 변환할 때 알아둘 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>자리수 기준 판별</strong>: 이 도구는 길이로 단위를 구분합니다. 2001년 9월 9일 이전 시각은 초 단위가 9자리 이하이므로 문제없지만, 마이크로초(16자리)나 나노초(19자리) 값은 밀리초로 잘못 해석되니 먼저 1,000이나 1,000,000으로 나눠서 넣으세요.</li>
+          <li><strong>입력 시각은 로컬 기준</strong>: 날짜 → 타임스탬프 변환은 브라우저에 설정된 시간대로 해석합니다. 한국에서 2025-01-01 09:00을 넣으면 1735689600이 나옵니다. 특정 UTC 시각의 값을 구하려면 그 시각에 9시간을 더해서 입력하면 됩니다.</li>
+          <li><strong>분 단위 입력</strong>: 시각 입력란은 시:분까지만 받기 때문에 날짜 → 타임스탬프 결과의 초 자리는 항상 0입니다.</li>
+          <li><strong>1달 후 = 30일 후</strong>: 빠른 버튼의 1달은 달력상 한 달이 아니라 정확히 2,592,000초를 더한 값입니다. 31일이 있는 달이나 2월에는 날짜가 어긋날 수 있습니다.</li>
+          <li><strong>2038년 이후 값</strong>: 브라우저는 64비트 범위로 계산하므로 2038년 이후 시각도 정상 변환됩니다. 다만 같은 값을 32비트 정수 컬럼이나 구형 시스템에 저장하면 음수로 뒤집힐 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 타임스탬프 활용 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -336,10 +391,6 @@ function SeoContent() {
           {
             question: '왜 시간을 UTC 타임스탬프로 저장하나요?',
             answer: '시간대나 서머타임에 영향받지 않는 절대 시각이라 서버·DB·클라이언트가 서로 다른 지역에 있어도 같은 시점을 가리키기 때문입니다. 저장은 UTC로 하고 화면에 보여줄 때만 지역 시간으로 바꾸는 것이 표준적인 방식입니다.',
-          },
-          {
-            question: '1시간은 몇 초인가요?',
-            answer: '3,600초입니다. 하루는 86,400초, 일주일은 604,800초입니다. 토큰 만료 시간이나 캐시 TTL을 설정할 때 자주 쓰이는 값입니다.',
           },
         ]}
       />

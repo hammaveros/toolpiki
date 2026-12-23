@@ -330,6 +330,30 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>In <strong>Container Settings</strong>, pick values for flex-direction, justify-content, align-items and flex-wrap, then drag the gap slider to set the spacing between items (0 to 32px). Switching flex-wrap to wrap or wrap-reverse reveals an extra align-content option.</li>
+          <li>Use the <strong>+ Add Item</strong> button above the preview to add more boxes and watch how wrapping and space distribution change. The playground starts with three items, and at least one item always remains.</li>
+          <li>Click any item in the preview to open its settings panel, where you can adjust flex-grow (0 to 5), flex-shrink (0 to 5), flex-basis, align-self and order (-3 to 3) for that item alone.</li>
+          <li>Hit the copy button in the <strong>CSS Code</strong> section to grab the container CSS and paste it into your stylesheet.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 Main Axis vs Cross Axis
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Every Flexbox alignment rule is defined relative to two axes. When flex-direction is row, the main axis runs horizontally and the cross axis runs vertically; with column, they swap.
+          justify-content always works along the main axis and align-items always works along the cross axis, so the same justify-content: center centers items horizontally in a row but vertically in a column.
+          The -reverse values (row-reverse, column-reverse) flip the start and end points, which means flex-start ends up on the opposite edge.
+          The quickest way to internalize this is to leave every other setting alone in the preview and switch only flex-direction.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 Key Flexbox Properties
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -373,6 +397,53 @@ function SeoContent() {
         </p>
       </div>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 Comparing justify-content Spacing Values
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Value</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">How Items Are Placed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">flex-start</td><td className="py-2 px-2">Packed together at the start of the main axis</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">center</td><td className="py-2 px-2">Packed together in the middle of the main axis</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">space-between</td><td className="py-2 px-2">First and last items touch the edges; only the gaps between items are equal</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">space-around</td><td className="py-2 px-2">Each item gets equal space on both sides, so edge spacing is half the spacing between items</td></tr>
+              <tr><td className="py-2 px-2 font-mono">space-evenly</td><td className="py-2 px-2">Spacing at the edges and between items is all identical</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 Real-World Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Header navigation</strong> — Put the logo and menu at opposite ends with space-between, and use align-items: center to line up elements of different heights.</li>
+          <li><strong>Card lists</strong> — Combine flex-wrap: wrap with gap, and control how many cards fit per row through each item&apos;s flex-basis.</li>
+          <li><strong>Search input + button</strong> — Give the input flex-grow: 1 and the button 0, so the button keeps its size while the input fills the remaining space.</li>
+          <li><strong>Sticky-bottom footer</strong> — Lay out the page as a column and give the main content area flex-grow: 1, which keeps the footer at the bottom of the viewport even on short pages.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Caveats and Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>The copied CSS contains <strong>container properties only</strong>. Per-item flex-grow, flex-shrink, flex-basis, align-self and order values are applied to the preview but not included in the output, so copy them over by hand if you need them.</li>
+          <li>Preview items have a minimum size of 60px, so raising flex-shrink will not squeeze them below that.</li>
+          <li>order changes only the visual order, not the HTML source order. Keyboard tab order and screen readers still follow the markup, so for meaningful reordering it is safer to change the HTML itself.</li>
+          <li>If an item containing long text refuses to shrink, the usual cause is that flex items default to min-width: auto. Setting min-width: 0 on that item often fixes it.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -386,7 +457,15 @@ function SeoContent() {
           },
           {
             question: 'When should I use align-content?',
-            answer: 'align-content controls spacing between multiple lines when flex-wrap: wrap is set and items wrap to new lines. It has no effect on single-line flex containers.',
+            answer: 'align-content controls spacing between multiple lines when flex-wrap: wrap is set and items wrap to new lines. It has no effect on single-line flex containers (flex-wrap: nowrap).',
+          },
+          {
+            question: 'What does flex: 1 mean?',
+            answer: 'It is shorthand for flex-grow: 1, flex-shrink: 1 and flex-basis: 0%. Because the starting size is zero, giving several items flex: 1 usually makes them share the space equally regardless of content length (minimum size constraints can still override this).',
+          },
+          {
+            question: 'Should I use gap or margin to space items?',
+            answer: 'Margins work, but you have to handle the extra space on the last item or at the edges of wrapped lines yourself. gap only adds space between items, which keeps things simpler, and all current major browsers support gap in Flexbox.',
           },
         ]}
       />

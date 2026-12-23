@@ -245,10 +245,80 @@ function SeoContent() {
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>Pick representative colors</strong>: Extract multiple colors from key areas</li>
-          <li><strong>Shadows and highlights</strong>: Extract both light and dark areas of the same object</li>
-          <li><strong>High-resolution images</strong>: Use quality images for more accurate colors</li>
-          <li><strong>Compression warning</strong>: JPEG compression can distort colors, prefer PNG</li>
-          <li><strong>Color space awareness</strong>: Know the difference between web sRGB and print CMYK</li>
+          <li><strong>Shadows and highlights</strong>: Extract both light and dark areas of the same object. The pair maps nicely to default and pressed states of a UI button.</li>
+          <li><strong>High-resolution images</strong>: Use quality images for more accurate colors. On small thumbnails, anti-aliased edge pixels are blends of two neighboring colors.</li>
+          <li><strong>Compression warning</strong>: JPEG compression works on 8x8 pixel blocks and can shift colors slightly, especially near edges. Prefer PNG or lossless WebP when accuracy matters.</li>
+          <li><strong>Sample more than once</strong>: Skin tones, skies, and fabric contain noise. Click 3 or 4 nearby spots and compare the values instead of trusting a single pixel.</li>
+          <li><strong>Color space awareness</strong>: Know the difference between web sRGB and print CMYK. Highly saturated screen colors may not reproduce exactly in print.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use It (Step by Step)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Upload an image</strong>: Click the upload area and choose any image your browser can open, such as PNG, JPG, or WebP. Loading a new image clears the previously saved colors.</li>
+          <li><strong>Hover to preview</strong>: The cursor turns into a crosshair. As you move over the image, a small badge in the top-right corner shows a swatch and the HEX code of the pixel under the cursor.</li>
+          <li><strong>Click to save</strong>: Clicking a spot adds that pixel&apos;s color to the front of the Extracted Colors list. Each card shows the HEX code and the rgb(r, g, b) values.</li>
+          <li><strong>Copy a single color</strong>: Use the copy button on any card to put its HEX code on your clipboard.</li>
+          <li><strong>Copy the palette</strong>: The Extracted Palette strip lets you compare all saved colors side by side. Copy Palette copies every HEX code as one comma-separated line.</li>
+          <li><strong>Start over</strong>: Press Clear to remove all saved colors and sample the same image again.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔬 How the Color Is Read
+        </h2>
+        <p className="text-sm leading-relaxed">
+          When the image loads, it is drawn once onto a hidden canvas at its <strong>original resolution</strong>.
+          The preview on screen may be scaled down (for example, to a maximum height of 400px), so the tool converts
+          your click position back to the matching pixel in the original image. It then reads the red, green, and blue
+          channels of that single pixel, each on a 0 to 255 scale, and writes each channel as two hexadecimal digits.
+          For example, R=255, G=87, B=51 becomes FF, 57, 33, which gives <strong>#FF5733</strong>.
+        </p>
+        <div className="overflow-x-auto mt-4">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Format</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Example</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">HEX</td><td className="py-2 px-2 font-mono">#FF5733</td><td className="py-2 px-2">CSS, Figma, brand guideline documents</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">RGB</td><td className="py-2 px-2 font-mono">rgb(255, 87, 51)</td><td className="py-2 px-2">CSS, per-channel input in graphics apps, color math in code</td></tr>
+              <tr><td className="py-2 px-2 font-medium">HSL, CMYK, etc.</td><td className="py-2 px-2">Not provided here</td><td className="py-2 px-2">Copy the HEX code and convert it with a separate color converter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖌️ Real-World Workflows
+        </h2>
+        <p className="text-sm leading-relaxed">
+          A common use is building a <strong>mood board</strong>: take an interior photo you like, sample one color each
+          from the walls, furniture, accessories, and lighting, and you have a small palette ready to paste into design
+          tool color styles. Film stills and posters are another good source for studying how color schemes are built,
+          such as the familiar teal and orange contrast in many movies. Developers often use the tool to grab an exact
+          button or background color from a screenshot when matching an existing interface, and writers or marketers use
+          it to pull brand colors from a logo file when no style guide is available.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>No transparency</strong>: Only RGB is read and the alpha channel is ignored. Fully transparent areas of a PNG usually come back as #000000, so click on visible pixels.</li>
+          <li><strong>Single-pixel sampling</strong>: There is no automatic dominant-color detection or area averaging.</li>
+          <li><strong>Not saved between sessions</strong>: Picked colors live only in browser memory and disappear on refresh or when a new image is loaded.</li>
+          <li><strong>Hover preview needs a mouse</strong>: On touch devices there is no live preview; tapping a spot saves its color directly.</li>
         </ul>
       </section>
 
@@ -266,6 +336,14 @@ function SeoContent() {
           {
             question: 'Can I extract more than 10 colors?',
             answer: 'When you extract a new color, the oldest one is automatically removed. Use the copy button to save important colors before they are replaced.',
+          },
+          {
+            question: 'Can I get the average color of an area instead of one pixel?',
+            answer: 'Not directly. The tool reads the exact pixel you click. For an approximate average, click several nearby spots and average the RGB values yourself, or slightly blur the image in an editor before sampling.',
+          },
+          {
+            question: 'Can I paste the result straight into CSS or Figma?',
+            answer: 'Yes. The copied value is a standard #RRGGBB HEX code, which works in CSS properties like color and background-color and in Figma color fields. Copy Palette gives a comma-separated list that is easy to keep in notes or a design doc.',
           },
         ]}
       />

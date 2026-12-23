@@ -225,6 +225,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 업로드</strong> — 파일을 선택하면 원본과 미리보기가 나란히 표시됩니다. 새 파일을 올리면 회전·뒤집기 설정이 처음 상태로 돌아갑니다.</li>
+          <li><strong>회전 선택</strong> — 90° 왼쪽/오른쪽 버튼은 누를 때마다 90도씩 누적되고, 180° 버튼은 바로 180도로 맞춥니다. 현재 각도는 버튼 아래에 표시됩니다.</li>
+          <li><strong>뒤집기 선택</strong> — 좌우·상하 뒤집기는 켜고 끄는 토글 방식이라 한 번 더 누르면 해제됩니다.</li>
+          <li><strong>적용</strong> — 미리보기로 방향을 확인한 뒤 적용을 누르면 실제 픽셀이 변환된 결과 이미지가 아래에 만들어집니다.</li>
+          <li><strong>다운로드</strong> — 결과는 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">rotated_90deg.png</code>처럼 회전 각도가 붙은 PNG 파일로 저장됩니다. 처음부터 다시 하려면 초기화를 누르세요.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📐 회전 옵션 안내
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -309,6 +322,44 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔀 조합하면 어떻게 될까?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          회전과 뒤집기는 서로 겹쳐 쓸 수 있고, 몇몇 조합은 다른 옵션 하나와 결과가 같습니다.
+          원하는 결과가 안 나올 때 아래 관계를 알고 있으면 버튼을 덜 눌러도 됩니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">조합</th>
+                <th className="text-left py-2 px-2">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">좌우 뒤집기 + 상하 뒤집기</td><td>180° 회전과 같음</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">180° + 좌우 뒤집기</td><td>상하 뒤집기와 같음</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">180° + 상하 뒤집기</td><td>좌우 뒤집기와 같음</td></tr>
+              <tr><td className="py-2 px-2 font-medium">90° + 좌우 또는 상하 뒤집기</td><td>대각선 기준으로 반전된 모양 (EXIF 5·7번 유형 교정에 사용)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 이런 상황에서 씁니다
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>서류·영수증 사진 제출</strong> — 휴대폰으로 찍은 서류가 옆으로 누워 업로드될 때 똑바로 세워서 다시 저장</li>
+          <li><strong>발표 자료 정리</strong> — 칠판·화이트보드 사진, 손글씨 메모를 슬라이드 방향에 맞게 정렬</li>
+          <li><strong>디자인 소스 제작</strong> — 좌우 대칭 배치가 필요한 아이콘이나 장식 이미지를 뒤집어 한 쌍으로 사용</li>
+          <li><strong>쇼핑몰·중고거래 사진</strong> — 상품 사진 방향이 제각각일 때 같은 방향으로 통일</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 이미지 회전 활용 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -328,6 +379,19 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>설정 변경 후 다시 적용</strong> — 적용을 누른 뒤 각도나 뒤집기를 바꾸면 미리보기만 바뀝니다. 결과 이미지에 반영하려면 적용을 한 번 더 눌러야 합니다.</li>
+          <li><strong>메타데이터는 빠집니다</strong> — 결과 PNG는 브라우저 캔버스에서 새로 그린 파일이라 촬영 날짜, 위치(GPS) 같은 EXIF 정보가 포함되지 않습니다. 개인정보 측면에선 장점이지만, 촬영 정보를 보관해야 한다면 원본을 따로 남겨두세요.</li>
+          <li><strong>움직이는 GIF</strong> — 캔버스는 한 장면만 그리기 때문에 애니메이션 GIF는 첫 프레임만 정지 이미지로 저장됩니다.</li>
+          <li><strong>투명 배경</strong> — PNG로 저장되므로 투명 영역이 있는 이미지도 투명도가 유지됩니다.</li>
+          <li><strong>한 번에 한 장</strong> — 여러 장을 한꺼번에 처리하는 기능은 없습니다. 아주 큰 고해상도 이미지는 기기 메모리에 따라 처리가 느릴 수 있습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -342,10 +406,6 @@ function SeoContent() {
           {
             question: '지원하는 이미지 형식은 무엇인가요?',
             answer: 'JPG, PNG, GIF, WebP 등 브라우저에서 지원하는 대부분의 이미지 형식을 사용할 수 있습니다. 결과는 PNG로 저장됩니다.',
-          },
-          {
-            question: '스마트폰 사진이 PC에서만 옆으로 누워 보여요.',
-            answer: 'EXIF Orientation 정보를 읽지 않는 프로그램에서 생기는 현상입니다. 이 도구로 회전해 저장하면 픽셀 자체가 돌아간 상태로 기록되어, 어떤 프로그램에서 열어도 같은 방향으로 보입니다.',
           },
           {
             question: '결과가 PNG로 저장되면 용량이 커지지 않나요?',

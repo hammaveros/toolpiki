@@ -240,6 +240,78 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-2">
+          상단 버튼으로 두 가지 모드를 전환해서 씁니다.
+        </p>
+        <div className="space-y-3 text-sm leading-relaxed">
+          <div>
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">이미지 → Base64 (인코딩)</p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>이미지 파일을 업로드 영역에 끌어다 놓거나 클릭해서 선택합니다.</li>
+              <li>업로드된 이미지 미리보기와 함께 Base64 문자열이 바로 생성됩니다.</li>
+              <li><strong>Data URL 접두사 포함</strong> 체크박스로 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">data:image/png;base64,</code> 같은 앞부분을 붙일지 뺄지 고릅니다. 체크를 바꾸면 결과가 즉시 다시 표시됩니다.</li>
+              <li>출력 옆에 표시되는 크기(B/KB/MB)를 확인하고 복사 버튼으로 가져갑니다.</li>
+            </ol>
+          </div>
+          <div>
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">Base64 → 이미지 (디코딩)</p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Base64 문자열을 입력창에 붙여 넣습니다. 접두사가 있어도 되고 없어도 됩니다.</li>
+              <li><strong>변환</strong>을 누르면 시작 문자로 형식을 추정해 이미지를 불러오고 미리보기를 보여 줍니다.</li>
+              <li>정상적으로 표시되면 <strong>다운로드</strong> 버튼으로 파일을 저장하고, 다른 값을 넣으려면 <strong>초기화</strong>를 누릅니다.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ Base64 인코딩 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-2">
+          이미지 파일은 0과 1로 이뤄진 바이너리 데이터라서 그대로는 HTML이나 JSON 같은 텍스트 안에 넣을 수 없습니다.
+          Base64는 바이너리를 <strong>3바이트(24비트)씩 묶어 6비트 4조각</strong>으로 나눈 뒤, 각 조각을
+          A~Z, a~z, 0~9, +, / 로 이뤄진 64개 문자 중 하나로 바꾸는 방식입니다.
+          마지막 묶음이 3바이트가 안 되면 끝에 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">=</code> 패딩이 붙습니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          3바이트가 4글자가 되므로 결과는 원본의 약 4/3배가 됩니다. 아래는 계산상 대략적인 크기 예시입니다(접두사 제외).
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">원본 크기</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Base64 크기(약)</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">인라인 적합도</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">3KB 아이콘</td><td className="py-2 px-2">4KB</td><td className="py-2 px-2">적합</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">30KB 배너</td><td className="py-2 px-2">40KB</td><td className="py-2 px-2">상황에 따라</td></tr>
+              <tr><td className="py-2 px-2">300KB 사진</td><td className="py-2 px-2">400KB</td><td className="py-2 px-2">외부 파일 권장</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 실제 활용 사례
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>CSS 스프라이트 대체</strong> — 작은 아이콘을 스타일시트에 직접 넣어 별도 이미지 요청을 줄입니다.</li>
+          <li><strong>단일 파일 보고서</strong> — 차트나 로고를 HTML 하나에 담아 첨부 파일 없이 공유할 때 씁니다.</li>
+          <li><strong>API 요청 본문</strong> — JSON 필드로 이미지를 주고받는 API에는 접두사 없는 순수 Base64를 넣는 경우가 많습니다.</li>
+          <li><strong>디버깅</strong> — 로그나 응답에 찍힌 Base64 값이 실제로 어떤 이미지인지 디코딩 모드로 바로 확인할 수 있습니다.</li>
+          <li><strong>테스트 데이터</strong> — 단위 테스트나 목업에 작은 이미지를 문자열 상수로 넣어 둘 때 유용합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 이미지 형식별 Base64 시그니처
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -280,6 +352,18 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 알아 둘 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>자동 감지 범위</strong> — 접두사 없는 입력은 JPEG, PNG, GIF, WebP 네 가지만 시작 문자로 추정하고, 그 외에는 PNG로 가정합니다. SVG나 BMP 등은 접두사를 붙인 Data URL 형태로 넣는 게 안전합니다.</li>
+          <li><strong>표시 크기 기준</strong> — 출력 옆 크기는 원본 파일이 아니라 생성된 문자열(접두사 포함 여부 반영)의 바이트 수입니다.</li>
+          <li><strong>이미지 편집 없음</strong> — 리사이즈나 압축은 하지 않고 업로드한 파일을 그대로 인코딩합니다. 용량을 줄이려면 먼저 이미지를 압축한 뒤 변환하세요.</li>
+          <li><strong>보안 의미 없음</strong> — Base64는 암호화가 아니라 표기 방식일 뿐이라 누구나 원래 이미지로 되돌릴 수 있습니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -294,6 +378,14 @@ function SeoContent() {
           {
             question: 'Base64 문자열에서 이미지 형식을 알 수 있나요?',
             answer: '네, Base64 시작 문자로 이미지 형식을 추측할 수 있습니다. 이 도구는 /9j/(JPEG), iVBOR(PNG) 등 시그니처를 자동 감지합니다.',
+          },
+          {
+            question: '"유효하지 않은 이미지 데이터" 오류가 나요.',
+            answer: '문자열 일부가 잘렸거나, 복사 과정에서 따옴표·변수명 같은 다른 텍스트가 섞인 경우가 흔합니다. 앞뒤 불필요한 문자를 지우고 전체 값을 다시 붙여 넣어 보세요. 접두사의 MIME 타입이 실제 형식과 다른지도 확인해 보면 좋습니다.',
+          },
+          {
+            question: '다운로드한 파일 이름이 항상 .png인 이유는 뭔가요?',
+            answer: '다운로드 파일명은 decoded_image.png로 고정되어 있지만 내용은 입력한 데이터 그대로입니다. JPEG나 WebP 데이터였다면 파일 확장자를 원래 형식에 맞게 바꿔 주면 됩니다.',
           },
         ]}
       />

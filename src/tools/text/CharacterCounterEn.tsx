@@ -378,7 +378,50 @@ function SeoContent() {
           It's essential for checking platform limits like <strong>Twitter (280)</strong>, <strong>Instagram captions (2,200)</strong>, and YouTube titles (100 characters).
           It also helps optimize SEO meta tags by keeping the <strong>title under 60 characters</strong>
           and the <strong>description within 155-160 characters</strong>.
+          Writers, students, marketers, and developers use it to hit word targets, trim copy to fit a field, or check how much storage a string will take.
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use This Tool
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Paste or type your text</strong> into the input box. Click <strong>Example</strong> to load a sample paragraph if you just want to see how it works.</li>
+          <li><strong>Read the Basic Stats</strong>: characters, characters without spaces, words, sentences, paragraphs, lines, bytes, and estimated reading time all update as you type.</li>
+          <li><strong>Open the SEO Analysis tab</strong> to see whether your text falls inside the recommended range for a title tag (50-60) or meta description (150-160), along with average sentence length.</li>
+          <li><strong>Open the Platforms tab</strong> to compare your text against ten limits, including X, Instagram, YouTube, LinkedIn, and TikTok. Bars turn yellow near the limit and red when you go over, with the exact overage shown.</li>
+          <li><strong>Share or clear</strong>: create a share link for your result, or press <strong>Clear</strong> to start fresh.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 How Each Number Is Calculated
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Different counters often disagree by a few units because they define a &quot;word&quot; or &quot;sentence&quot; differently. Here are the rules this tool uses:
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Metric</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Rule</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-3 py-2">Characters</td><td className="px-3 py-2">Every character, including spaces and line breaks</td></tr>
+              <tr><td className="px-3 py-2">No Spaces</td><td className="px-3 py-2">Total minus spaces, tabs, and line breaks</td></tr>
+              <tr><td className="px-3 py-2">Words</td><td className="px-3 py-2">Chunks of text separated by whitespace</td></tr>
+              <tr><td className="px-3 py-2">Sentences</td><td className="px-3 py-2">Segments ending in a period, exclamation mark, or question mark</td></tr>
+              <tr><td className="px-3 py-2">Paragraphs</td><td className="px-3 py-2">Blocks separated by at least one blank line</td></tr>
+              <tr><td className="px-3 py-2">Lines</td><td className="px-3 py-2">Number of line breaks plus one</td></tr>
+              <tr><td className="px-3 py-2">Bytes</td><td className="px-3 py-2">Size of the text encoded as UTF-8</td></tr>
+              <tr><td className="px-3 py-2">Read Time</td><td className="px-3 py-2">Words divided by 250, rounded up to the next minute</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
@@ -405,14 +448,59 @@ function SeoContent() {
           while <strong>CJK characters (Chinese, Japanese, Korean) use 3 bytes</strong>. <strong>Emojis can use 4 bytes</strong>.
           This matters for database field limits, API payload sizes, or SMS messages (160 characters standard, 70 for Unicode).
         </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Sample input</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Characters</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Bytes (UTF-8)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-3 py-2">Hello</td><td className="px-3 py-2">5</td><td className="px-3 py-2">5 B</td></tr>
+              <tr><td className="px-3 py-2">café</td><td className="px-3 py-2">4</td><td className="px-3 py-2">5 B</td></tr>
+              <tr><td className="px-3 py-2">Hello world!</td><td className="px-3 py-2">12</td><td className="px-3 py-2">12 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          Accented letters such as &quot;é&quot; take 2 bytes in UTF-8, so text with diacritics is slightly larger than its character count suggests.
+        </p>
       </section>
 
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">💡 Writing tip</p>
         <p className="text-indigo-800 dark:text-indigo-300">
-          For SEO, aim for a <strong>title under 60 characters</strong> and a <strong>meta description under 160</strong> so they aren't truncated in search results.
+          For SEO, aim for a <strong>title under 60 characters</strong> and a <strong>meta description under 160</strong> so they aren&apos;t truncated in search results.
         </p>
       </div>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Practical Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Essays and applications</strong>: college essays, scholarship forms, and cover letter fields often set a word or character cap. Check both counts before you submit.</li>
+          <li><strong>Social media drafts</strong>: write a caption once and see at a glance whether it fits X, Instagram, LinkedIn, or TikTok.</li>
+          <li><strong>SEO copywriting</strong>: test title tags and meta descriptions against the recommended ranges before publishing a page.</li>
+          <li><strong>Developer checks</strong>: confirm a string fits a VARCHAR column, a form field, or an API payload limit by looking at the byte size.</li>
+          <li><strong>Editing for clarity</strong>: use average sentence length to spot passages that may be hard to read and split them up.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Platforms may count differently</strong>: X weights some characters (such as CJK) as two and shortens links to a fixed length, so always do a final check inside the app itself.</li>
+          <li><strong>Emojis can count as 2 or more</strong>: most emojis are stored as multiple code units, so a single emoji may add 2 or more to the character count.</li>
+          <li><strong>SEO length is approximate</strong>: search engines truncate titles and snippets by pixel width, not by an exact character number.</li>
+          <li><strong>Sentence detection is punctuation-based</strong>: decimals like &quot;3.5&quot; or abbreviations like &quot;e.g.&quot; can split a sentence early.</li>
+          <li><strong>Reading time is an estimate</strong>: 250 words per minute is a common average; dense or technical writing takes longer.</li>
+        </ul>
+      </section>
 
       <FaqSection
         title="Frequently Asked Questions"
@@ -428,6 +516,14 @@ function SeoContent() {
           {
             question: 'Is my text sent to any server?',
             answer: 'No, all counting is done locally in your browser using JavaScript. Your text never leaves your device, ensuring complete privacy.',
+          },
+          {
+            question: 'Do line breaks count as characters?',
+            answer: 'Yes. Each line break counts as one character and one byte. It is removed from the no-spaces count, and a blank line between blocks starts a new paragraph.',
+          },
+          {
+            question: 'What does the share link contain?',
+            answer: 'The share link encodes your text after the # in the URL, so anyone who opens it sees the same text and stats. Avoid sharing links for private or sensitive content, and note that long texts create long URLs.',
           },
         ]}
       />

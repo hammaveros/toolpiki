@@ -158,6 +158,21 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 퍼센트 계산기 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>계산 모드 선택</strong>: 상단 4개 버튼 중 구하려는 값에 맞는 모드를 고릅니다. 버튼 아래에 해당 모드의 공식이 작게 표시됩니다.</li>
+          <li><strong>첫 번째 값 입력</strong>: 모드에 따라 입력칸 이름이 퍼센트, 부분값, 원래 값 등으로 바뀝니다. 라벨을 확인하고 숫자만 입력하세요.</li>
+          <li><strong>두 번째 값 입력</strong>: 기준값, 전체값, 증가율, 감소율 중 하나를 입력합니다. % 기호는 붙이지 않고 숫자만 넣으면 됩니다.</li>
+          <li><strong>결과와 공식 확인</strong>: 두 칸이 모두 채워지면 별도 버튼 없이 바로 결과가 나오고, 아래에 실제 대입된 계산식이 함께 표시됩니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          결과는 소수점 둘째 자리까지 표시되며, 큰 숫자는 천 단위 구분 기호가 붙어 읽기 쉽게 나옵니다. 값을 바꾸면 결과가 실시간으로 다시 계산되므로 여러 조건을 빠르게 비교해 볼 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 퍼센트 계산 유형
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -177,6 +192,36 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 퍼센트의 원리와 계산 예시
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          퍼센트(%)는 &quot;100을 기준으로 했을 때 얼마인가&quot;를 나타내는 비율입니다. 20%는 0.2, 3%는 0.03과 같으므로, 퍼센트 계산은 결국 <strong>퍼센트 값을 100으로 나눈 소수를 곱하거나 나누는 일</strong>입니다. 증가는 1에 비율을 더한 값(1.1, 1.25 등)을, 감소는 1에서 비율을 뺀 값(0.9, 0.85 등)을 곱한다고 기억하면 대부분의 문제가 풀립니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">상황</th>
+                <th className="text-left py-2 px-2">모드와 입력</th>
+                <th className="text-left py-2 px-2">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">시험 60문제 중 42문제 정답</td><td className="py-2 px-2">A는 B의 몇 %? (42, 60)</td><td className="py-2 px-2">정답률 70%</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">공급가 10만원에 부가세 10%</td><td className="py-2 px-2">A에서 B% 증가 (100000, 10)</td><td className="py-2 px-2">110,000원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">프리랜서 100만원, 3.3% 원천징수</td><td className="py-2 px-2">A에서 B% 감소 (1000000, 3.3)</td><td className="py-2 px-2">실수령 967,000원</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">월 매출 800만 → 920만</td><td className="py-2 px-2">A는 B의 몇 %? (920, 800)</td><td className="py-2 px-2">115% → 15% 증가</td></tr>
+              <tr><td className="py-2 px-2 font-medium">10만원 상품에 10% 후 20% 쿠폰</td><td className="py-2 px-2">감소 2회 (100000, 10) → (90000, 20)</td><td className="py-2 px-2">72,000원 (총 28% 할인)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          네 번째 예시처럼 이 도구에는 증감률 전용 모드가 없지만, &quot;나중 값 ÷ 처음 값&quot;을 구한 뒤 100%를 빼면 증감률이 됩니다. 결과가 100%보다 작으면 그만큼 감소한 것입니다(예: 85%면 15% 감소).
+        </p>
       </section>
 
       <section>
@@ -239,6 +284,19 @@ function SeoContent() {
           <li><strong>학업/시험</strong>: 점수 환산, 출석률, 정답률, 등수 백분위(상위 몇 %)</li>
           <li><strong>건강</strong>: 체지방률 변화, 목표 체중까지의 감량 비율</li>
           <li><strong>투자</strong>: 수익률, 손실률, 매수가 대비 현재가 등락률</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 계산할 때 주의할 점
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>기준값 확인</strong>: 퍼센트는 항상 &quot;무엇의&quot; 퍼센트인지가 중요합니다. 같은 차이라도 어느 값을 분모로 두느냐에 따라 결과가 달라집니다.</li>
+          <li><strong>전체값 0 입력 금지</strong>: &quot;A는 B의 몇 %?&quot; 모드에서 B에 0을 넣으면 0으로 나누게 되어 의미 있는 결과가 나오지 않습니다.</li>
+          <li><strong>100% 넘는 감소</strong>: 감소율에 100보다 큰 값을 넣으면 결과가 음수가 됩니다. 가격처럼 음수가 될 수 없는 값이라면 입력을 다시 확인하세요.</li>
+          <li><strong>반올림 오차</strong>: 화면에는 소수점 둘째 자리까지만 표시되므로, 결과를 다음 계산에 다시 넣으면 아주 작은 오차가 생길 수 있습니다. 금액 정산처럼 정확도가 중요한 경우 최종 단계에서 한 번만 반올림하는 것이 좋습니다.</li>
+          <li><strong>세율·수수료는 최신 기준으로</strong>: 부가세, 원천징수 비율 등은 예시일 뿐이며 실제 적용 비율은 상황과 제도에 따라 다를 수 있습니다.</li>
         </ul>
       </section>
 

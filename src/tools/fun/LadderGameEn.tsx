@@ -642,6 +642,47 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How to Use (Step by Step)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">Enter participants</strong> — type names in the settings box, separated by commas. You need at least 2 and at most 8.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Enter results</strong> — list exactly as many outcomes as there are participants. As soon as the counts match, the ladder updates automatically; if they do not, a message tells you how many of each you currently have.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Shuffle if you like</strong> — &quot;Shuffle Results&quot; randomizes the order of the outcome slots and builds a fresh ladder, which helps when the order you typed things in feels like it might matter.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Click a name</strong> — a ball travels down the ladder and draws its route in red. When it lands, the name button shows the result and the result slot shows the name.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Reveal All</strong> — calculates every remaining path at once, lists who got what, and shows the share buttons.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Play again</strong> — &quot;Regenerate&quot; draws a new ladder with the same names, while &quot;Reset&quot; returns everything to the default example.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How Amidakuji Works: Why Everyone Gets Exactly One Result
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The ladder game is known as <strong>Amidakuji</strong> in Japan and <strong>ghost leg</strong> in many English-speaking communities. The rule is simple: start at the top of your column, move straight down, and whenever you hit a horizontal rung, cross it to the neighboring column and keep going down.
+        </p>
+        <p className="text-sm leading-relaxed mb-3">
+          The key insight is that <strong>every rung simply swaps two neighboring positions</strong>. Whoever was on the left moves to the right, and whoever was on the right moves to the left. Nothing is merged and nothing is lost, so a stack of swaps can only rearrange the starting order. Mathematically, the finished ladder is a permutation.
+        </p>
+        <p className="text-sm leading-relaxed">
+          That is why <strong>two different starting points can never end at the same result</strong>. When the number of participants equals the number of outcomes, each outcome goes to exactly one person with no duplicates and no empty slots. It works like drawing straws, but with a visible route that anyone can trace afterward, which makes the result easier to accept.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           Use Case Examples
         </h2>
         <div className="overflow-x-auto">
@@ -681,6 +722,44 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          How This Tool Builds the Ladder
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li>
+            <strong className="text-gray-900 dark:text-white">Height scales with the group</strong> — the ladder has between 8 and 14 levels where rungs can appear, growing as you add participants so routes take more turns.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">No touching rungs</strong> — two rungs are never placed side by side at the same height, so there is never a point where a path could go both left and right.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">A minimum number of rungs</strong> — a sparse ladder would send most people straight down to the slot below them, so rungs are added until the ladder is reasonably busy.
+          </li>
+          <li>
+            <strong className="text-gray-900 dark:text-white">Hidden middle by default</strong> — at first only the top and bottom ends of the columns are visible. The rungs appear as soon as someone clicks a name or you press Reveal All.
+          </li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          The share link stores only <strong>who received which result</strong>, not the shape of the ladder. Anyone who opens it sees the final pairings already revealed, but cannot replay the same ladder.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          Running a Draw Nobody Argues About
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Disputes usually come from the process rather than the result. A few habits keep things clean:
+        </p>
+        <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong>Lock in names and outcomes first</strong> — editing the list after the ladder is drawn invites suspicion.</li>
+          <li><strong>Pick starting spots before anyone sees the rungs</strong> — keep &quot;Hide middle section&quot; on so nobody can trace a favorable route.</li>
+          <li><strong>Agree on redo rules in advance</strong> — for example, &quot;one regenerate allowed, then it is final.&quot;</li>
+          <li><strong>Share the final result</strong> — a link with the pairings avoids memory disagreements later.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           Tips for Using
         </h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
@@ -706,6 +785,14 @@ function SeoContent() {
           {
             question: 'How can I prevent people from seeing results beforehand?',
             answer: 'Enable the "Hide Middle" option to obscure the middle section of the ladder. Paths will only be revealed when someone clicks on a participant, perfect for fair group decisions.',
+          },
+          {
+            question: 'Does choosing a column first give anyone an advantage?',
+            answer: 'No. The rungs are placed randomly, so no starting column is better than another. Still, choose positions before the ladder is visible so nobody suspects that a spot was picked on purpose.',
+          },
+          {
+            question: 'Are names or results sent to a server?',
+            answer: 'No. The ladder is generated and every path is calculated inside your browser. Names and results only leave your device if you share a result link yourself.',
           },
         ]}
       />

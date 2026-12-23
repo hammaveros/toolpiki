@@ -503,36 +503,58 @@ function SeoContent() {
           </strong>{' '}
           미리 녹음된 <strong>오디오 파일을 전혀 사용하지 않고</strong>, 화이트/핑크/브라운 노이즈부터
           빗소리·파도 소리까지 모두 그 자리에서 계산해서 만들어냅니다.
-          <strong>집중, 수면, 이명 완화, 주변 소음 차단</strong> 등 다양한 목적으로 활용됩니다.
+          <strong>집중, 잠들기 전 배경음, 주변 소음 가리기</strong> 등 다양한 목적으로 활용됩니다.
+          회원가입이나 설치 없이 페이지를 열고 재생 버튼만 누르면 바로 들을 수 있습니다.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 핵심 포인트</p>
           <p className="text-blue-800 dark:text-blue-300">
             <strong>수면에는 브라운 노이즈나 파도 소리</strong>가, <strong>집중 작업에는 화이트/핑크 노이즈</strong>가 더 잘 맞는 경향이 있습니다.
+            다만 어떤 소리가 편하게 느껴지는지는 사람마다 차이가 크니 직접 들어보고 고르는 것이 가장 정확합니다.
           </p>
         </div>
       </section>
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>사운드 선택</strong> — 화이트·핑크·브라운 노이즈, 빗소리, 파도 소리 5가지 중 하나를 고릅니다.</li>
+          <li><strong>재생 버튼 누르기</strong> — 누르는 순간 브라우저가 소리를 계산해 바로 재생합니다. 재생 중에 다른 사운드를 누르면 끊김 없이 곧바로 그 소리로 바뀝니다.</li>
+          <li><strong>볼륨 조절</strong> — 슬라이더(0~100%)로 페이지 안의 소리 크기를 맞춥니다. 처음에는 낮게 시작해 조금씩 올리는 편이 좋습니다.</li>
+          <li><strong>수면 타이머 설정(선택)</strong> — 15분·30분·60분 중 하나를 고르면 남은 시간이 표시되고, 시간이 다 되면 자동으로 멈춥니다. 끄기를 선택하면 직접 정지할 때까지 계속 재생됩니다.</li>
+          <li><strong>정지</strong> — 정지 버튼을 누르거나 탭을 닫으면 소리가 멈춥니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 노이즈 색상별 차이
         </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          노이즈의 &lsquo;색깔&rsquo;은 주파수 대역별로 에너지가 어떻게 분포하는지를 빛의 스펙트럼에 빗대어 부르는 이름입니다.
+          화이트 노이즈는 주파수 전 대역에 에너지가 고르게 퍼져 있어(평탄한 스펙트럼) 귀에는 &lsquo;쉬-&rsquo; 하는 밝은 소리로 들립니다.
+          핑크 노이즈는 에너지가 주파수에 반비례(1/f)해서 옥타브가 올라갈 때마다 약 3dB씩 줄어들고, 그 결과 옥타브마다 에너지가 비슷하게 유지되어 귀에는 더 고르고 차분하게 들립니다.
+          브라운 노이즈는 1/f² 특성으로 옥타브당 약 6dB씩 줄어들어 저음이 두드러지며, 멀리서 들리는 폭포나 바람처럼 낮게 웅웅거리는 느낌입니다.
+          이 도구의 핑크·브라운 노이즈는 실시간 계산을 위해 필터로 근사한 것이라 이론적인 곡선과 완전히 같지는 않습니다.
+        </p>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b dark:border-gray-700">
-                <th className="text-left py-2 px-2">종류</th>
-                <th className="text-left py-2 px-2">특징</th>
-                <th className="text-left py-2 px-2">추천 용도</th>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">종류</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">특징</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">추천 용도</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">화이트 노이즈</td><td>모든 주파수가 균일, 가장 밝고 날카로운 소리</td><td>집중, 주변 소음 차단</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">핑크 노이즈</td><td>고음으로 갈수록 에너지 감소, 자연스러운 소리</td><td>학습, 가벼운 배경음</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">브라운 노이즈</td><td>저음 위주, 가장 부드럽고 묵직함</td><td>수면, 이명 완화</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">빗소리</td><td>필터링된 화이트 노이즈 + 미세한 변화</td><td>휴식, 독서</td></tr>
-              <tr><td className="py-2 px-2 font-medium">파도 소리</td><td>브라운 노이즈 + 느린 볼륨 변조</td><td>명상, 이완</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">화이트 노이즈</td><td className="py-2 px-2">모든 주파수가 균일, 가장 밝고 날카로운 소리</td><td className="py-2 px-2">집중, 주변 소음 차단</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">핑크 노이즈</td><td className="py-2 px-2">고음으로 갈수록 에너지 감소(옥타브당 약 -3dB), 자연스러운 소리</td><td className="py-2 px-2">학습, 가벼운 배경음</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">브라운 노이즈</td><td className="py-2 px-2">저음 위주(옥타브당 약 -6dB), 가장 부드럽고 묵직함</td><td className="py-2 px-2">수면 전 배경음, 낮은 소리 선호 시</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">빗소리</td><td className="py-2 px-2">필터링된 화이트 노이즈 + 미세한 변화</td><td className="py-2 px-2">휴식, 독서</td></tr>
+              <tr><td className="py-2 px-2 font-medium">파도 소리</td><td className="py-2 px-2">브라운 노이즈 + 느린 볼륨 변조</td><td className="py-2 px-2">명상, 이완</td></tr>
             </tbody>
           </table>
         </div>
@@ -556,13 +578,43 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
-          💡 효과적으로 사용하는 팁
+          🏠 이런 상황에서 활용해 보세요
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>볼륨은 낮게</strong>: 대화 소리보다 낮은 볼륨이 장시간 청취에 안전합니다.</li>
+          <li><strong>집중이 필요할 때</strong> — 카페나 사무실처럼 말소리가 띄엄띄엄 들리는 환경에서 일정한 노이즈를 깔아 두면 갑작스러운 소리가 덜 두드러집니다. 공부나 문서 작업에는 화이트·핑크 노이즈를 많이 씁니다.</li>
+          <li><strong>잠들기 전</strong> — 조용한 방에서는 작은 소리도 크게 느껴질 수 있어, 낮고 부드러운 브라운 노이즈나 파도 소리를 작게 틀어 두는 사람이 많습니다. 수면 타이머를 함께 쓰면 밤새 켜 두지 않아도 됩니다.</li>
+          <li><strong>소음 마스킹</strong> — 층간 소음, 냉장고·에어컨 소리, 바깥 차량 소리처럼 신경 쓰이는 소리를 완전히 없애지는 못하지만, 비슷한 대역의 노이즈로 덮어 덜 거슬리게 만드는 데 쓸 수 있습니다. 낮은 진동음에는 브라운, 높은 잡음에는 화이트 쪽이 더 잘 덮는 편입니다.</li>
+          <li><strong>휴식·명상</strong> — 빗소리와 파도 소리는 볼륨과 음색이 천천히 변해 단조로운 노이즈보다 편안하게 느끼는 사람도 있습니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          노이즈가 집중이나 수면에 주는 영향은 연구마다 결과가 엇갈리고 개인차가 큽니다. 오히려 거슬린다고 느끼는 사람도 있으니, 효과가 없다면 다른 종류로 바꾸거나 사용하지 않는 것이 맞습니다.
+          이 도구는 의료기기가 아니며, 수면 장애나 이명 같은 증상이 계속된다면 전문의와 상담하세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛡️ 안전하게 사용하기
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>볼륨은 낮게</strong>: 대화 소리보다 낮은 볼륨이 장시간 청취에 안전합니다. 노이즈는 계속 같은 크기로 들리기 때문에 귀가 쉽게 익숙해져 점점 볼륨을 올리게 되는 점도 주의하세요.</li>
+          <li><strong>실제 크기는 기기 볼륨과 함께 결정</strong>: 슬라이더는 페이지 안의 소리 크기만 조절합니다. 스마트폰·PC의 시스템 볼륨이 높으면 슬라이더가 낮아도 크게 들릴 수 있습니다.</li>
+          <li><strong>이어폰 장시간 사용 주의</strong>: 이어폰은 소리가 고막 가까이에서 나기 때문에 같은 설정이라도 더 크게 전달됩니다. 오래 들을 때는 중간중간 귀를 쉬게 하고, 가능하면 스피커로 듣는 편이 귀에 부담이 적습니다.</li>
           <li><strong>수면 타이머 활용</strong>: 잠들고 나서까지 계속 재생될 필요가 없다면 15~30분으로 설정하세요.</li>
+          <li><strong>아기 곁에서 쓸 때</strong>: 기기를 아이 머리 바로 옆이 아닌 떨어진 곳에 두고, 볼륨은 최대한 낮게 유지하세요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
           <li><strong>탭을 열어두기</strong>: 브라우저 탭을 닫으면 재생이 즉시 멈춥니다.</li>
-          <li><strong>헤드폰보다 스피커</strong>: 장시간 배경음으로 쓸 때는 스피커 재생이 귀에 덜 부담됩니다.</li>
+          <li><strong>한 번에 한 가지 사운드</strong>: 여러 소리를 섞어 듣는 믹싱 기능은 없습니다.</li>
+          <li><strong>모노 재생</strong>: 소리는 한 채널(모노)로 만들어져 좌우 공간감은 없습니다.</li>
+          <li><strong>합성음이라 실제 녹음과 다름</strong>: 빗소리·파도 소리는 노이즈를 가공해 흉내 낸 것으로, 실제 자연 녹음처럼 빗방울 하나하나나 새소리 같은 디테일은 없습니다.</li>
+          <li><strong>짧은 구간 반복</strong>: 노이즈는 몇 초 길이의 구간을 반복 재생하는 방식이라, 아주 집중해서 들으면 반복이 느껴질 수 있습니다.</li>
         </ul>
       </section>
 
@@ -574,12 +626,8 @@ function SeoContent() {
             answer: '아니요. 오디오 파일이나 네트워크 요청이 전혀 없습니다. Web Audio API로 브라우저 안에서 실시간으로 파형을 계산해 만들어냅니다.',
           },
           {
-            question: '화이트, 핑크, 브라운 노이즈의 차이가 뭔가요?',
-            answer: '화이트는 모든 주파수가 고르게 섞인 가장 밝은 소리이고, 핑크는 고음이 줄어든 자연스러운 소리, 브라운은 저음 위주의 가장 부드럽고 낮은 소리입니다. 숫자가 뒤로 갈수록(화이트→핑크→브라운) 더 어둡고 낮게 들립니다.',
-          },
-          {
             question: '재생 중에 탭을 다른 창으로 전환해도 소리가 계속 나나요?',
-            answer: '네, 다른 탭이나 창을 보고 있어도 오디오는 계속 재생됩니다. 다만 탭 자체를 닫으면 즉시 멈춥니다.',
+            answer: 'PC에서는 다른 탭이나 창을 보고 있어도 오디오가 계속 재생됩니다. 다만 탭 자체를 닫으면 즉시 멈춥니다. 모바일에서는 화면을 끄거나 다른 앱으로 넘어가면 브라우저와 OS의 절전 정책에 따라 소리가 멈출 수 있습니다.',
           },
           {
             question: '수면 타이머를 켠 상태에서 사운드를 바꾸면 타이머가 초기화되나요?',
@@ -588,6 +636,10 @@ function SeoContent() {
           {
             question: '소리가 갑자기 끊기거나 클릭 잡음이 들려요.',
             answer: '노이즈 버퍼가 반복 재생(loop)되는 경계 지점에서 아주 미세한 불연속이 생길 수 있습니다. 대부분 알아채기 어려운 수준이며, 신경 쓰인다면 볼륨을 조금 낮춰보세요.',
+          },
+          {
+            question: '재생 버튼을 눌렀는데 소리가 안 나요.',
+            answer: '기기가 무음 모드인지, 시스템 볼륨과 페이지의 볼륨 슬라이더가 0이 아닌지 확인해 보세요. 브라우저는 사용자가 버튼을 누른 뒤에만 오디오를 시작하도록 제한하므로, 그래도 안 되면 정지 후 다시 재생하거나 페이지를 새로고침해 보세요.',
           },
         ]}
       />

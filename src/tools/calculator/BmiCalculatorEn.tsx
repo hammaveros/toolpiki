@@ -213,6 +213,50 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 How to Use This Calculator
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Enter your <strong>height in centimeters</strong> (for example, 170). The calculator converts it to meters for you.</li>
+          <li>Enter your <strong>weight in kilograms</strong> (for example, 65 or 65.5; decimals are accepted).</li>
+          <li>Click <strong>Calculate</strong>, or press <strong>Enter</strong> in either field.</li>
+          <li>Read the result cards: your <strong>BMI value and category</strong>, the <strong>normal weight range</strong> for your height, your <strong>ideal weight</strong>, and how many kilograms separate you from that ideal weight.</li>
+          <li>Check the <strong>BMI range bar</strong> at the bottom, where a small arrow marks where your value falls.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          If you change either value, the previous result is hidden until you calculate again. Everything is computed
+          directly in your browser; your height and weight are not sent to a server or saved.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 The BMI Formula with Worked Examples
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          BMI equals <strong>weight (kg) ÷ (height (m) × height (m))</strong>. Height must be in meters before it is squared,
+          and the result is rounded to one decimal place. Along with BMI, this tool calculates three related numbers:
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside mb-3">
+          <li><strong>Normal weight range</strong>: the weights that give a BMI from 18.5 to 25 at your height (18.5 × height² to 25 × height²)</li>
+          <li><strong>Ideal weight</strong>: the weight that corresponds to a BMI of 22 (22 × height²)</li>
+          <li><strong>To reach ideal weight</strong>: the difference between your current weight and that ideal weight</li>
+        </ul>
+        <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm leading-relaxed space-y-1">
+          <p className="font-semibold text-gray-900 dark:text-white">Example 1: 180 cm, 70 kg</p>
+          <p>Height² = 1.8 × 1.8 = 3.24</p>
+          <p>BMI = 70 ÷ 3.24 ≈ <strong>21.6, Normal</strong></p>
+          <p>Normal weight range = 18.5 × 3.24 to 25 × 3.24 ≈ <strong>59.9 to 81.0 kg</strong></p>
+          <p>Ideal weight = 22 × 3.24 ≈ <strong>71.3 kg</strong> (about 1.3 kg above the current weight)</p>
+        </div>
+        <div className="mt-3 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4 text-sm leading-relaxed space-y-1">
+          <p className="font-semibold text-gray-900 dark:text-white">Example 2: 175 cm, 80 kg</p>
+          <p>Height² = 1.75 × 1.75 = 3.0625</p>
+          <p>BMI = 80 ÷ 3.0625 ≈ <strong>26.1, Overweight</strong></p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 WHO BMI Classification
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -233,6 +277,12 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+        <p className="text-sm leading-relaxed mt-3">
+          This calculator uses the WHO adult cut-offs above. On the result screen, 30 to 34.9 is labeled <strong>Obese</strong> and
+          35 or higher is labeled <strong>Severely Obese</strong>. Some Asian guidelines, such as the Asia-Pacific criteria used in
+          Korea, set lower thresholds (normal up to 22.9, overweight from 23, obesity from 25). That means a BMI of 24 counts as
+          Normal here but as Overweight under those regional standards, so always check which table a source is using.
+        </p>
       </section>
 
       <section>
@@ -245,6 +295,24 @@ function SeoContent() {
           <li><strong>Age/gender differences</strong>: Same BMI means different things for elderly vs young adults</li>
           <li><strong>Not applicable for pregnancy</strong>: BMI standards do not apply during pregnancy</li>
         </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          Because of these gaps, BMI works best alongside other measurements. Waist circumference shows how much fat is
+          stored around the abdomen, and a body composition scan estimates the share of fat versus lean mass. Looking at
+          the trend of your numbers over several months usually tells you more than a single reading.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🩺 Reading Your Result Responsibly
+        </h2>
+        <p className="text-sm leading-relaxed">
+          BMI was designed as a quick screening measure for populations, not as a diagnosis for individuals. The result from
+          this calculator is <strong>for reference only</strong> and is not medical advice. Your actual health risk also depends on
+          blood pressure, blood sugar, cholesterol, activity level, diet, and family history. If your BMI falls in the
+          underweight or obese range, or your weight has changed quickly without an obvious reason, talk to a doctor or
+          another qualified health professional.
+        </p>
       </section>
 
       <FaqSection
@@ -261,6 +329,14 @@ function SeoContent() {
           {
             question: 'Can children and teenagers use these standards?',
             answer: 'No. During growth periods, BMI percentiles by age are used. Adult BMI standards only apply to those 18 years and older.',
+          },
+          {
+            question: 'Can I enter my height in feet and inches or my weight in pounds?',
+            answer: 'This calculator accepts centimeters and kilograms only. Convert first: 1 inch is 2.54 cm, 1 foot is 30.48 cm, and 1 pound is about 0.4536 kg. For example, 5 ft 10 in is 70 inches, or 177.8 cm.',
+          },
+          {
+            question: 'Do I need to reach the exact ideal weight shown?',
+            answer: 'Not necessarily. The ideal weight is simply the weight that matches a BMI of 22. Anywhere inside the normal weight range is classified as Normal, and a sensible personal target should also consider body composition and overall health.',
           },
         ]}
       />

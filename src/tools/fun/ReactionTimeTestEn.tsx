@@ -413,23 +413,80 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Click or tap the test area</strong>, or press Space or Enter, to begin.</li>
+          <li>The area turns <strong>yellow</strong> while you wait. The delay before it turns green is <strong>random, roughly 0.4 to 2 seconds</strong>, and changes every round.</li>
+          <li>As soon as it turns <strong>green</strong> and shows &quot;Click Now!&quot;, click as fast as you can. The time in between becomes your score for that round.</li>
+          <li>The next round starts right away, and the waiting screen shows your previous time with its rating.</li>
+          <li>If you click before the color changes, you will see <strong>&quot;Too Soon!&quot;</strong> and the test resets to round 1.</li>
+          <li>After 5 rounds you get your <strong>average, fastest (Min) and slowest (Max)</strong> times plus a per-round list. Use Copy or the share buttons to keep or send your result.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Reaction Time Benchmarks
         </h2>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b dark:border-gray-700">
-                <th className="text-left py-2 px-2">Response Time</th>
-                <th className="text-left py-2 px-2">Rating</th>
-                <th className="text-left py-2 px-2">Typical Group</th>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Response Time</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Rating</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Typical Group</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">Under 150ms</td><td className="font-medium text-emerald-600">Elite</td><td>Pro gamers, athletes</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">150-200ms</td><td className="font-medium text-green-600">Very Fast</td><td>Experienced gamers</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">200-250ms</td><td className="font-medium text-blue-600">Fast</td><td>Casual gamers</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">250-300ms</td><td className="font-medium text-yellow-600">Average</td><td>General adults</td></tr>
-              <tr><td className="py-2 px-2 font-mono">Over 300ms</td><td className="font-medium text-orange-600">Slow</td><td>Room for improvement</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-mono">Under 150ms</td><td className="font-medium text-emerald-600 dark:text-emerald-400">Elite</td><td>Pro gamers, athletes</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-mono">150-200ms</td><td className="font-medium text-green-600 dark:text-green-400">Very Fast</td><td>Experienced gamers</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-mono">200-250ms</td><td className="font-medium text-blue-600 dark:text-blue-400">Fast</td><td>Casual gamers</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-mono">250-300ms</td><td className="font-medium text-yellow-600 dark:text-yellow-400">Average</td><td>General adults</td></tr>
+              <tr><td className="py-2 px-2 font-mono">Over 300ms</td><td className="font-medium text-orange-600 dark:text-orange-400">Slow</td><td>Room for improvement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 How to Read Your Results
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The large number on the result screen is the <strong>average of your 5 rounds</strong>, and the rating label is based on that average.
+          It is also worth looking at the <strong>gap between your Min and Max</strong>. A small gap means your focus stayed steady; one unusually slow round usually means a brief lapse in attention or a delayed input.
+        </p>
+        <p className="text-sm leading-relaxed mb-3">
+          This tool labels an average under 250ms as &quot;Very Fast&quot;, under 300ms as &quot;Fast&quot;, under 350ms as &quot;Average&quot; and anything above as &quot;Slow&quot;.
+          These bands are a bit more generous than the benchmark table above because a browser test always adds some screen and device delay on top of your actual response.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Treat your score as <strong>an approximate value for fun and self-comparison</strong>. It is not a medical test, a driving fitness check or a neurological assessment, and numbers from other websites or devices are not directly comparable.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🖥️ What Affects Your Score
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The number you see is not pure nerve-to-muscle speed. It also includes delays from your hardware, software and environment.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Factor</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Refresh rate</td><td className="py-2 px-2">A 60Hz screen draws a new frame about every 16.7ms, a 144Hz screen about every 6.9ms. Lower refresh rates can show the color change slightly later.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Display processing</td><td className="py-2 px-2">TV picture enhancement modes and some monitor settings delay the image itself. If your screen has a game mode, turning it on helps.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Input device</td><td className="py-2 px-2">Wireless mice, Bluetooth keyboards and touchscreens each register input with different amounts of delay.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Browser and system load</td><td className="py-2 px-2">Many open tabs, background apps or battery saver mode can delay screen updates and inflate your times.</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Condition and focus</td><td className="py-2 px-2">Fatigue, lack of sleep and distractions can move the same person&apos;s results noticeably from one session to the next.</td></tr>
             </tbody>
           </table>
         </div>
@@ -440,11 +497,23 @@ function SeoContent() {
           💡 Tips to Improve Reaction Time
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Get enough sleep</strong>: Sleep deprivation slows reaction time by 20-30%, comparable to a 0.08% blood alcohol level after 17+ hours awake</li>
-          <li><strong>Moderate caffeine</strong>: 100-200mg (1-2 cups of coffee) can sharpen reaction speed by 10-15% temporarily; more than that backfires</li>
-          <li><strong>High refresh monitor</strong>: A 144Hz display shows new frames every 6.9ms versus 16.7ms on a standard 60Hz panel — saves you nearly 10ms of input lag</li>
-          <li><strong>Regular practice</strong>: Aim trainers like Aim Lab or KovaaK's, just 15-20 minutes daily, show measurable improvement within 2-4 weeks</li>
-          <li><strong>Hand warm-up</strong>: A quick 5-minute wrist and finger stretch before a gaming session can shave 10-20ms off your early-round times</li>
+          <li><strong>Get enough sleep</strong>: Sleep deprivation clearly slows reaction time and makes your attention less reliable</li>
+          <li><strong>Moderate caffeine</strong>: A cup or two of coffee can temporarily raise alertness; too much can cause jitters and backfire</li>
+          <li><strong>High refresh monitor</strong>: A 144Hz display shows new frames every 6.9ms versus 16.7ms on a standard 60Hz panel, so changes appear sooner</li>
+          <li><strong>Regular practice</strong>: Short daily sessions, including aim trainers like Aim Lab or KovaaK&apos;s, help your focus and input timing become more consistent</li>
+          <li><strong>Hand warm-up</strong>: A quick wrist and finger stretch before testing can make your first rounds feel less stiff</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Getting a More Reliable Measurement
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Keep the setup the same</strong>: To track progress, use the same device, input method and roughly the same time of day.</li>
+          <li><strong>Run several sets</strong>: One set of 5 rounds can be swayed by luck. Do 2-3 sets and compare their averages.</li>
+          <li><strong>Do not guess the timing</strong>: The delay is random, so anticipating usually ends in a &quot;Too Soon!&quot; reset. Reacting to the actual color change is faster in the long run.</li>
+          <li><strong>Remove distractions</strong>: Mute notifications, close heavy apps and sit squarely in front of the screen to reduce round-to-round variation.</li>
         </ul>
       </section>
 
@@ -453,27 +522,27 @@ function SeoContent() {
           🎮 Pro Esports Reaction Times by Game
         </h2>
         <p className="text-sm leading-relaxed mb-3">
-          Different esports genres demand different reaction profiles. Here is a quick comparison of average pro-level reaction times across major titles:
+          Different esports genres demand different reaction profiles. Here is a rough comparison of commonly cited pro-level reaction times across major titles; these are approximate figures, not official statistics:
         </p>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b dark:border-gray-700">
-                <th className="text-left py-2 px-2">Title</th>
-                <th className="text-left py-2 px-2">Pro Average</th>
-                <th className="text-left py-2 px-2">Reaction Type</th>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Title</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Pro Average</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Reaction Type</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Valorant / CS2</td><td className="font-mono">140-170ms</td><td>Pure click-timing, peeker's advantage</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">League of Legends</td><td className="font-mono">160-200ms</td><td>Skill-shot dodging, prediction-heavy</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Overwatch 2</td><td className="font-mono">150-180ms</td><td>Tracking aim + instant flicks</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Fighting games (Tekken)</td><td className="font-mono">130-160ms</td><td>Frame-level reactions (1 frame = 16.6ms)</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Valorant / CS2</td><td className="font-mono">140-170ms</td><td>Pure click-timing, peeker&apos;s advantage</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">League of Legends</td><td className="font-mono">160-200ms</td><td>Skill-shot dodging, prediction-heavy</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Overwatch 2</td><td className="font-mono">150-180ms</td><td>Tracking aim + instant flicks</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Fighting games (Tekken)</td><td className="font-mono">130-160ms</td><td>Frame-level reactions (1 frame is about 16.7ms at 60fps)</td></tr>
               <tr><td className="py-2 px-2 font-medium">F1 / sim racing</td><td className="font-mono">170-220ms</td><td>Steering correction under sustained focus</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-500 mt-2">Note: in real matches, prediction and game-sense beat raw reaction time — top pros are not always the fastest, just the most consistent.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Note: in real matches, prediction and game-sense beat raw reaction time — top pros are not always the fastest, just the most consistent.</p>
       </section>
 
       <FaqSection
@@ -481,15 +550,23 @@ function SeoContent() {
         faqs={[
           {
             question: 'Is reaction time genetic or can it be trained?',
-            answer: 'Basic neural response speed is genetic, but prediction and decision-making speed can be improved through training. Even pro gamers improve their reaction times through consistent practice.',
+            answer: 'Basic neural response speed varies from person to person, but prediction and decision-making speed can be improved through training. Even pro gamers improve their reaction times through consistent practice.',
           },
           {
             question: 'Does reaction time decrease with age?',
-            answer: 'Yes, reaction time typically starts declining after mid-20s. However, regular exercise and cognitive activities can slow this decline significantly.',
+            answer: 'Reaction time generally tends to slow gradually with age. Regular exercise, good sleep and staying active can help you keep it in good shape.',
           },
           {
             question: 'Why are my mobile and PC results different?',
-            answer: 'Input device latency differs. Touchscreens have 10-50ms delay while mice have 1-10ms delay, so PC results may appear faster.',
+            answer: 'Touchscreens and phone displays add different amounts of delay than a mouse and monitor. Touch input is usually registered a little later, so PC results often come out faster.',
+          },
+          {
+            question: 'Why does the wait before green change every round?',
+            answer: 'To stop you from memorizing the timing and clicking early. Each round picks a random delay of roughly 0.4 to 2 seconds, so the only way to score well is to react to the color change itself.',
+          },
+          {
+            question: 'What does the share link contain?',
+            answer: 'Only your per-round times and average, stored inside the link itself. Anyone who opens it sees the same result screen and can then start their own test.',
           },
         ]}
       />

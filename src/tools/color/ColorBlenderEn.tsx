@@ -255,6 +255,80 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Set <strong>Color 1</strong> and <strong>Color 2</strong>. Use the color picker, or paste a 6-digit HEX code such as <code className="px-1 rounded bg-gray-100 dark:bg-gray-800">#3B82F6</code> into the text field next to it.</li>
+          <li>Click <strong>Swap Colors</strong> if you want the sequence to run in the opposite direction. The result list and the CSS variable order flip as well.</li>
+          <li>Enter a number from 1 to 20 in the <strong>Steps</strong> field. This is the number of intermediate colors inserted between your two colors, so the result always contains steps + 2 colors, including both endpoints.</li>
+          <li>Check the <strong>Midpoint Color</strong> card for the exact 50% mix of the two colors and copy it with one click.</li>
+          <li>In the <strong>Blending Result</strong> bar, click any swatch to copy its HEX code to the clipboard. Use <strong>Copy All</strong> to grab the whole sequence as a comma-separated list.</li>
+          <li>Copy the declarations in the <strong>CSS Variables</strong> box, which start at <code className="px-1 rounded bg-gray-100 dark:bg-gray-800">--blend-0</code>, and paste them into your stylesheet.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔬 How the Math Works: RGB Linear Interpolation
+        </h2>
+        <p className="text-sm leading-relaxed">
+          Of the methods in the comparison table above, this tool uses <strong>RGB linear interpolation</strong>. Each color is split into red, green and blue channels with values from 0 to 255.
+          For a ratio t, every channel is calculated as <strong>result = start + (end − start) × t</strong>, rounded to the nearest whole number, and converted back to HEX.
+          The ratio t runs from 0 to 1 in (steps + 1) equal slices, so the spacing between neighboring colors is always even.
+        </p>
+        <p className="text-sm leading-relaxed mt-3">
+          Take the default pair as an example: <strong>#3B82F6</strong> (R 59, G 130, B 246) and <strong>#EF4444</strong> (R 239, G 68, B 68).
+          The midpoint is R (59+239)/2 = 149, G (130+68)/2 = 99 and B (246+68)/2 = 157, which gives <strong>#95639D</strong>.
+          You get a purple between the blue and the red, but it looks noticeably less saturated than either endpoint. That muted middle is the typical signature of RGB blending.
+        </p>
+        <div className="overflow-x-auto text-sm mt-4">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Steps</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Colors in Result</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Spacing (t)</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Good For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">1</td><td className="py-2 px-2">3</td><td className="py-2 px-2">50%</td><td className="py-2 px-2">A single in-between color</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">3</td><td className="py-2 px-2">5</td><td className="py-2 px-2">25%</td><td className="py-2 px-2">Button states, simple emphasis levels</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">5 (default)</td><td className="py-2 px-2">7</td><td className="py-2 px-2">about 16.7%</td><td className="py-2 px-2">Chart legends, gradient stops</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">9</td><td className="py-2 px-2">11</td><td className="py-2 px-2">10%</td><td className="py-2 px-2">A first draft of a 50 to 950 tone scale</td></tr>
+              <tr><td className="py-2 px-2">20 (max)</td><td className="py-2 px-2">22</td><td className="py-2 px-2">about 4.8%</td><td className="py-2 px-2">Very fine-grained ramps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧪 Choosing a Good Color Pair
+        </h2>
+        <p className="text-sm leading-relaxed">
+          The quality of a blend depends mostly on how far apart the two colors are. Neighboring hues, such as blue and teal or orange and red, blend cleanly in RGB and keep their vibrancy all the way through.
+          Complementary pairs, such as blue and orange, pass close to gray in the middle because their channels cancel each other out.
+          If you need a ramp between distant hues, pick the middle color you actually want, then blend in two passes: start to middle, and middle to end.
+          Also make sure the two colors differ enough in lightness; if they are nearly equally bright and similar in hue, the steps will be hard to tell apart on screen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>RGB is the only blending mode.</strong> HSL, LAB and HCL in the table above are listed for comparison only and cannot be selected in this tool.</li>
+          <li><strong>Only 6-digit HEX codes are recognized.</strong> Shorthand like #FFF, 8-digit HEX with alpha, and rgb() notation are not parsed. Any value the tool cannot read is treated as black (#000000), so if your blend suddenly drifts toward black, check the input first.</li>
+          <li><strong>Transparency is not supported.</strong> All output colors are fully opaque HEX values.</li>
+          <li>Because channel values are rounded to whole numbers, two very similar colors combined with many steps can produce <strong>neighboring swatches with identical HEX codes</strong>.</li>
+          <li>How the colors look depends on your display and color profile. For print work, verify the final colors on a physical proof.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
@@ -269,6 +343,14 @@ function SeoContent() {
           {
             question: 'How do I use the CSS variables?',
             answer: 'Declare them in :root as --blend-0, --blend-1, etc., then use var(--blend-3) in your styles. In Tailwind, extend colors to register them and use classes like bg-blend-3.',
+          },
+          {
+            question: 'Will I get the same result every time?',
+            answer: 'Yes. The calculation is deterministic, so the same two colors and the same number of steps always produce the same HEX codes. If colors look different between devices, the cause is usually display calibration or a light/dark theme difference, not the tool.',
+          },
+          {
+            question: 'Are my colors sent to a server?',
+            answer: 'No. All calculations run in your browser, and the colors you enter are not stored or transmitted. Reloading the page resets the tool to its default colors.',
           },
         ]}
       />

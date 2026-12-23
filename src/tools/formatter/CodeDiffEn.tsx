@@ -304,8 +304,21 @@ function SeoContent() {
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">Compare two versions of text line by line and spot every change instantly.</strong>{' '}
           Additions show in <strong>green</strong>, deletions in <strong>red</strong>. Powered by the <strong>Myers diff algorithm</strong> (same as Git),
-          it handles up to <strong>50,000 lines</strong> in the browser. Code never leaves your machine, so it's safe for <strong>internal code and configs</strong>.
+          it handles up to <strong>50,000 lines</strong> in the browser. Code never leaves your machine, so it&apos;s safe for <strong>internal code and configs</strong>.
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Paste the earlier version into the <strong>Original Code</strong> box on the left.</li>
+          <li>Paste the newer version into the <strong>Modified Code</strong> box on the right.</li>
+          <li>There is no compare button: about 0.3 seconds after you stop typing, the result appears automatically and refreshes whenever either side changes.</li>
+          <li>Switch between <strong>Unified View</strong> and <strong>Split View</strong> to choose a layout.</li>
+          <li>Check the summary in the top right (<span className="text-green-600 dark:text-green-400">+added</span> / <span className="text-red-600 dark:text-red-400">-removed</span> / unchanged line counts) to gauge the size of the change, then scan the highlighted rows for details.</li>
+        </ol>
       </section>
 
       <section>
@@ -337,6 +350,83 @@ function SeoContent() {
           <li>Compare config files <strong>before/after library updates</strong></li>
           <li>Compare text data like <strong>SQL queries, configs, API responses</strong></li>
           <li>Compare two versions when resolving <strong>merge conflicts</strong></li>
+          <li>Review code that an <strong>AI assistant refactored</strong> against your original before accepting it</li>
+          <li>Find what changed in a server config such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">nginx.conf</code> between yesterday and today during an incident</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧠 How the Myers Diff Algorithm Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          A diff algorithm looks for the <strong>shortest list of edits</strong> that turns the original into the modified version.
+          Both inputs are split into lines, the longest run of lines the two sides share (the longest common subsequence) is kept as unchanged,
+          and everything else is expressed as deletions and insertions. Eugene Myers published this approach in 1986, and its running time grows with
+          the number of differences rather than only the file size, so a large file with a small change is still quick to compare.
+        </p>
+        <p className="text-sm leading-relaxed">
+          This tool has no separate &quot;modified&quot; state. If only part of a line changes, that line appears as a <strong>removed original line plus an added new line</strong>.
+          Editing three lines therefore usually shows up in the summary as something like +3 / -3.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔎 Reading the Result
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Marker</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 text-green-600 dark:text-green-400 font-mono">+ green row</td>
+                <td className="px-3 py-2">Line exists only in the modified version (added)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 text-red-600 dark:text-red-400 font-mono">- red row</td>
+                <td className="px-3 py-2">Line exists only in the original (removed)</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">plain row</td>
+                <td className="px-3 py-2">Line is identical on both sides</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2 font-mono">two number columns</td>
+                <td className="px-3 py-2">In Unified View, the original line number and the modified line number. A line that exists on only one side leaves the other number blank.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Tips for Cleaner Diffs
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>Run <strong>JSON or YAML</strong> through the same formatter before comparing so indentation differences do not create noise.</li>
+          <li>When comparing logs, strip <strong>timestamp columns</strong> first so only real content changes remain.</li>
+          <li>Expand <strong>minified code</strong> with a formatter first. On a single very long line, a one-character change marks the whole line as changed.</li>
+          <li>For inputs over <strong>50,000 lines</strong>, split them into smaller chunks or narrow down the affected files with <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">git diff --stat</code> first.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📌 Limitations to Know
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>No ignore-whitespace option.</strong> Different indentation width, tabs versus spaces, or trailing spaces make two lines count as different.</li>
+          <li><strong>Comparison is case-sensitive.</strong> Changing only the case of SQL keywords still shows as a change.</li>
+          <li>If only one side ends with a final newline, an empty line may appear as added or removed at the bottom.</li>
+          <li>Split View renders the two sides as separate tables, so when added and removed counts differ, rows on the left and right can drift out of alignment. Use Unified View when exact positions matter.</li>
+          <li>Results are shown on screen only. There is no syntax highlighting and no export to a patch file.</li>
         </ul>
       </section>
 
@@ -362,6 +452,14 @@ function SeoContent() {
           {
             question: 'Does it support character-level comparison?',
             answer: 'Currently only line-level comparison is supported. For character-level comparison, use the Text Diff tool.',
+          },
+          {
+            question: 'Do I need to pick a programming language?',
+            answer: 'No. The tool does not parse syntax; it compares plain lines of text, so JavaScript, Python, SQL, YAML, Markdown, or ordinary prose can all be pasted as they are.',
+          },
+          {
+            question: 'Is my code uploaded anywhere?',
+            answer: 'No. The comparison runs entirely in your browser and nothing is stored on a server. Closing or refreshing the page clears both inputs, so copy anything you want to keep first.',
           },
         ]}
       />

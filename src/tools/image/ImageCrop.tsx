@@ -304,8 +304,34 @@ function SeoContent() {
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">사진에서 원하는 부분만 잘라내는 온라인 도구.</strong>{' '}
           <strong>드래그</strong>로 영역을 선택하거나 <strong>픽셀 좌표</strong>를 입력해 정밀하게 자를 수 있고,
-          <strong>프로필 사진, 배경 제거, SNS 썸네일</strong> 규격 맞추기에 활용됩니다.
+          <strong>프로필 사진, 불필요한 가장자리 정리, SNS 썸네일</strong> 규격 맞추기에 활용됩니다.
           설치 없이 브라우저에서 바로 처리되며, <strong>로컬 처리</strong>로 개인정보가 안전합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🪜 사용 방법 (단계별)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 업로드</strong> — JPG, PNG, GIF, WebP 파일을 선택하면 원본 위에 기본 자르기 영역(최대 300×300px)이 표시됩니다.</li>
+          <li><strong>비율 선택(선택 사항)</strong> — 1:1, 4:3, 16:9, 3:2 버튼을 누르면 현재 너비를 기준으로 높이가 비율에 맞게 다시 계산됩니다. 높이가 원본을 넘으면 원본 높이에 맞춰 너비가 조정됩니다.</li>
+          <li><strong>위치 잡기</strong> — 흰 테두리 박스를 마우스로 드래그해 원하는 위치로 옮깁니다. 박스는 원본 바깥으로 나가지 않도록 제한됩니다.</li>
+          <li><strong>숫자로 미세 조정</strong> — X·Y(왼쪽 위 시작점)와 너비·높이를 픽셀 단위로 입력하면 정확한 규격으로 맞출 수 있습니다.</li>
+          <li><strong>자르기 → 다운로드</strong> — 자르기 버튼으로 결과를 미리 보고, 다운로드를 누르면 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">cropped_너비x높이.png</code> 형식의 파일로 저장됩니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ 어떻게 동작하나요?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          자르기 좌표는 화면에 보이는 크기가 아니라 <strong>원본 이미지의 실제 픽셀</strong> 기준입니다.
+          미리보기는 화면에 맞게 축소되어 보이지만, X=100, 너비=500이라고 입력하면 원본의 100번째 픽셀부터 500픽셀을 잘라냅니다.
+          자르기를 누르면 브라우저의 Canvas가 선택한 영역만 새 캔버스에 그대로 옮겨 그리며, 이때 확대·축소는 일어나지 않아
+          잘라낸 부분의 픽셀은 원본과 같습니다. 결과는 항상 <strong>PNG</strong>로 저장되는데, PNG는 무손실 형식이라 다시 압축하면서
+          생기는 화질 저하가 없는 대신 사진은 원본 JPG보다 파일 용량이 커질 수 있습니다.
         </p>
       </section>
 
@@ -415,16 +441,25 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>크기 조절은 숫자 입력으로</strong> — 박스 모서리의 사각형은 위치 표시용이며, 드래그로는 이동만 됩니다. 너비·높이는 입력칸에서 바꿔 주세요.</li>
+          <li><strong>드래그는 마우스 기준</strong> — 터치 화면에서는 드래그 이동이 잘 되지 않을 수 있으니 X·Y 값을 직접 입력하는 방식을 권장합니다.</li>
+          <li><strong>출력은 PNG 고정</strong> — JPG나 WebP가 필요하면 저장 후 이미지 변환 도구로 형식을 바꾸면 됩니다.</li>
+          <li><strong>움직이는 GIF</strong> — Canvas는 한 장면만 그리기 때문에 결과는 정지 이미지 한 장이 됩니다.</li>
+          <li><strong>회전·확대 없음</strong> — 원본 픽셀을 그대로 잘라내는 기능만 제공하므로, 기울어진 사진 보정이나 크기 변경은 별도 도구가 필요합니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
           {
             question: '이미지를 자르면 원본이 손상되나요?',
             answer: '아니요, 원본 이미지는 그대로 유지됩니다. 자른 결과는 새로운 파일로 다운로드되므로 원본에 영향이 없습니다.',
-          },
-          {
-            question: '자르기 영역을 정확한 크기로 지정할 수 있나요?',
-            answer: '네, X, Y 좌표와 너비, 높이를 픽셀 단위로 직접 입력하여 정밀하게 영역을 지정할 수 있습니다.',
           },
           {
             question: '인스타그램 정사각형 사진은 어떻게 만드나요?',

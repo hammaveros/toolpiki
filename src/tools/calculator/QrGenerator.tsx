@@ -370,6 +370,79 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법 (단계별)
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>모드 선택</strong>: 상단 탭에서 텍스트/URL, Wi-Fi, 연락처 중 하나를 고릅니다.</li>
+          <li><strong>내용 입력</strong>: 텍스트/URL은 내용을 그대로 입력하고, Wi-Fi는 네트워크 이름(SSID)·비밀번호·암호화 방식을, 연락처는 이름(필수)과 전화번호·이메일·회사·직함·웹사이트를 채웁니다.</li>
+          <li><strong>크기 선택</strong>: 150, 200, 300, 400px 중에서 고릅니다. 인쇄할 계획이라면 큰 크기가 유리합니다.</li>
+          <li><strong>색상 조정</strong>: 전경색(점 색)과 배경색을 바꿀 수 있고, &apos;색상 초기화&apos; 버튼으로 검정/흰색 기본값으로 되돌릴 수 있습니다.</li>
+          <li><strong>확인 후 다운로드</strong>: 입력과 동시에 미리보기가 갱신되니, 휴대폰 카메라로 화면을 직접 찍어 확인한 뒤 &apos;PNG로 다운로드&apos;를 누릅니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 QR코드는 어떻게 읽히나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          QR코드(Quick Response Code)는 정사각형 칸(모듈)의 흑백 배열로 데이터를 표현하는 2차원 바코드입니다.
+          세 모서리에 있는 큰 사각형(위치 검출 패턴) 덕분에 카메라가 어느 방향에서 찍어도 코드의 위치와 기울기를 파악할 수 있습니다.
+          담는 내용이 많아질수록 모듈 수가 늘어나 무늬가 촘촘해지고, 같은 인쇄 크기에서는 칸 하나하나가 작아져 인식이 어려워집니다.
+          일반적인 규격 기준으로 숫자는 최대 7,089자, 바이트 데이터는 최대 2,953바이트까지 담을 수 있지만, 실제로는 짧을수록 훨씬 잘 읽힙니다.
+        </p>
+        <p className="text-sm leading-relaxed mb-3">
+          QR코드에는 일부가 가려지거나 손상돼도 복원할 수 있는 <strong>오류 정정</strong> 기능이 들어 있으며, 표준에서는 네 가지 수준을 정의합니다.
+          (이 도구에는 오류 정정 수준을 고르는 옵션은 없으며, 아래 표는 일반적인 개념 설명입니다.)
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">수준</th>
+                <th className="text-left py-2 px-2">복원 가능 비율(대략)</th>
+                <th className="text-left py-2 px-2">특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">L</td><td className="py-2 px-2">약 7%</td><td className="py-2 px-2">데이터를 가장 많이 담을 수 있음</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">M</td><td className="py-2 px-2">약 15%</td><td className="py-2 px-2">일반 용도에서 많이 쓰는 균형형</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">Q</td><td className="py-2 px-2">약 25%</td><td className="py-2 px-2">오염·마모 가능성이 있는 환경</td></tr>
+              <tr><td className="py-2 px-2 font-medium">H</td><td className="py-2 px-2">약 30%</td><td className="py-2 px-2">복원력은 높지만 무늬가 더 촘촘해짐</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚖️ 정적 QR코드 vs 동적 QR코드
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구가 만드는 QR코드는 입력한 내용이 이미지 안에 그대로 들어가는 <strong>정적 QR코드</strong>입니다.
+          유료 QR 서비스에서 흔히 말하는 동적 QR코드와는 동작 방식이 다릅니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">구분</th>
+                <th className="text-left py-2 px-2">정적 QR (이 도구)</th>
+                <th className="text-left py-2 px-2">동적 QR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">데이터 위치</td><td className="py-2 px-2">QR 이미지 안에 직접 저장</td><td className="py-2 px-2">서비스의 중간 주소를 거쳐 이동</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">내용 수정</td><td className="py-2 px-2">불가 (새로 만들어야 함)</td><td className="py-2 px-2">이동할 주소를 나중에 변경 가능</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">스캔 통계</td><td className="py-2 px-2">제공되지 않음</td><td className="py-2 px-2">서비스에 따라 제공</td></tr>
+              <tr><td className="py-2 px-2 font-medium">서비스 의존성</td><td className="py-2 px-2">없음, 한 번 만들면 계속 동작</td><td className="py-2 px-2">서비스가 종료되면 작동하지 않을 수 있음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 QR코드 활용 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -410,8 +483,21 @@ function SeoContent() {
           <li><strong>여백(Quiet Zone)</strong>: QR코드 테두리에 셀 4개 이상의 흰색 여백 확보 필수</li>
           <li><strong>색상 대비</strong>: 전경과 배경의 명도 차이가 클수록 인식률 상승, 최소 40% 이상 대비 유지</li>
           <li><strong>권장 색상</strong>: 검정 전경 + 흰색 배경이 가장 안정적, 어두운 남색·진녹색도 가능</li>
-          <li><strong>피해야 할 색상</strong>: 노란색·연한 파스텔 전경, 빨강+녹색 조합 (색약자 인식 불가)</li>
+          <li><strong>피해야 할 색상</strong>: 노란색·연한 파스텔 전경, 명도가 비슷한 빨강+녹색 조합</li>
           <li><strong>인쇄 해상도</strong>: 최소 300dpi 권장, 72dpi 웹 이미지를 그대로 인쇄하면 흐릿해짐</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>외부 API 사용</strong>: QR 이미지는 외부 QR 생성 API(api.qrserver.com)에 입력 내용을 보내 받아온 뒤 브라우저에서 PNG로 변환합니다. 공유하면 안 되는 비밀번호나 민감한 정보는 넣지 않는 것이 좋습니다.</li>
+          <li><strong>Wi-Fi 특수문자</strong>: Wi-Fi QR은 세미콜론(;)·쉼표(,)·콜론(:)·역슬래시 같은 문자를 구분자로 사용합니다. 네트워크 이름이나 비밀번호에 이런 문자가 있으면 일부 기기에서 제대로 접속되지 않을 수 있으니 꼭 스캔 테스트를 해 보세요.</li>
+          <li><strong>연락처 필드</strong>: 연락처 QR은 vCard 3.0 형식으로 이름·전화·이메일·회사·직함·웹사이트만 담습니다. 주소, 사진 등은 포함되지 않습니다.</li>
+          <li><strong>출력 형식과 크기</strong>: 다운로드는 PNG 한 가지이며 최대 400×400px입니다. 대형 현수막처럼 아주 크게 인쇄해야 한다면 확대 시 흐려질 수 있습니다.</li>
+          <li><strong>수정 불가</strong>: 이미 인쇄한 QR코드는 내용을 바꿀 수 없으므로, 오타나 링크 주소를 대량 인쇄 전에 반드시 확인하세요.</li>
         </ul>
       </section>
 
@@ -428,7 +514,15 @@ function SeoContent() {
           },
           {
             question: '생성된 QR코드는 어디에 저장되나요?',
-            answer: 'QR코드는 브라우저에서 생성되며 서버에 저장되지 않습니다. 다운로드 버튼으로 PNG 파일을 저장하세요. 페이지를 닫으면 재생성해야 합니다.',
+            answer: '이 사이트에는 따로 저장되지 않습니다. 이미지는 외부 QR 생성 API에서 받아와 브라우저에서 PNG로 변환되며, 다운로드 버튼으로 저장해야 합니다. 페이지를 닫으면 다시 만들어야 합니다.',
+          },
+          {
+            question: 'QR코드에 유효기간이 있나요?',
+            answer: '이 도구로 만든 정적 QR코드 자체에는 유효기간이 없습니다. 다만 QR에 담은 웹페이지 주소가 삭제되거나 바뀌면 스캔해도 해당 페이지가 열리지 않으니, 오래 쓸 인쇄물에는 유지될 주소를 넣는 것이 좋습니다.',
+          },
+          {
+            question: '별도 앱 없이 스캔할 수 있나요?',
+            answer: '최근 iPhone과 대부분의 Android 휴대폰은 기본 카메라 앱으로 QR코드를 인식합니다. 인식이 안 되는 구형 기기라면 QR 스캐너 앱이나 메신저·포털 앱의 스캔 기능을 이용하면 됩니다.',
           },
         ]}
       />

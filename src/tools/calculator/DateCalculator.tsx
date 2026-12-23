@@ -271,12 +271,64 @@ function SeoContent() {
           <strong>D-day, 프로젝트 일정, 계약 기간, 여행 계획</strong> 등 다양한 상황에서 활용됩니다.
           결과를 <strong>일, 주, 시간, 년/월/일</strong> 단위로 동시에 보여주어 필요한 형태로 바로 확인할 수 있습니다.
           <strong>빠른 버튼</strong>으로 7일, 30일, 90일 등을 원클릭으로 적용합니다.
+          모든 계산은 브라우저 안에서 바로 처리되며, 입력한 날짜를 따로 저장하거나 전송하지 않습니다.
         </p>
 
         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
           <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 핵심 포인트</p>
-          <p className="text-blue-800 dark:text-blue-300"><strong>년/월/일 단위</strong>는 윤년·각 달의 일수를 정확히 반영해 단순한 "30일 = 1개월" 오류를 피합니다.</p>
+          <p className="text-blue-800 dark:text-blue-300">
+            <strong>총 일수·총 주수·총 시간</strong>은 실제 달력(윤년, 달마다 다른 일수 포함)을 기준으로 계산한 값입니다.
+            반면 <strong>상세(년/개월/일)</strong>는 총 일수를 1년 = 365일, 1개월 = 30일로 나눈 <strong>근사치</strong>이므로, 정확한 기간이 필요하면 총 일수를 기준으로 판단하세요.
+          </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <p className="text-sm leading-relaxed mb-2 font-semibold text-gray-900 dark:text-white">날짜 차이 계산</p>
+        <ol className="text-sm leading-relaxed space-y-1 list-decimal list-inside mb-4">
+          <li>상단에서 <strong>날짜 차이 계산</strong> 모드를 선택합니다.</li>
+          <li>시작일을 고릅니다. 기본값은 오늘이며, <strong>오늘</strong> 버튼으로 언제든 되돌릴 수 있습니다.</li>
+          <li>종료일을 선택하면 총 일수, 총 주수, 총 시간, 상세(년/개월/일)가 바로 표시됩니다.</li>
+          <li>아래 안내 문구에서 종료일이 시작일보다 며칠 후인지(또는 며칠 전인지) 확인합니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mb-2 font-semibold text-gray-900 dark:text-white">날짜 더하기/빼기</p>
+        <ol className="text-sm leading-relaxed space-y-1 list-decimal list-inside">
+          <li><strong>날짜 더하기/빼기</strong> 모드로 바꾼 뒤 기준일을 정합니다.</li>
+          <li>더할 일수는 양수, 뺄 일수는 음수로 입력합니다. +7, +30, +90, +180, +365, -7, -30 빠른 버튼도 쓸 수 있습니다.</li>
+          <li>결과 날짜가 요일과 함께(예: 2026년 3월 2일 월요일) 표시되고, 그 아래에 YYYY-MM-DD 형식도 함께 나옵니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 결과 항목 읽는 법
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          예시로 시작일 2026-03-01, 종료일 2026-06-01을 넣으면 3월(31일) + 4월(30일) + 5월(31일) = 92일이 나옵니다. 각 항목은 다음처럼 계산됩니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">항목</th>
+                <th className="text-left py-2 px-2">계산 방식</th>
+                <th className="text-left py-2 px-2">예시 결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 일수</td><td className="py-2 px-2">종료일 − 시작일 (달력 기준)</td><td className="py-2 px-2">92일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 주수</td><td className="py-2 px-2">총 일수 ÷ 7 (나머지 버림)</td><td className="py-2 px-2">13주</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">총 시간</td><td className="py-2 px-2">총 일수 × 24</td><td className="py-2 px-2">2208시간</td></tr>
+              <tr><td className="py-2 px-2 font-medium">상세</td><td className="py-2 px-2">365일 = 1년, 30일 = 1개월로 환산한 근사치</td><td className="py-2 px-2">0년 3개월 2일</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          달력상으로는 정확히 3개월이지만 상세 값은 92일을 30일 단위로 나누기 때문에 &quot;3개월 2일&quot;로 표시됩니다. 개월 수를 정확히 따져야 하는 경우에는 이 차이를 감안하세요.
+        </p>
       </section>
 
       <section>
@@ -296,10 +348,42 @@ function SeoContent() {
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">D-day 계산</td><td>날짜 차이</td><td>시험일까지 며칠 남았나?</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">계약 만료일</td><td>날짜 더하기</td><td>오늘부터 365일 후는?</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">재직 기간</td><td>날짜 차이</td><td>입사일~오늘 근무 일수</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">반품·환불 기한</td><td>날짜 더하기</td><td>수령일 + 7일은 무슨 요일?</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">임신 주수 확인</td><td>날짜 차이</td><td>기준일부터 오늘까지 몇 주? (의료 판단은 병원 기준)</td></tr>
               <tr><td className="py-2 px-2 font-medium">일정 역산</td><td>날짜 빼기</td><td>여행 30일 전 예약 시작일</td></tr>
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 날짜 차이 vs 양편넣기(포함 계산)
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구의 날짜 차이는 <strong>종료일에서 시작일을 뺀 값</strong>입니다. 즉 시작일은 세고 종료일은 세지 않는 방식이라, 3월 1일부터 3월 10일까지는 9일로 나옵니다.
+          반면 근무 일수나 행사 기간처럼 첫날과 마지막 날을 모두 세는 경우(흔히 &quot;양편넣기&quot;라고 부름)에는 결과에 1을 더해야 합니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">상황</th>
+                <th className="text-left py-2 px-2">세는 방식</th>
+                <th className="text-left py-2 px-2">3/1 ~ 3/10 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">D-day, 남은 기간</td><td className="py-2 px-2">결과 그대로</td><td className="py-2 px-2">9일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">숙박 (박 수)</td><td className="py-2 px-2">결과 그대로</td><td className="py-2 px-2">9박</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">행사·전시 기간 (일 수)</td><td className="py-2 px-2">결과 + 1</td><td className="py-2 px-2">10일</td></tr>
+              <tr><td className="py-2 px-2 font-medium">연애 기념일 (만난 날 = 1일)</td><td className="py-2 px-2">결과 + 1</td><td className="py-2 px-2">10일째</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          ※ 계약·법정 기간은 첫날을 포함하는지 여부가 계약서나 관련 규정에 따라 달라질 수 있습니다. 이 도구의 결과는 참고용으로 활용하고, 중요한 기한은 해당 문서를 직접 확인하세요.
+        </p>
       </section>
 
       <section>
@@ -311,6 +395,7 @@ function SeoContent() {
           <li><strong>윤년 주의</strong>: 2월 29일이 포함된 기간은 1년 = 366일</li>
           <li><strong>시차 고려</strong>: 해외 일정은 시간대 변환도 함께 확인</li>
           <li><strong>음력 변환</strong>: 음력 변환이 필요하면 별도 음력 변환기를 검색해보세요</li>
+          <li><strong>요일 확인</strong>: 더하기 모드에 0을 입력하면 기준일 자체의 요일을 확인할 수 있습니다</li>
         </ul>
       </section>
 
@@ -329,13 +414,13 @@ function SeoContent() {
             </thead>
             <tbody>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">설날</td><td className="font-mono">2026.02.17</td><td>음력 1월 1일 (화)</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">추석</td><td className="font-mono">2026.10.05</td><td>음력 8월 15일 (월)</td></tr>
-              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">대학수학능력시험</td><td className="font-mono">2026.11.19</td><td>매년 11월 셋째 주 목요일</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">추석</td><td className="font-mono">2026.09.25</td><td>음력 8월 15일 (금)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">대학수학능력시험</td><td className="font-mono">2026.11.19</td><td>목요일 (시행일은 매년 공고로 확정)</td></tr>
               <tr><td className="py-2 px-2 font-medium">크리스마스</td><td className="font-mono">2026.12.25</td><td>금요일</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-500 mt-2">※ 음력 날짜는 연도마다 달라지므로 참고용입니다.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">※ 음력 날짜는 연도마다 달라지므로 참고용입니다.</p>
       </section>
 
       <section>
@@ -352,23 +437,39 @@ function SeoContent() {
           <li><strong>1주년</strong>: 시작일 + 365일 (윤년 포함 시 366일)</li>
           <li><strong>1000일</strong>: 시작일 + 999일 (약 2년 9개월)</li>
         </ul>
-        <p className="text-xs text-gray-500 mt-2">팁: 만난 날을 1일로 세는 게 일반적이므로 원하는 일수에서 1을 빼고 더하세요.</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">팁: 만난 날을 1일로 세는 게 일반적이므로 원하는 일수에서 1을 빼고 더하세요.</p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>공휴일·주말 미반영</strong>: 모든 날을 동일하게 세므로 영업일(근무일) 수는 직접 보정해야 합니다.</li>
+          <li><strong>상세 값은 근사치</strong>: 년/개월/일은 365일·30일 단위 환산이라 달력상 개월 수와 며칠 차이가 날 수 있습니다.</li>
+          <li><strong>날짜 단위 계산</strong>: 시각(몇 시 몇 분)은 입력하지 않으며, 총 시간은 하루를 24시간으로 단순 계산한 값입니다. 서머타임 등 시간대 변화는 반영하지 않습니다.</li>
+          <li><strong>양력 기준</strong>: 음력 날짜 입력이나 음력 기념일 계산은 지원하지 않습니다.</li>
+        </ul>
       </section>
 
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '날짜 차이 계산에서 첫날과 마지막 날이 포함되나요?',
-            answer: '종료일에서 시작일을 빼므로 시작일은 포함, 종료일은 미포함입니다. 둘 다 포함하려면 결과에 +1을 하세요.',
-          },
-          {
-            question: '100일 기념일은 어떻게 계산하나요?',
-            answer: '"날짜 더하기" 모드에서 시작일(만난 날)에 99일을 더하면 100일째 날짜가 나옵니다. 1일째를 만난 날로 계산하기 때문입니다.',
-          },
-          {
             question: '과거 날짜도 계산할 수 있나요?',
             answer: '네, "날짜 더하기/빼기" 모드에서 음수를 입력하면 과거 날짜를 계산합니다. 예: -30 입력 시 30일 전 날짜.',
+          },
+          {
+            question: '종료일을 시작일보다 앞 날짜로 넣으면 어떻게 되나요?',
+            answer: '오류 없이 계산됩니다. 총 일수는 절댓값으로 표시되고, 아래 안내 문구에 "종료일이 시작일보다 N일 전"이라고 빨간색으로 알려줍니다.',
+          },
+          {
+            question: '상세(년/개월/일) 결과가 달력으로 센 것과 다른 이유는 무엇인가요?',
+            answer: '상세 값은 총 일수를 365일과 30일 단위로 나눈 근사치이기 때문입니다. 31일인 달이나 2월이 끼어 있으면 며칠씩 차이가 날 수 있으니, 정확한 값은 총 일수를 기준으로 보세요.',
+          },
+          {
+            question: '몇 년 뒤나 아주 먼 과거 날짜도 계산되나요?',
+            answer: '날짜 입력 칸에서 선택할 수 있는 범위라면 계산됩니다. 일수 입력 칸에 3650처럼 큰 숫자를 넣으면 약 10년 뒤 날짜도 확인할 수 있습니다.',
           },
         ]}
       />

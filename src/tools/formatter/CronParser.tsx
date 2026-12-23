@@ -286,6 +286,19 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>표현식 입력</strong>: 입력칸에 분·시·일·월·요일 순서로 5개 필드를 공백으로 구분해 적습니다. 처음 접속하면 예시로 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'0 9 * * 1-5'}</code>가 들어 있습니다.</li>
+          <li><strong>프리셋 활용</strong>: 매분, 매시간, 매일 자정, 평일 오전 9시, 5분마다 등 10가지 버튼을 누르면 해당 표현식이 바로 채워집니다. 처음부터 쓰기보다 비슷한 프리셋을 고른 뒤 숫자만 바꾸는 편이 실수가 적습니다.</li>
+          <li><strong>설명 확인</strong>: 입력을 멈추고 잠시 기다리면 &quot;0분에 9시 평일&quot;처럼 필드별 의미가 한국어로 풀이됩니다.</li>
+          <li><strong>다음 실행 시각 검토</strong>: 지금 시각 이후 실제로 실행될 시각 최대 5개가 날짜·요일과 함께 표시됩니다. 예상한 요일과 시간이 맞는지 눈으로 확인하세요.</li>
+          <li><strong>복사</strong>: 입력칸 옆 복사 버튼으로 표현식을 클립보드에 담아 crontab이나 설정 파일에 붙여 넣습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📋 5개 필드 한눈에 보기
         </h2>
         <div className="text-sm">
@@ -309,6 +322,24 @@ function SeoContent() {
             </table>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔣 특수문자 4가지의 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          cron은 매분 현재 시각을 다섯 필드와 비교해 모두 맞으면 작업을 실행하는 방식입니다. 각 필드에 들어가는 값은 결국 &quot;허용되는 숫자 목록&quot;이고, 특수문자는 그 목록을 짧게 적는 문법일 뿐입니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong className="text-gray-900 dark:text-white">* (별표)</strong>: 해당 필드의 모든 값. 분 필드의 *는 0~59분 전부를 뜻합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">, (쉼표)</strong>: 값을 나열합니다. <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'0 9,18 * * *'}</code>는 매일 9시와 18시 정각입니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">- (하이픈)</strong>: 범위를 지정합니다. 시 필드의 9-18은 9시부터 18시까지 매시간입니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">/ (슬래시)</strong>: 시작값부터 일정 간격으로 건너뜁니다. */10은 0, 10, 20…분이고, 5-59/15처럼 범위와 함께 쓰면 5, 20, 35, 50분이 됩니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          참고로 */7처럼 60의 약수가 아닌 간격은 매시 56분 다음 실행이 다음 시간 0분이 되어 간격이 4분으로 짧아집니다. 슬래시는 &quot;마지막 실행으로부터 N분 뒤&quot;가 아니라 &quot;필드 안에서 N의 배수 위치&quot;라는 점을 기억하면 헷갈리지 않습니다.
+        </p>
       </section>
 
       <section>
@@ -354,6 +385,44 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 플랫폼별 표기 차이
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          같은 &quot;cron&quot;이라도 환경마다 필드 수와 지원 문법이 다릅니다. 이 도구는 리눅스 crontab과 같은 5필드 표기를 기준으로 해석하므로, 다른 환경의 표현식은 5필드 부분만 떼어 확인하는 것이 좋습니다. 아래 표는 일반적인 기준이며 세부 사항은 각 서비스의 공식 문서를 확인하세요.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white">
+                <th className="text-left py-2 px-2">환경</th>
+                <th className="text-left py-2 px-2">필드 구성</th>
+                <th className="text-left py-2 px-2">특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">Linux crontab</td><td className="py-2 px-2">5필드</td><td className="py-2 px-2">서버의 시스템 타임존 기준</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">GitHub Actions</td><td className="py-2 px-2">5필드</td><td className="py-2 px-2">UTC 기준, 최소 간격 5분, 부하가 몰리면 지연될 수 있음</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">Kubernetes CronJob</td><td className="py-2 px-2">5필드</td><td className="py-2 px-2">spec.timeZone으로 시간대 지정 가능</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2">AWS EventBridge</td><td className="py-2 px-2">6필드 (연도 추가)</td><td className="py-2 px-2">일·요일 중 하나는 ?로 비워야 함</td></tr>
+              <tr><td className="py-2 px-2">Spring / Quartz</td><td className="py-2 px-2">6필드 (맨 앞 초)</td><td className="py-2 px-2">L, W, # 등 확장 문법 지원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 이 도구의 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>미리보기 범위</strong>: 다음 실행 시각은 현재 시각부터 약 7일(10,000분) 안에서만 찾습니다. 매월 1일처럼 드물게 도는 일정은 목록이 5개보다 적거나 비어 보일 수 있지만, 표현식이 틀렸다는 뜻은 아닙니다.</li>
+          <li><strong>일·요일 동시 지정</strong>: 미리보기는 일과 요일을 둘 다 만족하는 시각(AND)만 보여줍니다. 표준 cron의 OR 동작과 다르므로 두 필드를 함께 쓸 때는 결과를 그대로 믿지 마세요.</li>
+          <li><strong>확장 문법 미지원</strong>: 6필드 표현식, MON·JAN 같은 영문 이름, L·W·#·? 같은 Quartz 문법은 해석하지 않습니다.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900 p-4 text-sm">
         <p className="font-semibold text-amber-900 dark:text-amber-200 mb-1">⚠️ 타임존 체크리스트</p>
         <p className="text-amber-800 dark:text-amber-300">
@@ -380,6 +449,10 @@ function SeoContent() {
           {
             question: '이 도구가 보여주는 다음 실행 시간은 어디 기준인가요?',
             answer: '브라우저가 인식한 사용자의 로컬 타임존입니다. 한국에서 접속하면 KST 기준으로 계산되니, UTC 서버에 배포할 cron을 작성한다면 시간대 차이를 한 번 더 점검하세요.',
+          },
+          {
+            question: '@daily, @hourly 같은 단축 표기도 해석되나요?',
+            answer: '아니요. 이 도구는 숫자로 된 5필드 표현식만 해석합니다. @daily는 0 0 * * *, @hourly는 0 * * * *, @weekly는 0 0 * * 0과 같은 의미이니 숫자 표기로 바꿔 넣으면 확인할 수 있습니다.',
           },
         ]}
       />

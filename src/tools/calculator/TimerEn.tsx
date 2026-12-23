@@ -362,6 +362,99 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 How to Use Each Mode
+        </h2>
+        <div className="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Timer (count down)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Select <strong>Timer</strong> at the top.</li>
+              <li>Type minutes (0 to 99) and seconds (0 to 59), or tap a preset: 1, 3, 5, 10, 15, or 30 minutes.</li>
+              <li>Press <strong>Start</strong>. The remaining time drops by one second at a time, and durations over an hour are shown as hours:minutes:seconds.</li>
+              <li>Use <strong>Pause</strong> and <strong>Resume</strong> to hold and continue, or <strong>Reset</strong> to return to the input screen.</li>
+              <li>At zero, a short alert sound plays once and the timer stops.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Stopwatch (count up)</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Press <strong>Start</strong> and elapsed time counts up in hundredths of a second.</li>
+              <li>While it runs, press <strong>Lap</strong> to record the current total time at the top of the list.</li>
+              <li>After <strong>Pause</strong>, pressing <strong>Resume</strong> continues from where you stopped.</li>
+              <li>The <strong>Reset</strong> button appears only while paused and clears both the time and all laps.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Pomodoro</h3>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Press <strong>Start</strong> to begin a 25-minute focus block. The phase label is color coded: red for focus, green for a short break, blue for a long break.</li>
+              <li>When a focus block ends, the completed count goes up by one and the next phase starts right away.</li>
+              <li><strong>Reset</strong> returns you to the first focus block and sets the count back to zero.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔄 A Full Pomodoro Cycle, Step by Step
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          This tool inserts a long break whenever your completed focus count reaches a multiple of four. Starting fresh, a cycle looks like this:
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Step</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Phase</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Length</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Elapsed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">1</td><td className="py-2 px-2">Focus 1</td><td className="py-2 px-2">25 min</td><td className="py-2 px-2">0:25</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">2</td><td className="py-2 px-2">Short break</td><td className="py-2 px-2">5 min</td><td className="py-2 px-2">0:30</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">3 to 6</td><td className="py-2 px-2">Focus 2 and 3, each with a short break</td><td className="py-2 px-2">25 / 5 min</td><td className="py-2 px-2">1:30</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2">7</td><td className="py-2 px-2">Focus 4</td><td className="py-2 px-2">25 min</td><td className="py-2 px-2">1:55</td></tr>
+              <tr><td className="py-2 px-2">8</td><td className="py-2 px-2">Long break</td><td className="py-2 px-2">15 min</td><td className="py-2 px-2">2:10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          One full cycle takes about 2 hours and 10 minutes and contains 100 minutes of focused work. Setting a daily goal as a number of pomodoros, such as eight, makes your workload easier to plan.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🏃 Real-World Examples
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Cooking</strong>: Soft-boiled eggs, steeping tea, or resting dough all depend on exact timing, so a countdown keeps you from guessing.</li>
+          <li><strong>Presentation rehearsal</strong>: Run the stopwatch for the whole talk and press Lap at every slide change to see which section runs long.</li>
+          <li><strong>Running and swimming</strong>: Press Lap at the end of each lap to log cumulative times, then subtract neighboring entries to get split pace.</li>
+          <li><strong>Exam practice</strong>: Set the timer to the real exam length and work through a practice test to build a sense of pacing.</li>
+          <li><strong>Work estimates</strong>: Time a recurring task a few times with the stopwatch, and use the numbers when quoting your next schedule.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Behavior Details and Limitations
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Laps are cumulative</strong>: Each lap entry shows total time since the start, not the split. Subtract the entry below it to get the segment time.</li>
+          <li><strong>The stopwatch uses real clock time</strong>: It calculates the difference between the start time and now, so the elapsed reading stays correct even if you switch away from the tab for a while.</li>
+          <li><strong>Timer and Pomodoro count down one tick per second</strong>: If the browser slows down work in a hidden tab, the remaining time can decrease more slowly than real time.</li>
+          <li><strong>Pomodoro phase changes are silent</strong>: The alert sound plays only when Timer mode reaches zero, so glance at the screen during Pomodoro sessions.</li>
+          <li><strong>Maximum duration</strong>: The timer accepts up to 99 minutes and 59 seconds. Split longer stretches into multiple runs.</li>
+          <li><strong>Nothing is stored</strong>: All times and laps live in browser memory only, and a refresh brings everything back to its initial state.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Effective Time Management Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -435,8 +528,8 @@ function SeoContent() {
             answer: 'The current version uses the standard 25/5/15 cycle. The standard timing is the most widely validated configuration. If you need a different length, use the regular Timer mode and configure it manually.',
           },
           {
-            question: 'Why does the timer drift in a background tab?',
-            answer: 'Browsers reduce the precision of setInterval in hidden tabs to save battery. For deadlines that need to be exact, keep the tab visible while the timer runs.',
+            question: 'Can I switch modes while a timer is running?',
+            answer: 'Yes. The mode buttons only change which panel is visible, so a running timer, stopwatch, or Pomodoro keeps going in the meantime. For example, you can run a Pomodoro session and time a specific task with the stopwatch at the same time.',
           },
         ]}
       />

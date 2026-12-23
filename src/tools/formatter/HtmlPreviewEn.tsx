@@ -121,6 +121,97 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ How to Use HTML Preview
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Click <strong>Load Example</strong> to start from a sample page, or <strong>Clear</strong> to begin with an empty editor.</li>
+          <li>Type or paste a full HTML document into the <strong>HTML Code</strong> box. Put CSS inside a <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<style>'}</code> block and JavaScript inside a <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<script>'}</code> block.</li>
+          <li>Watch the preview pane update with every keystroke. There is no run button to press.</li>
+          <li>Choose <strong>Split</strong>, <strong>Code</strong>, or <strong>Preview</strong> to decide how much screen space the editor and the result get.</li>
+          <li>Pick <strong>Mobile</strong>, <strong>Tablet</strong>, <strong>Desktop</strong>, or <strong>Full</strong> to resize the preview frame and check how your layout responds.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 Device Presets at a Glance
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Each preset changes the width of the preview frame. Because the frame acts as its own viewport, CSS media queries inside your code are evaluated against that width, not against the width of your browser window.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Preset</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Frame Width</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Good For Checking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Mobile</td>
+                <td className="px-3 py-2 font-mono">375px</td>
+                <td className="px-3 py-2">Single-column layouts, tap target sizes, text wrapping on narrow screens</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Tablet</td>
+                <td className="px-3 py-2 font-mono">768px</td>
+                <td className="px-3 py-2">Breakpoints around 768px, two-column grids, navigation changes</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Desktop</td>
+                <td className="px-3 py-2 font-mono">1024px</td>
+                <td className="px-3 py-2">Wider layouts and max-width containers (the pane scrolls horizontally if it is narrower)</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">Full</td>
+                <td className="px-3 py-2 font-mono">100%</td>
+                <td className="px-3 py-2">Filling whatever space the preview pane currently has</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚙️ How the Preview Works
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Your code is written into a sandboxed <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<iframe>'}</code>, a separate document embedded in the page. Every edit rewrites that document from scratch, so the browser parses your HTML, applies your CSS, and runs your scripts again each time. This keeps the result in sync with the editor, but it also means any state created by JavaScript, such as counters, timers, or form input, starts over after each change.
+        </p>
+        <p className="text-sm leading-relaxed">
+          The sandbox allows scripts, dialogs such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">alert()</code> and <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">confirm()</code>, and form submission. Popups and new windows are not permitted, so links that try to open a new tab will not open one. Everything runs locally in your browser; the code is not sent to a server for rendering.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎯 Practical Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Learning web basics</strong>: change a tag or a CSS property and see the effect immediately, which makes cause and effect easy to follow.</li>
+          <li><strong>Email or widget snippets</strong>: paste a block of markup you received and check how it looks before using it elsewhere.</li>
+          <li><strong>Reproducing a bug</strong>: strip a problem down to a minimal page and confirm whether the issue comes from the HTML, the CSS, or the script.</li>
+          <li><strong>Quick mockups</strong>: sketch a button, card, or form layout without setting up a project folder or local server.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Limitations to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>There is one editor for the whole document; CSS and JavaScript are not split into separate panels, and there is no syntax highlighting or autocompletion.</li>
+          <li>Local files on your computer cannot be referenced by relative paths. Use full URLs for images, stylesheets, and scripts.</li>
+          <li>Scripts run with every keystroke, so heavy loops or code that fetches data repeatedly can slow the page down while you type.</li>
+          <li>Only paste code you trust. Scripts run in your browser just like on any other web page.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm">
         <p className="font-semibold text-blue-900 dark:text-blue-200 mb-1">💡 Pro Tip</p>
         <p className="text-blue-800 dark:text-blue-300">
@@ -143,6 +234,14 @@ function SeoContent() {
           {
             question: 'Can I use external images or fonts?',
             answer: 'Yes, any external resource with a URL can be used. However, some resources may be restricted due to CORS policies.',
+          },
+          {
+            question: 'Why does my animation or counter restart while I am typing?',
+            answer: 'The preview document is rebuilt on every edit, so scripts and CSS animations start again from the beginning. Stop typing and the preview stays as it is.',
+          },
+          {
+            question: 'Can I paste only a fragment instead of a full HTML document?',
+            answer: 'Yes. Browsers are forgiving, so a snippet like a single div or a style block plus some markup will still render. A full document with a doctype is still recommended for predictable results.',
           },
         ]}
       />

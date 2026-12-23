@@ -157,6 +157,81 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧭 How to Use the Text Sorter</h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Paste your list</strong> — Type one item per line, or paste a column copied from a spreadsheet, a text editor, or a document. Each line break marks a new item.</li>
+          <li><strong>Pick a sort type</strong> — Click Ascending, Descending, one of the two length options, Random, or Reverse. There is no separate run button: the result updates as soon as you change the text or an option.</li>
+          <li><strong>Set case sensitivity</strong> — Tick the Case Sensitive box if capitalization should matter. It only affects the alphabetical options.</li>
+          <li><strong>Copy the result</strong> — Use the copy button above the result box to send the sorted text to your clipboard, then paste it wherever you need it.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔍 How the Sorting Works</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Alphabetical sorting does not simply compare raw character codes. It uses your browser&apos;s built-in <strong>English locale comparison rules</strong>, which order letters the way a dictionary would.
+          With Case Sensitive turned off, every line is converted to lowercase before comparing, so &quot;Apple&quot; and &quot;apple&quot; are treated as the same word and keep their original relative order.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Length sorting counts the characters in each line, including spaces and any trailing whitespace. Reverse ignores content entirely and just flips the order you entered.
+          Random mixes the lines so you get a different arrangement each time the option is applied.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📊 Example Results</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Suppose the input is five lines: banana, Kiwi, apple, Cherry, fig. Here is what each sort type produces.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Sort type</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Ascending</td>
+                <td className="px-3 py-2">apple, banana, Cherry, fig, Kiwi</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Descending</td>
+                <td className="px-3 py-2">Kiwi, fig, Cherry, banana, apple</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Short to Long</td>
+                <td className="px-3 py-2">fig, Kiwi, apple, banana, Cherry</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2">Reverse</td>
+                <td className="px-3 py-2">fig, Cherry, apple, Kiwi, banana</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">Random</td>
+                <td className="px-3 py-2">Different every time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs leading-relaxed mt-2 text-gray-500 dark:text-gray-400">
+          Lines of equal length (banana and Cherry are both six characters) keep the order in which they were entered.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ Limitations to Keep in Mind</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Numbers are compared as text</strong> — &quot;10&quot; comes before &quot;2&quot; because the comparison goes character by character, not by numeric value. Pad numbers with leading zeros (01, 02, 10) if numeric order matters.</li>
+          <li><strong>Whitespace is preserved</strong> — Leading spaces can change where a line lands, and spaces count toward length. Trim your lines first if that is not what you want.</li>
+          <li><strong>Duplicates are kept</strong> — The sorter does not remove repeated lines. Use a dedicated duplicate remover if you need a unique list.</li>
+          <li><strong>Emoji and some symbols</strong> may be counted as two or more characters internally, so length sorting can look slightly off for those lines.</li>
+          <li><strong>Random is for casual use</strong> — It is fine for picking a presentation order or shuffling quiz questions, but formal prize draws that require provable fairness should use an audited method.</li>
+        </ul>
+      </section>
+
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
         <p className="font-semibold text-indigo-900 dark:text-indigo-200 mb-1">💡 Sorting tip</p>
         <p className="text-indigo-800 dark:text-indigo-300">
@@ -167,9 +242,10 @@ function SeoContent() {
       <FaqSection
         title="Frequently Asked Questions"
         faqs={[
-          { question: 'How does the tool handle mixed-case text?', answer: 'By default, sorting is case-insensitive, meaning "Apple" and "apple" are treated equally. You can enable the Case Sensitive option to distinguish between uppercase and lowercase letters, where uppercase letters will be sorted before lowercase ones.' },
+          { question: 'How does the tool handle mixed-case text?', answer: 'By default, sorting is case-insensitive, meaning "Apple" and "apple" are treated equally. With Case Sensitive enabled, words are still grouped alphabetically, but capitalization is used to order words that are otherwise spelled the same.' },
           { question: 'Are blank lines included in the sort?', answer: 'Yes, blank lines are treated as valid lines and included in the sorting process. Since blank lines have zero length, they will appear at the top when sorting by length in ascending order.' },
           { question: 'Is there a limit to how many lines I can sort?', answer: 'There is no hard limit since all processing happens in your browser. However, extremely large texts with tens of thousands of lines may take a moment to process. For typical use cases, sorting is nearly instantaneous.' },
+          { question: 'Is my text sent to a server?', answer: 'No. All sorting happens locally in your browser, and the list you paste is not uploaded anywhere. That makes it suitable for tidying rosters or other lists you would rather keep private.' },
         ]}
       />
     </div>

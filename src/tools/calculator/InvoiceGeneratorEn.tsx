@@ -470,6 +470,44 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use It, Step by Step
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>Check the invoice details</strong>: An invoice number starting with INV- is filled in automatically, the date defaults to today, and the due date defaults to 30 days later. All three can be edited.</li>
+          <li><strong>Pick a currency</strong>: Choose USD, EUR, GBP, JPY, CAD, or AUD. This only changes the symbol shown on the invoice; no exchange-rate conversion is applied.</li>
+          <li><strong>Fill in From and Bill To</strong>: Enter the business or client name, address, phone, and email. Any field left blank is simply skipped on the printed copy.</li>
+          <li><strong>Add line items</strong>: Type a description, quantity, and unit price. Each line total (quantity × unit price) updates instantly. Use &quot;+ Add Item&quot; for more rows and the ✕ button to remove one (at least one row always remains).</li>
+          <li><strong>Set the tax rate</strong>: The default is 0%. Enter a percentage if you need to charge sales tax, VAT, or GST; the tax line appears only when the rate is above zero.</li>
+          <li><strong>Add notes and export</strong>: Put payment terms or bank details in Notes, then click &quot;Print / Save as PDF&quot; to print or save the file.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📋 What Every Invoice Should Include
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Element</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Why it matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Unique invoice number</td><td className="py-2 px-2">Lets you and your client refer to one specific bill and keeps your records in order.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Issue date and due date</td><td className="py-2 px-2">Sets a clear deadline, which makes polite follow-ups on late payments much easier.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Seller and buyer details</td><td className="py-2 px-2">Shows exactly who is billing whom and where questions should be sent.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Itemized lines</td><td className="py-2 px-2">Quantity and unit price per line explain how the total was reached and reduce disputes.</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">Subtotal, tax, total</td><td className="py-2 px-2">Separating tax from the subtotal tells the client what they actually owe.</td></tr>
+              <tr><td className="py-2 px-2 font-medium">Payment terms</td><td className="py-2 px-2">Accepted methods, account details, and late-fee policy belong in the Notes field.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Invoice vs Estimate Comparison
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -493,13 +531,42 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧾 Invoice vs Quote vs Receipt
+        </h2>
+        <p className="text-sm leading-relaxed">
+          These three documents follow the life of a single job. A <strong>quote</strong> (or estimate) comes first and proposes a price before any work starts.
+          An <strong>invoice</strong> is sent once the work or delivery is done and asks the client to pay a specific amount by a specific date.
+          A <strong>receipt</strong> comes last and confirms that payment has actually been received.
+          The printed document from this tool is titled &quot;INVOICE&quot;, so it fits the middle step best. If you want to use it as a quote, say so clearly in the Notes field
+          (for example, &quot;Estimate valid for 30 days&quot;) so the client does not mistake it for a bill. To use it as a receipt, a note such as &quot;Paid in full on [date]&quot; is a common approach,
+          but check whether your client or accountant needs a dedicated receipt format.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Invoice Best Practices
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
-          <li><strong>Detailed Descriptions</strong>: Instead of "Design work", use "Logo design 1 set (includes 3 revisions)"</li>
+          <li><strong>Detailed Descriptions</strong>: Instead of &quot;Design work&quot;, use &quot;Logo design 1 set (includes 3 revisions)&quot;</li>
           <li><strong>Clear Due Dates</strong>: Always specify payment terms (Net 15, Net 30, Due on Receipt)</li>
           <li><strong>Tax Clarity</strong>: Clearly state if prices include or exclude sales tax</li>
           <li><strong>Payment Methods</strong>: List accepted payment options (bank transfer, PayPal, etc.)</li>
+          <li><strong>Send Promptly</strong>: Invoicing right after delivery, while the work is fresh in the client&apos;s mind, tends to shorten the time to payment.</li>
+          <li><strong>Keep a Copy</strong>: Save every PDF with the invoice number in the file name so you can find it quickly at tax time.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Keep in Mind
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>Nothing you type is uploaded or stored. Refreshing the page or clicking Reset clears everything, so save the PDF as soon as you finish.</li>
+          <li>Printing opens a new browser window. If nothing happens, check whether your browser is blocking pop-ups for this site.</li>
+          <li>Quantities are whole numbers, while unit prices accept decimals. The printed copy rounds every amount to two decimal places.</li>
+          <li>Line breaks typed into Notes may be merged into a single line on the printed copy, so keep notes short and clear.</li>
+          <li>Tax rules for invoices differ by country and region, and some jurisdictions require extra details such as a tax ID. This page offers general information only and is not tax or legal advice.</li>
         </ul>
       </section>
 
@@ -517,6 +584,14 @@ function SeoContent() {
           {
             question: 'What invoice numbering system should I use?',
             answer: 'Common formats include sequential numbers (INV-001), date-based (2024-01-001), or client-based (ABC-001). The key is consistency for easy tracking and tax records.',
+          },
+          {
+            question: 'Does changing the currency convert my prices?',
+            answer: 'No. The currency menu only changes the symbol displayed next to each amount. If you switch from USD to EUR, the numbers stay the same, so enter prices in the currency you actually want to bill in.',
+          },
+          {
+            question: 'Can I apply different tax rates to different items?',
+            answer: 'Not at the moment. One tax rate is applied to the whole subtotal. If some items are taxable and others are not, a simple workaround is to create separate invoices or explain the breakdown in the Notes field.',
           },
         ]}
       />

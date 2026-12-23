@@ -294,6 +294,63 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>기본 색상 정하기</strong>: 컬러 피커로 고르거나, 입력칸에 <code className="px-1 rounded bg-gray-100 dark:bg-gray-800 font-mono text-xs">#3B82F6</code>처럼 # 포함 6자리 HEX 코드를 직접 입력합니다. 아이디어가 없다면 <strong>랜덤</strong> 버튼으로 임의의 시작 색을 뽑을 수 있습니다.</li>
+          <li><strong>팔레트 유형 선택</strong>: 보색, 유사색, 삼원색, 사각 조화, 단색 조화 중 하나를 누릅니다.</li>
+          <li><strong>생성 버튼 클릭</strong>: 기본 색이나 유형을 바꾼 뒤에는 생성 버튼을 다시 눌러야 결과가 갱신됩니다. 랜덤 버튼도 기본 색만 바꾸므로 마찬가지입니다.</li>
+          <li><strong>색상 복사</strong>: 상단 색상 띠의 각 칸을 클릭하면 HEX 코드가 클립보드에 복사되고, 아래 카드에서는 HEX와 RGB 값을 함께 확인하며 복사 버튼을 쓸 수 있습니다.</li>
+          <li><strong>CSS 변수로 내보내기</strong>: 맨 아래 CSS 변수 영역의 복사 버튼을 누르면 --color-1부터 순서대로 정리된 선언문을 한 번에 가져갈 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 유형별로 어떤 색이 만들어지나요?
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          이 도구는 입력한 색을 <strong>HSL(색조·채도·명도)</strong>로 바꾼 뒤, 색조 각도를 회전하거나 명도·채도를 조절해 새 색을 계산합니다.
+          유형마다 실제로 생성되는 색의 구성은 아래와 같습니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">유형</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">색 개수</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">생성 규칙</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">보색</td><td className="py-2 px-2">5</td><td className="py-2 px-2">기본 색, 180° 반대색, 기본 색을 명도 20% 어둡게, 반대색을 명도 20% 밝게, 기본 색의 채도를 절반으로 낮춘 색</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">유사색</td><td className="py-2 px-2">5</td><td className="py-2 px-2">색조 -30°, -15°, 기본 색, +15°, +30° (채도·명도는 그대로)</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">삼원색</td><td className="py-2 px-2">5</td><td className="py-2 px-2">기본 색, +120°, +240°, 기본 색의 명도 15% 어둡게·밝게 한 변형 2개</td></tr>
+              <tr className="border-b border-gray-200 dark:border-gray-800"><td className="py-2 px-2 font-medium">사각 조화</td><td className="py-2 px-2">4</td><td className="py-2 px-2">기본 색, +90°, +180°, +270°</td></tr>
+              <tr><td className="py-2 px-2 font-medium">단색 조화</td><td className="py-2 px-2">5</td><td className="py-2 px-2">색조·채도는 고정하고 명도만 90%, 70%, 기본 색 명도, 30%, 10%로 변화</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          명도를 조절하는 변형은 너무 하얗거나 까맣게 되지 않도록 10%~90% 범위 안에서 계산됩니다.
+          예를 들어 기본 색이 이미 명도 85%인 밝은 색이라면, 보색 유형의 &quot;반대색 + 20% 밝게&quot;는 90%에서 멈춥니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧩 이런 상황에서 활용해 보세요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>개인 블로그·포트폴리오 테마</strong>: 좋아하는 색 하나만 정해 두고 단색 조화로 배경·카드·본문 텍스트 톤을 나누면 빠르게 통일감 있는 테마를 만들 수 있습니다.</li>
+          <li><strong>발표 자료와 차트</strong>: 그래프 계열이 3~4개라면 삼원색이나 사각 조화로 서로 구분되는 색을 확보하기 쉽습니다.</li>
+          <li><strong>프로토타입 단계의 UI</strong>: 디자이너 없이 화면을 먼저 만들어야 할 때, CSS 변수로 내보내 두면 나중에 값만 바꿔 전체 색을 교체할 수 있습니다.</li>
+          <li><strong>일러스트·썸네일 배색</strong>: 유사색은 색조 차이가 작아 그라데이션이나 배경 톤 구성에 잘 어울립니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 팔레트 활용 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -320,6 +377,19 @@ function SeoContent() {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>HSL 명도는 체감 밝기와 다릅니다</strong>: 같은 명도 50%라도 노랑은 밝게, 파랑은 어둡게 느껴집니다. 그래서 유사색·삼원색처럼 색조만 바꾼 결과도 색마다 무게감이 달라 보일 수 있습니다.</li>
+          <li><strong>접근성 대비는 자동 검사하지 않습니다</strong>: 이 도구는 배색만 계산하므로, 텍스트에 쓸 색은 별도의 대비 검사 도구로 확인하는 것이 좋습니다.</li>
+          <li><strong>HEX 입력 형식</strong>: #RRGGBB 형태의 6자리 코드를 기준으로 동작합니다. #FFF 같은 3자리 축약형이나 색 이름(red 등)은 올바르게 해석되지 않으니 6자리로 입력하세요.</li>
+          <li><strong>무채색 기준 색</strong>: 흰색·회색·검정처럼 채도가 0인 색은 색조를 회전해도 같은 회색이 나옵니다. 의미 있는 팔레트를 원하면 약간이라도 채도가 있는 색으로 시작하세요.</li>
+          <li><strong>결과는 출발점입니다</strong>: 수학적으로 계산된 조합이 항상 보기 좋은 것은 아니므로, 실제 화면에 적용해 보고 채도나 명도를 손으로 미세 조정하는 과정이 필요합니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -338,6 +408,10 @@ function SeoContent() {
           {
             question: '5색만으로 다크모드까지 커버되나요?',
             answer: '어렵습니다. 보통은 라이트용 5색 + 다크용 5색을 짝지어 정의합니다. 라이트의 주색이 채도 70% 명도 50%였다면, 다크에서는 채도 50% 명도 65% 정도로 낮춰야 OLED 화면에서 눈이 부시지 않습니다.',
+          },
+          {
+            question: '사각 조화만 색이 4개인 이유는 무엇인가요?',
+            answer: '사각 조화는 색상환을 90°씩 네 등분한 지점의 색을 그대로 쓰는 방식이라 기본 색 포함 4색이 됩니다. 4색 모두 서로 다른 색조라 대비가 강하므로, 하나를 주색으로 정하고 나머지는 작은 면적에만 쓰는 편이 안정적입니다.',
           },
         ]}
       />

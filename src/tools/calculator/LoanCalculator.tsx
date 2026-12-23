@@ -369,6 +369,23 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>대출원금 입력</strong>: 빌리려는 금액을 원 단위로 입력합니다. 쉼표는 자동으로 붙습니다.</li>
+          <li><strong>연이율 입력</strong>: 연 기준 금리(%)를 넣습니다. 계산은 연이율을 12로 나눈 월 이율로 매달 이자를 구하는 방식이며, 0% 이하는 계산되지 않습니다.</li>
+          <li><strong>대출기간 선택</strong>: 숫자를 입력하고 단위를 &apos;년&apos; 또는 &apos;개월&apos; 중에서 고릅니다.</li>
+          <li><strong>거치기간 입력(선택)</strong>: 이자만 내는 기간을 개월 수로 넣습니다. 거치기간은 전체 대출기간에 포함되므로 대출기간보다 짧아야 합니다.</li>
+          <li><strong>상환방식 선택</strong>: 원리금균등, 원금균등, 만기일시 중 하나를 고르면 결과가 즉시 바뀝니다.</li>
+          <li><strong>결과 확인</strong>: 월 상환금(첫 회), 총 이자, 총 상환금을 보고, &apos;상환 스케줄 보기&apos;로 회차별 원금·이자·잔액을 확인하거나 CSV로 내려받습니다.</li>
+        </ol>
+        <p className="text-sm leading-relaxed mt-3">
+          거치기간을 넣은 경우 &apos;월 상환금(첫 회)&apos;은 거치기간이 끝나고 원금 상환이 시작되는 첫 회차 금액을 보여줍니다. 거치기간 동안 내는 이자는 상환 스케줄 표에서 따로 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 상환방식 비교
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -419,6 +436,35 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧮 계산 예시: 1,000만 원, 연 6%, 12개월
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          연 6%는 월 0.5%입니다. 거치기간 없이 같은 조건을 세 가지 방식으로 계산하면 아래와 같습니다. 계산기는 매달 이자를 원 단위로 반올림하므로 실제 표시값은 몇 원 정도 차이가 날 수 있습니다(근사치).
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">상환방식</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">첫 회 상환금</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">마지막 회 상환금</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">총 이자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">원리금균등</td><td className="py-2 px-2">약 860,664원</td><td className="py-2 px-2">약 860,664원</td><td className="py-2 px-2">약 32만 8천 원</td></tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800"><td className="py-2 px-2 font-medium">원금균등</td><td className="py-2 px-2">약 883,333원</td><td className="py-2 px-2">약 837,500원</td><td className="py-2 px-2">약 32만 5천 원</td></tr>
+              <tr><td className="py-2 px-2 font-medium">만기일시</td><td className="py-2 px-2">50,000원</td><td className="py-2 px-2">10,050,000원</td><td className="py-2 px-2">60만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          원금균등의 총 이자는 &apos;원금 × 월 이율 × (개월 수 + 1) ÷ 2&apos;로 검산할 수 있습니다(1,000만 × 0.005 × 13 ÷ 2 = 325,000원). 만기일시는 매달 원금 전체에 이자가 붙으므로 50,000원 × 12개월 = 60만 원입니다. 기간이 1년처럼 짧으면 방식 간 차이가 작지만, 기간이 길어질수록 차이가 크게 벌어진다는 점을 위 20년 예시와 비교해 보세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 대출 이자 절약 팁
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -427,6 +473,19 @@ function SeoContent() {
           <li><strong>거치기간 최소화</strong>: 거치기간 동안은 원금이 줄지 않아 이자만 나가므로, 꼭 필요한 경우가 아니면 거치기간을 줄이는 것이 총 이자 절감에 효과적입니다.</li>
           <li><strong>대출 기간 단축</strong>: 같은 금리라도 기간이 절반이면 총 이자는 절반 이하로 줄어듭니다. 월 상환 부담이 가능하다면 기간을 줄여보세요.</li>
           <li><strong>금리인하요구권</strong>: 승진, 연봉 인상, 신용등급 상승 시 은행에 금리 인하를 요청할 수 있는 법적 권리입니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 계산 결과를 볼 때 주의할 점
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>참고용 추정치</strong>: 이 계산기는 입력한 금리가 만기까지 그대로 유지된다고 가정한 단순 계산입니다. 금융 상담이나 투자·대출 권유가 아닙니다.</li>
+          <li><strong>금융기관마다 계산 방식이 다름</strong>: 실제 대출은 일할 계산(실제 일수 기준 이자), 원 단위 절사 방식, 상환일 조정 등에 따라 회차별 금액이 조금씩 달라질 수 있습니다.</li>
+          <li><strong>부대비용 미포함</strong>: 중도상환수수료, 인지세, 보증료, 근저당 설정 관련 비용 등은 결과에 반영되지 않습니다.</li>
+          <li><strong>대출 가능 여부와는 별개</strong>: 계산 결과가 나왔다고 해서 해당 조건으로 대출이 승인되는 것은 아닙니다. 한도와 금리는 소득, 신용, 담보, 규제 등에 따라 결정됩니다.</li>
+          <li><strong>최종 확인은 금융기관에서</strong>: 대출 계약 전에는 반드시 금융기관이 제공하는 상환 계획표와 약정서를 기준으로 확인하세요.</li>
         </ul>
       </section>
 
@@ -444,6 +503,14 @@ function SeoContent() {
           {
             question: '변동금리 대출도 계산할 수 있나요?',
             answer: '현재 버전은 고정금리 기준입니다. 변동금리 대출은 금리 변동 시점마다 상환금이 달라지므로 별도 시뮬레이션이 필요합니다.',
+          },
+          {
+            question: '만기일시 상환은 마지막 달에 얼마를 내야 하나요?',
+            answer: '마지막 회차에는 대출원금 전액과 그 달의 이자를 함께 냅니다. 상환 스케줄 표의 마지막 줄에서 정확한 금액을 확인할 수 있습니다.',
+          },
+          {
+            question: 'CSV 파일은 어디에 활용할 수 있나요?',
+            answer: '회차, 상환금, 원금, 이자, 잔액이 담긴 파일이라 엑셀이나 구글 시트에서 열어 가계부, 연도별 이자 합계 정리 등에 활용할 수 있습니다.',
           },
         ]}
       />

@@ -687,7 +687,7 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong className="text-gray-900 dark:text-white">게임, SNS, 커뮤니티에서 사용할 한글 닉네임을 자동 생성하는 도구입니다.</strong>{' '}
-          <strong>게임용, 감성, 강함, 귀여움, 무난, 웃긴</strong> 6가지 스타일과 <strong>2~5글자</strong> 길이를 선택할 수 있습니다.
+          <strong>게임용, 감성, 강함, 귀여움, 무난, 웃긴</strong> 6가지 스타일 중 하나를 고르면 <strong>2~4글자</strong>(웃긴 스타일은 최대 6글자) 닉네임이 섞여서 나옵니다.
           <strong>의미 있는 단어 조합 알고리즘</strong>으로 실제 사람이 지은 듯한 자연스러운 닉네임을 만들어줍니다.
           필터 기능으로 특정 글자가 포함된 닉네임만 골라볼 수도 있어요.
         </p>
@@ -698,6 +698,19 @@ function SeoContent() {
             <strong>롤/발로란트: 3~5자</strong>, <strong>메이플: 2~4자</strong>, <strong>인스타/디스코드: 4~7자</strong>가 일반적입니다.
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">스타일 선택</strong>: 6가지 스타일 버튼 중 하나를 누릅니다. 버튼 아래에 해당 스타일의 느낌이 한 줄로 표시됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">생성 개수 지정</strong>: 10개, 20개, 50개, 100개, 200개 중에서 고릅니다. 후보를 넓게 보고 싶다면 100개 이상을 추천합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">내 단어 입력(선택)</strong>: &apos;웃긴&apos; 스타일을 고르면 최대 6글자까지 원하는 단어를 넣을 수 있고, 그 단어를 중심으로 닉네임이 조합됩니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">닉네임 생성</strong>: 버튼을 누르면 결과가 카드 형태로 나열됩니다. 마음에 안 들면 다시 누를 때마다 새로 섞인 목록이 나옵니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">복사·공유</strong>: 카드 오른쪽 아이콘으로 하나씩 복사하거나 &apos;전체 복사&apos;로 목록을 한 번에 가져갈 수 있습니다. 카드를 선택하면 해당 닉네임을 친구에게 보여줄 수 있는 공유 링크도 복사됩니다.</li>
+        </ol>
       </section>
 
       <section>
@@ -792,11 +805,50 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 용도별 닉네임 짓는 요령
+        </h2>
+        <div className="space-y-3 text-sm leading-relaxed">
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">🎮 게임</p>
+            <p className="text-gray-600 dark:text-gray-400">
+              게임 닉네임은 파티 모집, 랭킹, 킬 로그처럼 짧은 순간에 읽히는 경우가 많습니다. 발음하기 쉽고 한눈에 들어오는 2~4글자가 유리하며, 음성 채팅에서 부르기 편한지도 소리 내어 확인해 보세요. 한 번 정하면 변경에 비용이 드는 게임도 있으니 확정 전에 충분히 비교하는 것이 좋습니다.
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">📱 SNS</p>
+            <p className="text-gray-600 dark:text-gray-400">
+              SNS 표시 이름은 프로필의 첫인상이 됩니다. 계정 주제와 어울리는 분위기(감성, 귀여움 등)를 고르고, 영문 아이디와 따로 관리되는 경우가 많으니 한글 표시 이름과 아이디가 서로 연상되도록 맞추면 기억하기 쉽습니다.
+            </p>
+          </div>
+          <div className="rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 p-4">
+            <p className="font-semibold text-gray-900 dark:text-white mb-1">💬 커뮤니티</p>
+            <p className="text-gray-600 dark:text-gray-400">
+              커뮤니티에서는 닉네임이 곧 글쓴이의 이미지입니다. 정보 공유 위주의 게시판이라면 무난한 스타일이, 친목 위주라면 웃긴·귀여움 스타일이 대화를 부드럽게 만듭니다. 공격적으로 보일 수 있는 이름은 의도와 달리 오해를 살 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ✅ 좋은 닉네임 체크리스트
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
+          <li><strong className="text-gray-900 dark:text-white">길이</strong>: 사용할 서비스의 글자수 제한 안에 들어가는지, 목록이나 채팅창에서 잘리지 않는지 확인합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">중복 여부</strong>: 이 도구는 다른 사람이 쓰는 닉네임인지 확인하지 않습니다. 실제 사용 가능 여부는 각 서비스의 닉네임 중복 확인에서 직접 검사해야 합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">개인정보 노출</strong>: 실명, 생년월일, 전화번호 끝자리, 학교·회사명처럼 본인을 특정할 수 있는 정보는 넣지 않는 편이 안전합니다. 숫자를 덧붙일 때도 생일 대신 의미 없는 숫자를 쓰는 것을 권합니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">읽기 쉬움</strong>: 비슷하게 생긴 글자나 받침이 겹쳐 발음이 꼬이는 조합은 남들이 부르거나 검색하기 어렵습니다.</li>
+          <li><strong className="text-gray-900 dark:text-white">오래 써도 괜찮은지</strong>: 유행어나 지나치게 장난스러운 이름은 시간이 지나면 어색해질 수 있으니, 오래 쓸 계정이라면 한 번 더 고민해 보세요.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 활용 팁
         </h2>
         <ul className="text-sm space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
           <li><strong>중복 회피</strong>: 생성된 닉네임 뒤에 숫자(123, 88), 본인 생일, 좋아하는 숫자를 붙이면 중복률이 급감합니다.</li>
-          <li><strong>내 단어 활용</strong>: '웃긴' 스타일에서 본명·별명·좋아하는 음식을 입력하면 그 단어 기반의 변형 50개+가 자동 생성됩니다.</li>
+          <li><strong>내 단어 활용</strong>: '웃긴' 스타일에서 본명·별명·좋아하는 음식을 입력하면 그 단어 기반의 변형이 선택한 개수만큼 자동 생성됩니다.</li>
           <li><strong>필터 검색</strong>: 한 번 생성한 200개 중에서 '룡', '냥' 등 원하는 글자가 들어간 것만 골라볼 수 있습니다.</li>
           <li><strong>변형 조합</strong>: 마음에 드는 닉네임이 있으면 받침 변경(룡→롱, 광→강)으로 미세 조정해보세요.</li>
           <li><strong>욕설 필터</strong>: 부적절한 단어는 자동으로 결과에서 제외됩니다.</li>
@@ -806,10 +858,11 @@ function SeoContent() {
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
-          { question: '내 단어 조합은 어떻게 사용하나요?', answer: '원하는 단어(이름, 별명, 좋아하는 음식 등)를 \'웃긴\' 스타일에서 입력하면 그 단어를 포함한 닉네임을 접두어+단어, 단어+접미어, 접두어+조사+단어 등 다양한 패턴으로 50개 이상 자동 조합합니다. 예: "참치" → "광란의참치", "참치왕", "졸린참치" 등.' },
+          { question: '내 단어 조합은 어떻게 사용하나요?', answer: '원하는 단어(이름, 별명, 좋아하는 음식 등)를 \'웃긴\' 스타일에서 입력하면 그 단어를 포함한 닉네임을 접두어+단어, 단어+접미어, 접두어+조사+단어 등 다양한 패턴으로 선택한 생성 개수만큼 자동 조합합니다. 예: "참치" → "광란의참치", "참치왕", "졸린참치" 등.' },
           { question: '필터는 어떻게 쓰나요?', answer: '생성 결과 영역에서 특정 글자가 포함된 닉네임만 보고 싶을 때 사용합니다. 예를 들어 "별"을 입력하면 별빛, 별님, 별꽃 등 별이 들어간 닉네임만 표시되며, 우측 상단의 X로 필터를 해제할 수 있습니다.' },
           { question: '영어 닉네임도 생성할 수 있나요?', answer: '현재 도구는 한글 닉네임 전용입니다. 영문 닉네임이 필요하면 영어 사이트의 fantasy name generator나 username 생성기를 활용하세요.' },
           { question: '같은 닉네임이 또 나오나요?', answer: '내부적으로 중복 제거 후 셔플하기 때문에 한 번에 생성된 결과 안에서는 중복이 없습니다. 다만 다시 \'닉네임 생성\' 버튼을 누르면 같은 풀에서 다시 뽑기 때문에 일부 닉네임이 겹칠 수 있습니다.' },
+          { question: '생성한 닉네임 목록이 저장되나요?', answer: '별도로 저장되지 않습니다. 다시 생성하거나 페이지를 벗어나면 목록이 바뀌므로, 마음에 드는 후보는 \'전체 복사\'나 개별 복사로 메모장 등에 옮겨두세요. 하나만 남기고 싶다면 카드를 선택한 뒤 공유 링크를 복사해 두는 방법도 있습니다.' },
         ]}
       />
     </div>

@@ -346,6 +346,18 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Paste your color codes into the input box, <strong>one color per line</strong>. You can mix HEX, RGB, and HSL freely; each line is detected on its own, and empty lines are skipped automatically.</li>
+          <li>Choose an output format: <strong>All, HEX, RGB, or HSL</strong>. Both the on-screen result list and the copied text follow this choice.</li>
+          <li>Review the results. Each row shows a color swatch, the original input, and the converted values. The counter next to the heading (successful/total) tells you at a glance how many lines were recognized.</li>
+          <li>Click <strong>Copy Results</strong>. Only recognized colors are copied, as newline-separated text. With the All format, each line is written as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">HEX | RGB | HSL</code>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Supported Color Formats
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -370,6 +382,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 HEX vs RGB vs HSL
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          The table below writes the same color in all three formats. They are simply different notations for the same sRGB color space, so they can describe exactly the same range of colors. Pick whichever one fits the task in front of you.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Format</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Notation</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Best for</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Output from this tool</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">HEX</td><td className="py-2 px-2">Red, green, and blue as two hexadecimal digits each</td><td className="py-2 px-2">Passing values between design tools and CSS, compact copy and paste</td><td className="py-2 px-2 font-mono">#FF5733</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RGB</td><td className="py-2 px-2">Each channel as an integer from 0 to 255</td><td className="py-2 px-2">Calculating channel values in code, canvas drawing, image processing</td><td className="py-2 px-2 font-mono">rgb(255, 87, 51)</td></tr>
+              <tr><td className="py-2 px-2 font-medium">HSL</td><td className="py-2 px-2">Hue angle 0 to 360, saturation and lightness in percent</td><td className="py-2 px-2">Building lighter and darker shades of one hue, adjusting themes</td><td className="py-2 px-2 font-mono">hsl(11, 100%, 60%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          HEX output is always normalized to <strong>six uppercase digits</strong>, and every HSL value is <strong>rounded to a whole number</strong>. Because of that rounding, converting HEX to HSL and then back to HEX can shift a channel by one or two units. For brand colors that must stay exact, keep the HEX or RGB value as your source of truth.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 Input Examples: What Works and What Does Not
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Input line</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Result</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">ff5733</td><td className="py-2 px-2 text-green-700 dark:text-green-400">Recognized</td><td className="py-2 px-2">The # sign is optional for HEX</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">#f53</td><td className="py-2 px-2 text-green-700 dark:text-green-400">Recognized</td><td className="py-2 px-2">Three-digit shorthand expands to #FF5533</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">background: rgb(52, 152, 219);</td><td className="py-2 px-2 text-green-700 dark:text-green-400">Recognized</td><td className="py-2 px-2">RGB and HSL functions are found anywhere in the line</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">--brand: #FF5733;</td><td className="py-2 px-2 text-red-600 dark:text-red-400">Not recognized</td><td className="py-2 px-2">A HEX code must be the only thing on its line</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">rgb(255 87 51)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">Not recognized</td><td className="py-2 px-2">Space-separated syntax without commas is not supported</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">hsl(14.5, 100%, 60%)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">Not recognized</td><td className="py-2 px-2">Decimal values cannot be parsed</td></tr>
+              <tr><td className="py-2 px-2 font-mono">rgb(100%, 0%, 0%)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">Not recognized</td><td className="py-2 px-2">RGB accepts only integers from 0 to 255</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           💡 Usage Tips
         </h2>
         <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
@@ -377,6 +444,32 @@ function SeoContent() {
           <li><strong>Design handoff</strong>: Convert Figma/Sketch colors to developer formats</li>
           <li><strong>Documentation</strong>: Include all formats in brand guidelines</li>
           <li><strong>Debugging</strong>: Compare colors from different sources in unified format</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ Real-World Workflows
+        </h2>
+        <div className="space-y-3 text-sm leading-relaxed">
+          <p>
+            <strong className="text-gray-900 dark:text-white">Design token migration</strong>: Pull just the color values out of your token file, paste them one per line, and switch the output to HSL. Because hue and lightness appear as plain numbers, it becomes easy to spot tokens with different names that are really the same color family, or a palette whose lightness steps are uneven. Once the cleanup is done, switch back to HEX and copy the values into your new tokens.
+          </p>
+          <p>
+            <strong className="text-gray-900 dark:text-white">CSS variable cleanup</strong>: rgb() and hsl() declarations are recognized even when the property name is still on the line, so you can paste search results from your stylesheet as they are. HEX declarations, on the other hand, need to be reduced to the bare value first. Normalizing everything to HEX makes duplicate colors obvious, which helps when merging them into a single variable.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Things to Watch For
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>One color per line</strong>: If you list several colors on one line, such as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#fff, #000</code>, HEX values are not recognized and only the first RGB or HSL value is converted.</li>
+          <li><strong>Out-of-range values</strong>: Values outside the normal ranges (RGB 0 to 255, hue 0 to 360, saturation and lightness 0 to 100%) are not flagged as errors, so they can produce unexpected results. Check your source values first.</li>
+          <li><strong>Named colors</strong>: CSS keywords like tomato or slategray are not recognized. Replace them with HEX before pasting.</li>
+          <li><strong>Letter case</strong>: Input can be uppercase or lowercase, but HEX output is always uppercase. Lowercase it in your editor if your code style requires it.</li>
         </ul>
       </section>
 
@@ -394,6 +487,14 @@ function SeoContent() {
           {
             question: 'What format is copied to clipboard?',
             answer: 'Results are copied as newline-separated text in your selected output format (HEX, RGB, HSL, or All). Ready to paste into spreadsheets or code.',
+          },
+          {
+            question: 'How many colors can I convert at once?',
+            answer: 'It depends on your browser, but a few hundred lines typically convert instantly, which is enough to migrate an entire set of design tokens in one pass.',
+          },
+          {
+            question: 'Are my color values sent to a server?',
+            answer: 'No. All conversion happens inside your browser, and nothing you paste is uploaded or stored. You can safely work with unreleased brand or internal design system colors.',
           },
         ]}
       />

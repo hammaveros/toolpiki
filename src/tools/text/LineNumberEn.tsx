@@ -211,7 +211,7 @@ function SeoContent() {
         <div className="text-sm space-y-3">
           <div>
             <strong className="text-gray-900 dark:text-white">Start Number</strong>
-            <p className="mt-1 leading-relaxed">Set the first line number to any value you like. The default is 1, but you can start from 0 or any other number. This is especially handy when you are extracting a section from a larger document and want to preserve the original line references.</p>
+            <p className="mt-1 leading-relaxed">Set the first line number to any value you like. The default is 1, and you can change it to any positive number such as 10 or 101. If the field is cleared or set to 0, numbering falls back to 1. This is especially handy when you are extracting a section from a larger document and want to preserve the original line references.</p>
           </div>
           <div>
             <strong className="text-gray-900 dark:text-white">Separator</strong>
@@ -222,6 +222,89 @@ function SeoContent() {
             <p className="mt-1 leading-relaxed">When enabled, shorter numbers are left-padded with spaces so all lines align neatly. For example, in a 100-line text, <strong>line 1 appears as <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">  1</code></strong> to match the width of <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">100</code>. Keeps code and structured text easy to read.</p>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧭 How to Use It</h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>Pick a mode at the top: <strong>Add Line Numbers</strong> or <strong>Remove Line Numbers</strong>.</li>
+          <li>In add mode, choose the start number, the separator, and whether to pad numbers. You can change these later and the result updates right away.</li>
+          <li>Paste your text into the input box on the left. About 0.3 seconds after you stop typing, the result box on the right refreshes automatically.</li>
+          <li>Check the statistics card below for the total line count and character count of your input. It is a quick way to confirm that the last number matches what you expected.</li>
+          <li>Click the copy button above the result box and paste the output wherever you need it.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📊 Separator Output Examples</h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Here is the same three-line text numbered from 1 with padding enabled, changing only the separator.
+          Choose the style that fits the place you are pasting into, such as a chat app, spreadsheet, or document.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Separator</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Sample Output</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">Good For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">{'. '}</td>
+                <td className="px-3 py-2 font-mono">{'1. apple'}</td>
+                <td className="px-3 py-2">Plain lists and document text</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">{': '}</td>
+                <td className="px-3 py-2 font-mono">{'1: apple'}</td>
+                <td className="px-3 py-2">Sharing code or quoting log output</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">{') '}</td>
+                <td className="px-3 py-2 font-mono">{'1) apple'}</td>
+                <td className="px-3 py-2">Survey questions and answer choices</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">{'] '}</td>
+                <td className="px-3 py-2 font-mono">{'1] apple'}</td>
+                <td className="px-3 py-2">Short notes and chat messages</td>
+              </tr>
+              <tr className="border-b border-gray-200 dark:border-gray-700">
+                <td className="px-3 py-2 font-mono">{'| '}</td>
+                <td className="px-3 py-2 font-mono">{'1| apple'}</td>
+                <td className="px-3 py-2">An editor-style gutter look</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2">Tab</td>
+                <td className="px-3 py-2 font-mono">1→apple (→ is a tab)</td>
+                <td className="px-3 py-2">Pasting into Excel or Google Sheets so numbers and text land in separate columns</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🔍 How Line Number Removal Works</h2>
+        <p className="text-sm leading-relaxed">
+          Removal mode only looks at the <strong>very beginning of each line</strong>. Optional leading whitespace is allowed, followed by digits,
+          followed immediately by a period, colon, closing parenthesis, closing bracket, or whitespace (including a tab). When that pattern matches,
+          the number and any spaces after it are deleted. Digits in the middle or at the end of a line are never touched, and lines that do not start
+          with a number are left exactly as they are. That means a mix of numbered and unnumbered lines can be cleaned up in a single pass.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ Limitations to Keep in Mind</h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>Indentation can be lost</strong> — Because spaces after the number are removed too, indented code may lose its leading indentation after removal. Review the result if indentation matters.</li>
+          <li><strong>Content that starts with digits</strong> — Lines such as &quot;2024. Annual plan&quot; or &quot;3.14&quot; begin with a number, so their opening digits can be mistaken for a line number and removed.</li>
+          <li><strong>Pipe separator</strong> — Numbers added with the pipe (|) separator are not recognized by removal mode and stay in place. If you plan to strip numbers later, the period or colon separator is a safer choice.</li>
+          <li><strong>Trailing blank line</strong> — If your text ends with an extra line break, that empty last line also gets a number. Delete the final line break if you do not want it.</li>
+          <li><strong>One layer at a time</strong> — If a line has two stacked numbers (for example, 1. 1. text), only the first one is removed. Run the result through removal again if needed.</li>
+        </ul>
       </section>
 
       <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900 p-4 text-sm">
@@ -237,6 +320,8 @@ function SeoContent() {
           { question: 'What line number formats can the removal mode detect?', answer: 'It recognizes common patterns such as "1. text", "1: text", "1) text", and "1] text", including lines with leading whitespace. Most standard numbering styles are handled automatically.' },
           { question: 'Do blank lines receive a number?', answer: 'Yes. Every line, including empty ones, is counted and numbered. This preserves the original structure of the text and ensures accurate line references.' },
           { question: 'Is there a maximum number of lines I can process?', answer: 'There is no hard limit since the tool runs entirely in your browser. However, extremely large texts (tens of thousands of lines) may slow down processing. For typical use cases, performance is instant.' },
+          { question: 'Can I pad numbers with leading zeros, like 001?', answer: 'Not at the moment. The padding option fills the left side with spaces, not zeros, to keep numbers aligned. If you need zero-padded numbers, you can post-process the result in a spreadsheet or text editor.' },
+          { question: 'Is my text sent to a server?', answer: 'No. Both adding and removing line numbers happen inside your browser, and the text you enter is not uploaded anywhere. On a shared computer, it is still a good habit to clear the input when you are done.' },
         ]}
       />
     </div>

@@ -177,6 +177,52 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>파일 크기 입력</strong>: 숫자 칸에 크기를 입력합니다. 1.5처럼 소수점도 입력할 수 있습니다.</li>
+          <li><strong>단위 선택</strong>: 오른쪽 목록에서 B, KB, MB, GB, TB, PB 중 입력한 값의 단위를 고릅니다.</li>
+          <li><strong>단위 변환 확인</strong>: 입력을 멈추면 잠시 뒤 여섯 가지 단위로 환산한 값이 한꺼번에 표시되고, 선택한 단위는 파란색으로 강조됩니다.</li>
+          <li><strong>값 복사</strong>: 각 결과 옆의 복사 버튼을 누르면 해당 숫자를 바로 붙여넣을 수 있습니다.</li>
+          <li><strong>전송 시간 비교</strong>: 아래쪽에서 10 Mbps, 100 Mbps, 1 Gbps 인터넷, 5G 평균(200 Mbps), USB 2.0, USB 3.0 기준 예상 소요 시간을 비교합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 단위별 정확한 바이트 수 (이진 vs 십진)
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          단위가 한 단계 올라갈 때마다 이진과 십진의 차이가 약 2.4%씩 더 벌어집니다.
+          KB 수준에서는 무시해도 될 정도지만, TB 단위에서는 거의 10%에 가까워집니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">단위</th>
+                <th className="text-left py-2 px-2">이진 (1024 기준)</th>
+                <th className="text-left py-2 px-2">십진 (1000 기준)</th>
+                <th className="text-left py-2 px-2">차이</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">KB</td><td className="font-mono">1,024 B</td><td className="font-mono">1,000 B</td><td>약 2.4%</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">MB</td><td className="font-mono">1,048,576 B</td><td className="font-mono">1,000,000 B</td><td>약 4.9%</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">GB</td><td className="font-mono">1,073,741,824 B</td><td className="font-mono">1,000,000,000 B</td><td>약 7.4%</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-medium">TB</td><td className="font-mono">1,099,511,627,776 B</td><td className="font-mono">1,000,000,000,000 B</td><td>약 10.0%</td></tr>
+              <tr><td className="py-1.5 px-2 font-medium">PB</td><td className="font-mono">1,125,899,906,842,624 B</td><td className="font-mono">1,000,000,000,000,000 B</td><td>약 12.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          이 계산기는 이진 기준을 사용하므로 1 GB를 입력하면 내부적으로 1,073,741,824바이트로 계산합니다.
+          제조사 표기처럼 십진 기준 값을 알고 싶다면 B 단위로 바이트 수를 직접 입력해 비교해 보세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 파일 크기 단위표
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -263,6 +309,34 @@ function SeoContent() {
           <strong>공칭 속도의 70~80% 정도</strong>가 나오는 것이 일반적입니다. 기가 인터넷인데 속도가 안 나온다면
           회선보다 공유기나 랜선(카테고리 5e 이상 필요)이 병목인 경우가 많습니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          참고로 위 표의 이론값은 1 GB를 10억 바이트로 본 수치입니다. 이 계산기는 1 GB를 1,073,741,824바이트로 계산하므로
+          100 Mbps 기준 약 1분 26초, 1 Gbps 기준 약 8.6초로 조금 더 길게 표시됩니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 이런 때 쓰면 좋아요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>대용량 파일 주고받기 전</strong>: 영상 원본이나 압축 파일을 보내기 전에 회선 속도별로 얼마나 걸릴지 미리 가늠할 수 있습니다.</li>
+          <li><strong>USB 백업 계획</strong>: 같은 용량을 USB 2.0과 USB 3.0으로 옮길 때 이론상 시간이 약 10배 차이 나는 것을 바로 비교할 수 있습니다.</li>
+          <li><strong>저장공간·요금제 선택</strong>: 사진, 영상 용량을 GB·TB로 환산해 외장하드나 클라우드 요금제가 충분한지 판단할 때 유용합니다.</li>
+          <li><strong>개발·서버 작업</strong>: 로그나 API 응답에 바이트 단위로 찍힌 숫자를 MB, GB로 바꿔 읽거나, 업로드 용량 제한값을 바이트로 환산할 때 쓸 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 결과를 볼 때 주의할 점
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>예상 다운로드 시간은 회선 속도를 100% 쓴다고 가정한 <strong>이론상 최소 시간</strong>입니다. 실제로는 이보다 길어진다고 보는 게 안전합니다.</li>
+          <li>속도 계산에서 1 Mbps는 초당 1,000,000비트(십진)로 처리합니다. 통신 속도는 원래 십진 단위로 표기하기 때문입니다.</li>
+          <li>1초 미만은 밀리초(ms)로, 값이 0.01보다 작으면 지수 표기로 표시됩니다. 예를 들어 1 B를 입력하면 GB 칸에는 9.31e-10이 나옵니다.</li>
+          <li>macOS처럼 저장 용량을 십진 기준으로 보여주는 운영체제도 있으므로, 비교하려는 화면이 어느 기준인지 먼저 확인하세요.</li>
+        </ul>
       </section>
 
       <section>
@@ -281,20 +355,12 @@ function SeoContent() {
         title="자주 묻는 질문"
         faqs={[
           {
-            question: '왜 1TB 하드가 Windows에서 931GB로 보이나요?',
-            answer: '제조사는 1TB = 1,000GB(십진)로 표기하지만, 운영체제는 1TB = 1,024GB(이진)로 계산합니다. 따라서 1,000,000,000,000 ÷ 1,099,511,627,776 ≈ 931GB가 됩니다.',
-          },
-          {
-            question: '인터넷 속도와 다운로드 속도가 다른 이유는?',
-            answer: '인터넷 속도는 Mbps(비트), 다운로드는 MB/s(바이트)로 표시됩니다. 8비트 = 1바이트이므로, 100Mbps 인터넷은 최대 12.5MB/s 다운로드 속도입니다.',
+            question: '업로드 시간도 이 결과로 알 수 있나요?',
+            answer: '계산 방식은 같습니다(파일 크기 ÷ 초당 전송량). 다만 가정용 회선은 업로드 속도가 다운로드보다 낮게 설정된 경우가 있으니, 내 업로드 속도에 가까운 항목의 시간을 참고하세요. 속도를 직접 입력하는 기능은 없습니다.',
           },
           {
             question: 'USB 3.0이 빠른데 왜 예상보다 느리게 전송되나요?',
             answer: 'USB 3.0의 5Gbps는 이론상 최대치입니다. 실제로는 컨트롤러 성능, 드라이브 속도, 파일 개수 등에 영향을 받아 실제 전송 속도는 200-400MB/s 수준입니다.',
-          },
-          {
-            question: 'GB와 GiB는 뭐가 다른가요?',
-            answer: 'GiB(기비바이트)는 1,073,741,824 B로 1024 기준 이진 단위이고, GB는 원래 1,000,000,000 B로 십진 단위입니다. 혼동을 줄이기 위해 만들어진 표기이지만 실무에서는 대부분 GB로 통칭해 쓰므로 문맥으로 판단해야 합니다.',
           },
           {
             question: '작은 파일 여러 개가 큰 파일 하나보다 느린 이유는?',

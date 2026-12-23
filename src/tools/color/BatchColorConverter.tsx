@@ -347,6 +347,18 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>입력창에 변환할 색상 코드를 <strong>한 줄에 하나씩</strong> 붙여넣습니다. HEX, RGB, HSL을 섞어 넣어도 줄마다 형식을 따로 판별하고, 빈 줄은 자동으로 건너뜁니다.</li>
+          <li>출력 형식에서 <strong>전체·HEX·RGB·HSL</strong> 중 하나를 고릅니다. 화면의 결과 목록과 복사되는 텍스트가 모두 이 선택에 맞춰 바뀝니다.</li>
+          <li>결과 영역에서 색상 미리보기 칸, 원본 입력값, 변환값을 나란히 확인합니다. 제목 옆의 (성공 개수/전체 개수)를 보면 몇 줄이 정상 인식됐는지 바로 알 수 있습니다.</li>
+          <li><strong>결과 복사</strong> 버튼을 누르면 인식된 색만 줄바꿈으로 이어진 텍스트로 클립보드에 담깁니다. 전체 형식을 골랐다면 한 줄에 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">HEX | RGB | HSL</code> 순서로 들어갑니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 지원하는 색상 형식
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -364,6 +376,61 @@ function SeoContent() {
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RGB</td><td className="font-mono">rgb(255, 87, 51)</td><td>0-255 정수값, 프로그래밍에 유용</td></tr>
               <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RGBA</td><td className="font-mono">rgba(255, 87, 51, 0.5)</td><td>투명도 포함, 알파값은 무시됨</td></tr>
               <tr><td className="py-2 px-2 font-medium">HSL</td><td className="font-mono">hsl(14, 100%, 60%)</td><td>색조/채도/명도, 직관적 조정</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📐 HEX·RGB·HSL 한눈에 비교
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          아래는 같은 색 하나를 세 형식으로 적은 예입니다. 세 형식은 모두 같은 sRGB 색 공간을 다른 방식으로 표기한 것이라 표현할 수 있는 색의 범위는 동일하고, 용도에 따라 편한 쪽을 고르면 됩니다.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">형식</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">표기 방식</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">잘 맞는 상황</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">이 도구의 출력</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">HEX</td><td className="py-2 px-2">빨강·초록·파랑을 16진수 두 자리씩</td><td className="py-2 px-2">디자인 툴과 CSS에서 값 주고받기, 짧게 복사하기</td><td className="py-2 px-2 font-mono">#FF5733</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-medium">RGB</td><td className="py-2 px-2">각 채널을 0~255 정수로</td><td className="py-2 px-2">코드에서 채널 값을 직접 계산하거나 캔버스·이미지 처리에 넘길 때</td><td className="py-2 px-2 font-mono">rgb(255, 87, 51)</td></tr>
+              <tr><td className="py-2 px-2 font-medium">HSL</td><td className="py-2 px-2">색상각 0~360, 채도·명도는 %</td><td className="py-2 px-2">같은 계열의 밝은색·어두운색 단계를 만들거나 테마를 조정할 때</td><td className="py-2 px-2 font-mono">hsl(11, 100%, 60%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          출력 HEX는 항상 <strong>대문자 6자리</strong>로 통일되고, HSL은 각 값이 <strong>정수로 반올림</strong>됩니다. 그래서 HEX를 HSL로 바꾼 뒤 다시 HEX로 되돌리면 채널 값이 1~2 정도 달라질 수 있습니다. 원본 값이 정확히 유지되어야 하는 브랜드 색은 HEX나 RGB를 기준값으로 보관하는 편이 안전합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📝 입력 예시: 인식되는 줄과 안 되는 줄
+        </h2>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">입력한 줄</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">결과</th>
+                <th className="text-left py-2 px-2 text-gray-900 dark:text-white">이유</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">ff5733</td><td className="py-2 px-2 text-green-700 dark:text-green-400">인식</td><td className="py-2 px-2">HEX는 # 기호를 빼도 읽습니다</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">#f53</td><td className="py-2 px-2 text-green-700 dark:text-green-400">인식</td><td className="py-2 px-2">3자리 축약형은 #FF5533으로 확장됩니다</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">background: rgb(52, 152, 219);</td><td className="py-2 px-2 text-green-700 dark:text-green-400">인식</td><td className="py-2 px-2">RGB·HSL은 줄 안에서 함수 부분을 찾아 읽습니다</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">--brand: #FF5733;</td><td className="py-2 px-2 text-red-600 dark:text-red-400">미인식</td><td className="py-2 px-2">HEX는 줄 전체가 색상 코드여야 합니다</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">rgb(255 87 51)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">미인식</td><td className="py-2 px-2">쉼표 없이 공백으로 구분하는 표기는 지원하지 않습니다</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-2 px-2 font-mono">hsl(14.5, 100%, 60%)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">미인식</td><td className="py-2 px-2">소수점이 들어간 값은 읽지 못합니다</td></tr>
+              <tr><td className="py-2 px-2 font-mono">rgb(100%, 0%, 0%)</td><td className="py-2 px-2 text-red-600 dark:text-red-400">미인식</td><td className="py-2 px-2">RGB는 0~255 정수만 받습니다</td></tr>
             </tbody>
           </table>
         </div>
@@ -391,7 +458,23 @@ function SeoContent() {
           <li><strong>공백 차이</strong>: rgb(255,87,51)와 rgb(255, 87, 51) 모두 인식되므로 엑셀 표에서 복사한 값도 그대로 사용 가능합니다.</li>
           <li><strong>대소문자</strong>: #FF5733과 #ff5733은 동일 색입니다. 코드 컨벤션 통일을 위해 출력값을 한쪽 케이스로 맞춰 복사하세요.</li>
           <li><strong>CSS 색상명</strong>: tomato, slategray 같은 명명색은 현재 인식하지 않으므로 사전에 HEX로 바꿔 입력해야 합니다.</li>
+          <li><strong>한 줄에 여러 색</strong>: <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#fff, #000</code>처럼 쉼표로 나열하면 HEX는 인식되지 않고, RGB·HSL은 그 줄의 첫 번째 값만 변환됩니다. 색은 반드시 줄을 나눠 입력하세요.</li>
+          <li><strong>범위를 벗어난 값</strong>: RGB 300이나 채도 150%처럼 정상 범위(RGB 0~255, 색상각 0~360, 채도·명도 0~100%)를 넘는 값은 별도 오류 없이 계산되어 엉뚱한 결과가 나올 수 있으니 원본 값을 먼저 확인하세요.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🗂️ 실무 작업 흐름 예시
+        </h2>
+        <div className="space-y-3 text-sm leading-relaxed">
+          <p>
+            <strong className="text-gray-900 dark:text-white">디자인 토큰 마이그레이션</strong>: 토큰 파일에서 색상 값만 뽑아 한 줄씩 붙여넣고 출력 형식을 HSL로 바꿔 봅니다. 색상각과 명도가 숫자로 나오기 때문에, 이름은 다르지만 사실상 같은 계열인 토큰이나 명도 단계가 고르지 않은 팔레트를 찾기 쉽습니다. 정리가 끝나면 HEX로 다시 복사해 새 토큰 값으로 쓰면 됩니다.
+          </p>
+          <p>
+            <strong className="text-gray-900 dark:text-white">CSS 변수 정리</strong>: 스타일시트의 rgb()·hsl() 선언은 속성 이름이 붙은 줄째로 붙여넣어도 인식되므로 검색 결과를 그대로 옮겨도 됩니다. 반면 HEX 선언은 값만 남겨야 하니, 에디터에서 HEX 값만 골라 복사한 뒤 넣는 것이 빠릅니다. 결과를 HEX로 통일해 두면 중복 색상을 하나의 변수로 합치는 작업이 훨씬 수월해집니다.
+          </p>
+        </div>
       </section>
 
       <FaqSection
@@ -412,6 +495,10 @@ function SeoContent() {
           {
             question: '몇 개까지 한 번에 처리할 수 있나요?',
             answer: '브라우저 메모리에 따라 다르지만, 일반적으로 수백 개 정도까지는 즉시 변환됩니다. 디자인 토큰 전체를 한꺼번에 마이그레이션하기에 충분한 용량입니다.',
+          },
+          {
+            question: '입력한 색상 값이 서버로 전송되나요?',
+            answer: '아니요. 변환은 모두 브라우저 안에서 계산되며 입력한 값을 서버로 보내거나 저장하지 않습니다. 사내 디자인 시스템 색상처럼 외부에 공개되지 않은 값도 부담 없이 넣어 볼 수 있습니다.',
           },
         ]}
       />

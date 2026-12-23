@@ -358,6 +358,62 @@ function SeoContent() {
           <li><strong>박자 선택</strong> — 곡에 맞는 박자표(2/4, 3/4, 4/4, 6/8)를 선택하면 마디당 박자 수가 바뀝니다.</li>
           <li><strong>시작/정지</strong> — 시작 버튼을 누르면 클릭음과 함께 점이 박자에 맞춰 깜빡이고, 첫 박은 더 크고 높은 소리로 강조됩니다.</li>
         </ul>
+
+        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mt-5 mb-2">단계별로 따라 하기</h3>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>악보에 적힌 박자표를 확인하고 아래 박자 버튼에서 같은 박자를 고릅니다. 처음 열면 4/4, 120 BPM으로 설정되어 있습니다.</li>
+          <li>악보에 템포 숫자(예: ♩= 96)가 있으면 그 값을 숫자 칸에 직접 입력합니다. 숫자 없이 녹음된 곡만 있다면 곡을 들으며 탭 템포 버튼을 박자에 맞춰 여러 번 눌러 대략적인 BPM을 찾습니다.</li>
+          <li>시작 버튼을 누르고 첫 박의 높은 클릭음(강박)과 나머지 박의 낮은 클릭음을 몇 마디 동안 들으며 박자를 몸에 익힙니다.</li>
+          <li>재생 중에도 슬라이더나 +1/-1 버튼으로 템포를 바꿀 수 있으므로, 연습하면서 조금씩 속도를 조절합니다.</li>
+          <li>연습이 끝나면 정지 버튼을 누릅니다. 정지하면 비트 표시도 초기화되고 다음 시작은 다시 첫 박부터 시작합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🎼 BPM과 빠르기말(템포 용어)
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          BPM(Beats Per Minute)은 1분 동안 들어가는 박의 개수입니다. 60 BPM이면 1초에 한 박, 120 BPM이면 0.5초에 한 박이 울립니다.
+          클래식 악보에는 숫자 대신 이탈리아어 빠르기말이 적혀 있는 경우가 많은데, 아래 범위는 흔히 쓰이는 <strong>대략적인 기준</strong>일 뿐이며 시대·작곡가·메트로놈 제조사마다 조금씩 다르게 제시됩니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800/50">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">빠르기말</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">뜻</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">대략적인 BPM</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-3 py-2">Largo</td><td className="px-3 py-2">아주 느리고 폭넓게</td><td className="px-3 py-2">약 40~60</td></tr>
+              <tr><td className="px-3 py-2">Adagio</td><td className="px-3 py-2">느리게, 여유 있게</td><td className="px-3 py-2">약 66~76</td></tr>
+              <tr><td className="px-3 py-2">Andante</td><td className="px-3 py-2">걷는 빠르기로</td><td className="px-3 py-2">약 76~108</td></tr>
+              <tr><td className="px-3 py-2">Moderato</td><td className="px-3 py-2">보통 빠르기로</td><td className="px-3 py-2">약 108~120</td></tr>
+              <tr><td className="px-3 py-2">Allegro</td><td className="px-3 py-2">빠르고 경쾌하게</td><td className="px-3 py-2">약 120~168</td></tr>
+              <tr><td className="px-3 py-2">Presto</td><td className="px-3 py-2">매우 빠르게</td><td className="px-3 py-2">약 168~200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          ※ 같은 Allegro라도 곡의 성격에 따라 연주 속도가 꽤 달라질 수 있으니, 숫자 템포 표기가 있다면 그쪽을 우선하세요.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🥁 박자표 이해하기
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          박자표의 위 숫자는 한 마디에 들어가는 박의 수, 아래 숫자는 한 박의 기준이 되는 음표를 뜻합니다. 이 메트로놈은 선택한 박자표에 맞춰 마디당 클릭 수를 바꾸고, 매 마디 첫 박만 높은 음으로 강조합니다.
+        </p>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>2/4</strong> — 4분음표 2개가 한 마디. 강-약이 반복되어 행진곡이나 폴카처럼 또렷한 느낌을 줍니다.</li>
+          <li><strong>3/4</strong> — 4분음표 3개가 한 마디. 강-약-약의 흐름으로, 왈츠와 미뉴에트의 대표 박자입니다.</li>
+          <li><strong>4/4</strong> — 4분음표 4개가 한 마디. 대중음악에서 가장 흔하게 쓰이는 박자입니다.</li>
+          <li><strong>6/8</strong> — 8분음표 6개가 한 마디. 3개씩 두 묶음으로 느끼는 겹박자이며, 이 도구에서는 8분음표 하나마다 클릭이 울립니다.</li>
+        </ul>
       </section>
 
       <section>
@@ -369,6 +425,25 @@ function SeoContent() {
           <li><strong>정확도 우선</strong>: 빠르게 틀리게 치는 것보다 느리더라도 정확하게 치는 습관이 중요합니다.</li>
           <li><strong>박자표 확인</strong>: 곡의 박자표와 다르게 연습하면 리듬감이 어긋날 수 있으니 악보의 박자표를 먼저 확인하세요.</li>
           <li><strong>강박 느끼기</strong>: 첫 박(강박)에 몸의 무게 중심을 살짝 싣는 느낌으로 연습하면 리듬감이 좋아집니다.</li>
+        </ul>
+
+        <h3 className="text-sm font-semibold text-gray-900 dark:text-white mt-5 mb-2">점진적 템포 올리기 예시</h3>
+        <p className="text-sm leading-relaxed">
+          목표가 120 BPM인 구간이라면 먼저 84~90 BPM에서 실수 없이 세 번 연속 연주할 수 있을 때까지 반복합니다.
+          성공하면 +1 버튼으로 2~5 BPM씩 올리고 같은 기준을 다시 적용합니다. 막히는 지점이 나오면 무리하게 올리지 말고 직전 템포로 돌아가 몇 번 더 다지는 편이 결과적으로 빠릅니다.
+          손이 굳어 있는 날에는 전날 성공한 템포보다 조금 낮은 곳에서 워밍업을 시작하는 것도 좋은 방법입니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아두면 좋은 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>클릭음은 사인파로 만든 단순한 소리 한 종류이며, 음색이나 볼륨을 따로 바꾸는 기능은 없습니다. 볼륨은 기기 음량으로 조절하세요.</li>
+          <li>세분박(8분·16분 나누기), 셋잇단 클릭, 박자별 강세 직접 지정 기능은 제공하지 않습니다. 강세는 각 마디 첫 박에만 들어갑니다.</li>
+          <li>지원 박자표는 2/4, 3/4, 4/4, 6/8 네 가지이며, 5/4나 7/8 같은 변박은 선택할 수 없습니다.</li>
+          <li>블루투스 이어폰은 기기 특성상 소리가 약간 늦게 들릴 수 있어, 정밀한 합주 연습에는 유선 이어폰이나 스피커가 더 적합합니다.</li>
         </ul>
       </section>
 
@@ -385,7 +460,15 @@ function SeoContent() {
           },
           {
             question: '6/8박자는 4/4박자와 뭐가 다른가요?',
-            answer: '4/4는 한 마디에 4분음표 4개가 들어가는 박자이고, 6/8은 한 마디에 8분음표 6개가 들어가는 박자입니다. 6/8은 보통 2개의 큰 그룹(3+3)으로 느껴지는 겹박자로, 왈츠나 셔플 리듬의 곡에서 자주 쓰입니다.',
+            answer: '4/4는 한 마디에 4분음표 4개가 들어가는 박자이고, 6/8은 한 마디에 8분음표 6개가 들어가는 박자입니다. 6/8은 보통 2개의 큰 그룹(3+3)으로 느껴지는 겹박자로, 출렁이는 느낌의 발라드나 셔플 리듬의 곡에서 자주 쓰입니다.',
+          },
+          {
+            question: '6/8박자 곡의 템포가 점4분음표 기준으로 적혀 있으면 BPM을 어떻게 넣나요?',
+            answer: '이 메트로놈은 6/8에서 8분음표마다 클릭이 울리므로, 점4분음표 기준 템포에 3을 곱해 입력하면 됩니다. 예를 들어 점4분음표 = 60이라면 180 BPM으로 설정하세요. 계산 결과가 300을 넘으면 입력 범위를 벗어나므로 설정할 수 없습니다.',
+          },
+          {
+            question: '다른 탭으로 이동하면 박자가 끊겨요.',
+            answer: '대부분의 브라우저는 보이지 않는 탭의 타이머 실행 간격을 크게 늦추기 때문에, 클릭음 예약이 제때 이루어지지 않아 소리가 끊기거나 불규칙해질 수 있습니다. 연습 중에는 메트로놈 탭을 화면에 띄워 둔 상태로 사용하는 것을 권장합니다.',
           },
         ]}
       />

@@ -381,7 +381,49 @@ function SeoContent() {
           <strong>트위터 280자</strong>, <strong>인스타그램 2,200자</strong>, 네이버 블로그 제목(100자) 등 플랫폼별 글자수 제한을 확인하거나,
           SEO 메타 태그(<strong>title 60자</strong>, <strong>description 160자</strong>)를 최적화할 때 유용합니다.
           공백 포함/미포함 글자수를 동시에 확인할 수 있어, 원고 작성이나 과제 제출에도 활용됩니다.
+          입력한 텍스트는 브라우저 안에서 바로 계산되며, 별도의 회원가입이나 설치 없이 사용할 수 있습니다.
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>텍스트 입력</strong>: 입력창에 글을 직접 쓰거나 붙여넣습니다. 처음이라면 &apos;예시 입력&apos; 버튼으로 샘플 문장을 넣어볼 수 있습니다.</li>
+          <li><strong>기본 통계 확인</strong>: 글자수, 공백 제외, 단어수, 문장수, 문단수, 줄 수, 바이트, 읽기 시간 8가지가 입력과 동시에 갱신됩니다.</li>
+          <li><strong>SEO 분석 탭</strong>: 입력한 글이 제목 태그(50~60자)나 메타 설명(150~160자) 권장 범위에 들어가는지 막대로 보여주고, 평균 문장 길이와 한글 비율도 함께 표시합니다.</li>
+          <li><strong>플랫폼별 탭</strong>: 트위터/X, 인스타그램, 유튜브, 카카오톡 프로필 등 10개 항목의 제한 대비 현재 분량과 초과 글자수를 확인합니다.</li>
+          <li><strong>공유 및 초기화</strong>: 결과 공유 버튼으로 링크를 만들거나, &apos;지우기&apos; 버튼으로 입력을 비우고 새로 시작합니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔍 항목별 계산 기준
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          같은 글이라도 도구마다 숫자가 조금씩 다를 수 있는데, 대부분 &apos;무엇을 한 단위로 보느냐&apos;의 차이입니다. 이 도구의 기준은 다음과 같습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">항목</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">계산 방식</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-3 py-2">글자수</td><td className="px-3 py-2">공백과 줄바꿈을 포함한 전체 문자 수</td></tr>
+              <tr><td className="px-3 py-2">공백 제외</td><td className="px-3 py-2">띄어쓰기, 탭, 줄바꿈을 모두 뺀 문자 수</td></tr>
+              <tr><td className="px-3 py-2">단어수</td><td className="px-3 py-2">공백으로 나뉜 덩어리 수 (한국어는 어절 단위)</td></tr>
+              <tr><td className="px-3 py-2">문장수</td><td className="px-3 py-2">마침표, 느낌표, 물음표(전각 포함)로 끊긴 구간 수</td></tr>
+              <tr><td className="px-3 py-2">문단수</td><td className="px-3 py-2">빈 줄로 구분된 덩어리 수</td></tr>
+              <tr><td className="px-3 py-2">바이트</td><td className="px-3 py-2">UTF-8 인코딩 기준 저장 크기</td></tr>
+              <tr><td className="px-3 py-2">읽기 시간</td><td className="px-3 py-2">단어수를 분당 200단어로 나눈 뒤 올림한 추정치</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
@@ -405,9 +447,28 @@ function SeoContent() {
         </h2>
         <p className="text-sm leading-relaxed">
           <strong>한글은 UTF-8 기준 3바이트</strong>, 영어/숫자는 1바이트로 계산됩니다.
-          <strong>SMS 발송 시 한글 70자</strong>(EUC-KR 기준), <strong>영문 160자</strong>가 1건에 해당하며,
-          이를 초과하면 <strong>LMS(2,000바이트)</strong>로 전환됩니다.
+          국내 문자 서비스는 보통 <strong>SMS 90바이트</strong>를 1건으로 보며, 한글을 2바이트로 세는 방식(EUC-KR)에서는 한글 약 45자, 영문 90자 정도가 들어갑니다.
+          이를 초과하면 <strong>LMS(통상 2,000바이트)</strong>로 전환되는 경우가 많지만, 세부 기준은 통신사·발송 업체마다 다릅니다.
           데이터베이스 필드 크기나 API 요청 제한을 확인할 때도 바이트 수 확인이 필요합니다.
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-800">
+              <tr>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">입력 예시</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">글자수</th>
+                <th className="px-3 py-2 text-left font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700">바이트(UTF-8)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-3 py-2">Hello</td><td className="px-3 py-2">5</td><td className="px-3 py-2">5B</td></tr>
+              <tr><td className="px-3 py-2">안녕하세요</td><td className="px-3 py-2">5</td><td className="px-3 py-2">15B</td></tr>
+              <tr><td className="px-3 py-2">Hi 철수</td><td className="px-3 py-2">5</td><td className="px-3 py-2">9B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+          ※ 이 도구의 SMS 항목은 UTF-8 바이트로 계산하므로, 한글이 섞인 글은 실제 문자 발송 기준보다 바이트가 크게 나옵니다. 넉넉하게 잡는 참고용으로 보세요.
         </p>
       </section>
 
@@ -441,9 +502,22 @@ function SeoContent() {
           <li><strong>자기소개서 작성</strong>: 채용 공고의 글자수 제한에 맞춰야 할 때</li>
           <li><strong>SNS 게시글</strong>: 인스타그램 캡션(2,200자), 트위터(280자) 등 제한 확인</li>
           <li><strong>블로그 글</strong>: SEO에 유리한 본문 길이(1,500~3,000자) 확인</li>
-          <li><strong>문자 발송</strong>: SMS(70자)/LMS(2,000바이트) 구분 확인</li>
+          <li><strong>문자 발송</strong>: SMS(90바이트)/LMS(2,000바이트) 구분 확인</li>
           <li><strong>유튜브 제목</strong>: 검색 노출에 최적인 60자 이내 확인</li>
           <li><strong>논문/보고서</strong>: 초록(Abstract) 글자수 제한 확인</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 주의사항과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>플랫폼 자체 계산과 다를 수 있음</strong>: 트위터/X는 한글 같은 문자를 2자로 가중 계산하고 링크도 별도 규칙을 적용합니다. 이 도구는 모든 문자를 1자로 세므로 최종 확인은 해당 서비스에서 하는 것이 정확합니다.</li>
+          <li><strong>이모지는 2자 이상으로 셀 수 있음</strong>: 대부분의 이모지는 내부적으로 두 개 이상의 코드 단위로 저장되어 글자수가 2 이상으로 표시될 수 있습니다.</li>
+          <li><strong>SEO 길이는 글자수 기준</strong>: 실제 검색 결과에서 잘리는 지점은 화면 픽셀 폭으로 결정되므로, 권장 범위는 대략적인 가이드입니다.</li>
+          <li><strong>문장수는 문장부호 기준</strong>: 마침표 없이 끝나는 문장이나 &apos;3.5&apos; 같은 소수점이 포함되면 실제 문장 수와 차이가 날 수 있습니다.</li>
+          <li><strong>읽기 시간은 평균값</strong>: 분당 200단어는 일반적인 추정치이며, 글의 난이도와 독자에 따라 달라집니다.</li>
         </ul>
       </section>
 
@@ -464,7 +538,11 @@ function SeoContent() {
           },
           {
             question: '줄바꿈도 글자수에 포함되나요?',
-            answer: '줄바꿈 문자는 글자수에 포함되지 않지만, 바이트 수에는 포함될 수 있습니다. 문단수는 빈 줄을 기준으로 계산됩니다.',
+            answer: '네, 줄바꿈도 1자로 글자수에 포함됩니다. 공백 제외 글자수에서는 빠지며, 바이트 수에는 1바이트로 반영됩니다. 문단수는 빈 줄을 기준으로 계산됩니다.',
+          },
+          {
+            question: '공유 링크를 만들면 텍스트가 서버에 저장되나요?',
+            answer: '아니요. 공유 링크는 입력한 텍스트를 주소의 # 뒤에 인코딩해 담는 방식이라 별도 서버에 저장되지 않습니다. 다만 링크를 받은 사람은 내용을 볼 수 있으니 민감한 글은 공유하지 마세요.',
           },
         ]}
       />

@@ -320,6 +320,35 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>유형 선택</strong> — 상단 버튼에서 정상, 적색맹, 녹색맹, 청색맹, 전색맹 중 하나를 고릅니다. 버튼 아래에 해당 유형의 간단한 설명이 표시됩니다.</li>
+          <li><strong>이미지 올리기</strong> — 점선 영역에 이미지를 끌어다 놓거나 클릭해서 파일을 선택합니다. 화면 캡처, 배너, 차트 이미지 등 일반적인 이미지 파일이면 됩니다.</li>
+          <li><strong>원본과 비교</strong> — 왼쪽에 원본, 오른쪽에 선택한 유형의 시뮬레이션 결과가 나란히 표시됩니다. 유형 버튼을 바꾸면 결과가 바로 다시 계산됩니다.</li>
+          <li><strong>팔레트 확인</strong> — 아래 색상 팔레트 비교에서 기본 12색이 위(원본)·아래(시뮬레이션)로 어떻게 바뀌는지 봅니다. 이미지가 없어도 바로 확인할 수 있습니다.</li>
+          <li><strong>다른 이미지 검토</strong> — &quot;다른 이미지 선택&quot; 버튼을 누르면 업로드 영역으로 돌아가 새 이미지를 올릴 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔬 시뮬레이션 원리
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          사람의 눈에는 긴 파장(L), 중간 파장(M), 짧은 파장(S)에 반응하는 세 종류의 원뿔세포가 있고,
+          이 세 신호의 비율로 색을 구분합니다. 적색맹은 L, 녹색맹은 M, 청색맹은 S 원뿔세포가 제 기능을 하지 못하는 경우로,
+          그만큼 구분할 수 있는 색의 축이 하나 줄어듭니다.
+        </p>
+        <p className="text-sm leading-relaxed">
+          이 도구는 이미지의 각 픽셀 RGB 값에 유형별 3×3 변환 행렬을 곱해, 구분이 어려워지는 색끼리 비슷한 값으로 모아 줍니다.
+          전색맹은 밝기 가중치(빨강 0.299, 초록 0.587, 파랑 0.114)로 회색조 변환을 합니다.
+          모든 계산은 브라우저의 캔버스에서 처리되므로 이미지가 외부로 전송되지 않습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 색각이상 유형 가이드
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -403,6 +432,34 @@ function SeoContent() {
         </ul>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 이런 상황에서 활용하세요
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>서비스 화면 검수</strong> — 성공·실패 상태, 필수 입력 표시, 할인 가격 강조처럼 색으로 의미를 전달하는 화면을 캡처해 정보가 남는지 확인합니다.</li>
+          <li><strong>지도·노선도·인포그래픽</strong> — 여러 노선이나 지역을 색으로 나눈 그림에서 인접한 색이 하나로 합쳐지지 않는지 점검합니다.</li>
+          <li><strong>발표 자료와 보고서</strong> — 차트 이미지를 올려 범례 색이 서로 구분되는지, 강조 색이 묻히지 않는지 미리 봅니다.</li>
+          <li><strong>교육 자료·게임 UI</strong> — 색으로 팀이나 아이템 등급을 나누는 경우 적록·청황 유형 모두에서 구분되는지 비교합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 한계와 주의사항
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>의료 진단 도구가 아닙니다.</strong> 이 도구는 디자인 검토용 근사 시뮬레이션이며, 본인의 색각 상태는 안과에서 검사받아야 정확히 알 수 있습니다.</li>
+          <li><strong>완전 결핍(이색형) 기준입니다.</strong> 실제로는 색을 약하게 덜 구분하는 이상삼색형(색약)이 더 흔한데, 이 도구는 정도 조절 없이 가장 강한 경우만 보여줍니다.</li>
+          <li><strong>단순화된 선형 모델입니다.</strong> RGB 값에 행렬을 바로 곱하는 방식이라 감마 보정이나 개인차, 조명 환경까지는 반영하지 않습니다.</li>
+          <li><strong>모니터에 따라 다르게 보입니다.</strong> 화면의 밝기·색 설정, 야간 모드 등에 따라 결과 색이 조금씩 달라질 수 있습니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          따라서 시뮬레이션은 문제가 될 만한 색 조합을 빠르게 찾아내는 1차 점검용으로 쓰고,
+          중요한 화면은 실제 색각이상 사용자의 의견을 듣거나 명도 대비 검사를 함께 진행하는 것이 좋습니다.
+        </p>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -425,10 +482,6 @@ function SeoContent() {
           {
             question: '색상만 다르면 구분되는 것 아닌가요?',
             answer: '아닙니다. 색상이 달라도 밝기가 비슷하면 색각이상에서 하나로 뭉쳐 보입니다. 명도 차이를 충분히 두면 색을 구분하지 못해도 진한 쪽과 연한 쪽으로 인식됩니다.',
-          },
-          {
-            question: '차트에서 계열을 구분하려면 어떻게 하나요?',
-            answer: '색 외의 단서를 추가하세요. 실선·점선, 마커 모양, 막대 패턴이 효과적이고, 범례 대신 선 끝에 직접 이름을 붙이면 색을 대조할 필요 자체가 없어집니다.',
           },
         ]}
       />

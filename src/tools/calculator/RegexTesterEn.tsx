@@ -283,6 +283,61 @@ function SeoContent() {
 
       <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🧭 How to Use
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li>
+            <strong>Enter a pattern</strong> — type the pattern without surrounding slashes, for example{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'\\d{3}-\\d{4}'}</code>.
+            If you would rather not start from scratch, click one of the presets: Email, URL, Phone (US), Numbers Only, Letters Only, or HTML Tags.
+          </li>
+          <li>
+            <strong>Pick your flags</strong> — the global, ignoreCase, multiline, and dotAll buttons toggle the g, i, m, and s flags.
+            Only g is enabled by default.
+          </li>
+          <li>
+            <strong>Paste test text</strong> — every match is highlighted in yellow and the total match count appears above the preview.
+            If the pattern has a syntax error, the error message reported by your browser is shown in red under the input.
+          </li>
+          <li>
+            <strong>Inspect the matches</strong> — the table lists each matched string, its zero-based start index, and any capture group values ($1, $2, and so on).
+          </li>
+          <li>
+            <strong>Try a replacement</strong> — type into the Replace field to see the transformed text instantly, then copy it with one click.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ Practical Use Cases
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>Previewing form validation</strong> — before adding a username or ZIP code rule to your code, paste a mix of valid and invalid samples
+            and confirm that only the intended ones match.
+          </li>
+          <li>
+            <strong>Pulling values out of logs</strong> — paste server logs and use a group such as{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'status=(\\d{3})'}</code> to collect
+            just the status codes in the match table.
+          </li>
+          <li>
+            <strong>Reformatting data</strong> — match dates with{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'(\\d{4})-(\\d{2})-(\\d{2})'}</code> and
+            replace with <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">$2/$3/$1</code> to turn
+            2026-01-05 into 01/05/2026.
+          </li>
+          <li>
+            <strong>Cleaning up text</strong> — use the HTML Tags preset to find markup and replace it with a single space, or collapse runs of
+            whitespace with{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'\\s{2,}'}</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
           📊 Common Regex Patterns
         </h2>
         <div className="overflow-x-auto text-sm">
@@ -302,6 +357,131 @@ function SeoContent() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          📖 Regex Syntax Cheat Sheet
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Regex is mostly a handful of symbols. Once these tables feel familiar, you can read and write the majority of everyday patterns.
+        </p>
+        <div className="overflow-x-auto text-sm mb-4">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Character class</th>
+                <th className="text-left py-2 px-2">Meaning</th>
+                <th className="text-left py-2 px-2">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">.</td><td>Any character except a line break</td><td className="font-mono">a.c → abc, a1c</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'\\d'}</td><td>Digit (0-9)</td><td className="font-mono">{'\\d\\d → 42'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'\\w'}</td><td>Letter, digit, or underscore</td><td className="font-mono">{'\\w+ → user_1'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'\\s'}</td><td>Space, tab, or line break</td><td className="font-mono">{'a\\sb → a b'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">[abc]</td><td>One of a, b, or c</td><td className="font-mono">[aeiou] → vowels</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">[^abc]</td><td>Any character except a, b, or c</td><td className="font-mono">{'[^0-9] → non-digit'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto text-sm mb-4">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Quantifier / anchor</th>
+                <th className="text-left py-2 px-2">Meaning</th>
+                <th className="text-left py-2 px-2">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">*</td><td>Zero or more</td><td className="font-mono">ab*c → ac, abbc</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">+</td><td>One or more</td><td className="font-mono">ab+c → abc (not ac)</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">?</td><td>Zero or one</td><td className="font-mono">colou?r</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'{2,4}'}</td><td>Between 2 and 4 times</td><td className="font-mono">{'\\d{2,4} → 12, 1234'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">^</td><td>Start of string (or line)</td><td className="font-mono">^Hello</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">$</td><td>End of string (or line)</td><td className="font-mono">{'\\.com$'}</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">|</td><td>Alternation (or)</td><td className="font-mono">cat|dog</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Flag</th>
+                <th className="text-left py-2 px-2">Meaning</th>
+                <th className="text-left py-2 px-2">What happens without it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">g</td><td>Global search</td><td>Only the first match is found</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">i</td><td>Ignore case</td><td>Apple and apple are treated as different</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">m</td><td>Multiline</td><td>^ and $ apply only to the whole string</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">s</td><td>dotAll</td><td>. skips line breaks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🔁 Replacement Tokens
+        </h2>
+        <p className="text-sm leading-relaxed mb-3">
+          Replacement works the same way as JavaScript&apos;s String.replace, so the Replace field understands the special tokens below.
+          With the g flag turned off, only the first match is replaced; keep g on to replace every occurrence.
+        </p>
+        <div className="overflow-x-auto text-sm">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b dark:border-gray-700">
+                <th className="text-left py-2 px-2">Token</th>
+                <th className="text-left py-2 px-2">Inserts</th>
+                <th className="text-left py-2 px-2">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">$1, $2</td><td>The nth capture group</td><td className="font-mono">{'(\\w+) (\\w+) → $2 $1'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">$&amp;</td><td>The entire match</td><td className="font-mono">{'\\d+ → [$&]'}</td></tr>
+              <tr className="border-b dark:border-gray-800"><td className="py-1.5 px-2 font-mono">{'$<name>'}</td><td>A named group</td><td className="font-mono">{'(?<year>\\d{4}) → FY$<year>'}</td></tr>
+              <tr><td className="py-1.5 px-2 font-mono">$$</td><td>A literal dollar sign</td><td className="font-mono">{'\\d+ → $$$&'}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ Common Regex Pitfalls
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <strong>Greedy matching</strong> —{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<.+>'}</code> grabs all of{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<b>text</b>'}</code> as a single match.
+            To match one tag at a time, use the lazy form{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'<.+?>'}</code>.
+          </li>
+          <li>
+            <strong>Different rules inside brackets</strong> — inside a character class,{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">.</code> is just a literal period, while{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">-</code> becomes a range operator depending on where it sits.
+          </li>
+          <li>
+            <strong>Stateful global regexes</strong> — in JavaScript, a RegExp object with the g flag remembers where its last search ended
+            (lastIndex). Reusing the same object across different strings can produce inconsistent results.
+          </li>
+          <li>
+            <strong>Over-trusting email validation</strong> — a regex cannot fully validate an email address. Use it as a rough format check
+            and confirm real addresses with a verification email.
+          </li>
+          <li>
+            <strong>Catastrophic backtracking</strong> — nested quantifiers such as{' '}
+            <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">{'(a+)+b'}</code> can take dramatically
+            longer as the input grows, which can freeze a page or server.
+          </li>
+        </ul>
       </section>
 
       <section>
@@ -328,8 +508,16 @@ function SeoContent() {
             answer: 'Capture groups () store the match for backreference ($1, $2). Non-capture groups (?:) only group without storing.',
           },
           {
-            question: 'Why is my pattern not working?',
-            answer: 'Check your flags. Without g, only the first match is found. Also, JavaScript regex may differ slightly from other languages.',
+            question: 'Can I copy a pattern from here into Python or Java?',
+            answer: 'This tool runs on your browser\'s JavaScript regex engine. Core syntax is largely shared, but named group syntax (Python uses (?P<name>...)), available flags, and backslash escaping inside string literals differ between languages, so re-test after porting.',
+          },
+          {
+            question: 'Why does the Letters Only preset skip accented letters?',
+            answer: 'That preset uses [a-zA-Z], which covers only the basic Latin alphabet. Characters such as é or ñ fall outside that range, and \\w does not include them either, so add them to the class explicitly if you need them.',
+          },
+          {
+            question: 'Is my text sent to a server?',
+            answer: 'No. Matching, highlighting, and replacement all run in your browser, so neither the pattern nor the test string is uploaded.',
           },
         ]}
       />

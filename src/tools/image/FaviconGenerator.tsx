@@ -210,6 +210,36 @@ function SeoContent() {
           원본 이미지 한 장만 올리면 <strong>브라우저 탭, 북마크, iOS/Android 홈 아이콘, PWA 스플래시</strong>까지
           각 플랫폼이 요구하는 모든 크기를 자동 생성하고, <strong>HTML 코드</strong>까지 함께 제공합니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          파비콘(favicon)은 &apos;favorite icon&apos;의 줄임말로, 원래는 즐겨찾기 목록에 표시되는 작은 아이콘을 뜻했습니다.
+          지금은 브라우저 탭, 방문 기록, 북마크, 모바일 홈 화면 바로가기, 검색 결과 옆 사이트 아이콘 등 훨씬 많은 곳에 쓰입니다.
+          사이트를 여러 탭으로 띄워 놓은 사용자가 내 사이트를 찾아오는 첫 단서가 되기 때문에, 크기는 작아도 브랜드 인식에 꽤 큰 역할을 합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          🛠️ 사용 방법
+        </h2>
+        <ol className="text-sm leading-relaxed space-y-2 list-decimal list-inside">
+          <li><strong>이미지 업로드</strong> — 로고나 심볼 이미지를 선택합니다. 512x512 이상의 정사각형 이미지가 가장 깔끔하게 나옵니다.</li>
+          <li><strong>파비콘 생성 클릭</strong> — 16, 32, 48, 64, 128, 180, 192, 512px 총 8가지 크기의 PNG가 한 번에 만들어집니다.</li>
+          <li><strong>미리보기 확인</strong> — 특히 16x16, 32x32에서 로고가 뭉개지지 않는지 눈으로 확인합니다.</li>
+          <li><strong>다운로드</strong> — 크기 카드를 클릭하면 개별 저장, &apos;모두 다운로드&apos;를 누르면 8개 파일을 순서대로 저장합니다. 브라우저에 따라 여러 파일 다운로드 허용을 묻는 창이 뜰 수 있습니다.</li>
+          <li><strong>HTML 코드 복사</strong> — &apos;코드 복사&apos; 버튼으로 link 태그를 복사해 사이트의 head 영역에 붙여 넣습니다.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ✂️ 정사각형이 아닌 이미지는 어떻게 처리되나요?
+        </h2>
+        <p className="text-sm leading-relaxed">
+          파비콘은 모든 크기가 정사각형입니다. 가로로 긴 로고를 올리면 이 도구는 이미지 비율을 유지한 채 짧은 변을 기준으로
+          정사각형을 꽉 채우도록 확대·축소한 뒤 <strong>가운데를 기준으로 잘라냅니다</strong>(중앙 크롭). 그래서 가로형 워드마크 로고는
+          양 끝 글자가 잘릴 수 있습니다. 로고 전체를 살리고 싶다면 이미지 편집 도구에서 여백을 넣어 정사각형으로 만든 다음 업로드하세요.
+          투명 배경 PNG는 투명도가 그대로 유지된 채 PNG로 저장됩니다.
+        </p>
       </section>
 
       <section>
@@ -254,6 +284,8 @@ function SeoContent() {
         <p className="text-sm leading-relaxed mt-3">
           PWA로 설치되게 하려면 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">site.webmanifest</code>에
           192×192, 512×512 아이콘을 등록해야 합니다.
+          참고로 이 도구가 내려주는 파일 이름은 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">favicon-180x180.png</code>처럼
+          크기가 붙은 형식이므로, 아래 예시처럼 다른 이름을 쓰려면 파일 이름을 바꾸거나 href 경로를 실제 파일명에 맞게 고쳐야 합니다.
         </p>
         <pre className="p-3 rounded bg-gray-900 text-gray-100 text-xs font-mono overflow-x-auto mt-3">
 {`{
@@ -302,6 +334,19 @@ function SeoContent() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          ⚠️ 알아둘 점과 한계
+        </h2>
+        <ul className="text-sm leading-relaxed space-y-2 list-disc list-inside">
+          <li><strong>PNG만 생성</strong> — .ico 파일이나 SVG 파비콘, site.webmanifest 파일은 만들어 주지 않습니다. 필요하면 따로 준비해야 합니다.</li>
+          <li><strong>작은 원본은 흐려짐</strong> — 원본보다 큰 크기(예: 200px 이미지로 512px 생성)는 확대가 일어나 경계가 흐릿해집니다.</li>
+          <li><strong>iOS 홈 화면 아이콘</strong> — iOS는 apple-touch-icon의 투명 영역을 배경색으로 채워 보여 줄 수 있어, 180x180은 배경이 채워진 이미지를 쓰는 편이 안전합니다.</li>
+          <li><strong>안드로이드 마스커블 아이콘</strong> — 일부 안드로이드 런처는 아이콘을 원형 등으로 잘라 표시합니다. 이 도구는 마스커블 전용 여백을 따로 넣지 않으므로, 가장자리까지 꽉 찬 로고라면 여백을 둔 원본을 쓰는 것이 좋습니다.</li>
+          <li><strong>검색 결과 아이콘</strong> — 구글 검색 결과에 표시되는 파비콘은 정사각형이어야 하며, 구글은 48x48보다 큰 크기를 권장합니다. 반영까지는 재크롤링 시간이 걸립니다.</li>
+        </ul>
+      </section>
+
       <FaqSection
         title="자주 묻는 질문"
         faqs={[
@@ -316,10 +361,6 @@ function SeoContent() {
           {
             question: 'ICO 파일도 필요한가요?',
             answer: '과거에는 .ico 형식이 필수였지만, 현대 브라우저는 PNG 파비콘을 잘 지원합니다. 구형 IE 호환이 필요하면 별도 ICO 변환 도구를 사용하세요.',
-          },
-          {
-            question: '파비콘을 바꿨는데 예전 아이콘이 계속 보여요.',
-            answer: '브라우저가 파비콘을 오래 캐시하기 때문입니다. 강력 새로고침(Ctrl+Shift+R)을 하거나 favicon.png?v=2처럼 쿼리스트링을 붙여 새 파일로 인식시키세요. 시크릿 창에서 확인하면 실제 배포 상태를 볼 수 있습니다.',
           },
           {
             question: '다크 모드에서 아이콘이 안 보이는데 어떻게 하나요?',

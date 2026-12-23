@@ -330,6 +330,27 @@ function SeoContent() {
       </section>
 
       <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🧭 사용 방법</h2>
+        <ol className="text-sm leading-relaxed list-decimal pl-5 space-y-1.5">
+          <li>
+            <strong>색 입력</strong> — 입력창에 HEX(<code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#3B82F6</code>, 3자리 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">#38F</code>), rgb(), hsl(), 이름색을 붙여넣거나 왼쪽 컬러 피커로 직접 고릅니다. 쉼표로 구분한 <code className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-xs font-mono">59,130,246</code> 같은 숫자 세 개도 RGB로 인식합니다.
+          </li>
+          <li>
+            <strong>미세 조정</strong> — RGB 슬라이더로 빨강·초록·파랑 값을 0~255 사이에서 하나씩 움직이면 미리보기와 모든 변환값이 즉시 바뀝니다.
+          </li>
+          <li>
+            <strong>값 복사</strong> — HEX·RGB·HSL·HSV·CMYK·RGBA 카드 오른쪽의 복사 버튼을 누르면 해당 문자열이 클립보드에 들어갑니다. CSS, 디자인 툴, 문서 어디에든 바로 붙여넣을 수 있습니다.
+          </li>
+          <li>
+            <strong>가독성 확인</strong> — 대비색 카드에서 흰 글자·검은 글자 각각의 명암비와 AA Large·AA·AAA 통과 여부를 확인합니다.
+          </li>
+          <li>
+            <strong>배색·명도 탐색</strong> — 보색·유사색·삼각배색 칩이나 명도 스케일의 칸을 클릭하면 그 색이 새 기준색이 되어 처음부터 다시 분석됩니다.
+          </li>
+        </ol>
+      </section>
+
+      <section>
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">📋 색상 형식 비교</h2>
         <div className="overflow-x-auto text-sm">
           <table className="w-full text-xs">
@@ -358,6 +379,48 @@ function SeoContent() {
           웹 접근성 기준 <strong>WCAG</strong>는 본문 텍스트에 <strong>4.5:1(AA)</strong>, 큰 텍스트에 <strong>3:1</strong>, 더 엄격하게는 <strong>7:1(AAA)</strong>를 권장합니다.
           이 도구는 입력한 색을 배경으로 두고 흰색/검은색 글자의 명암비를 계산해 어떤 글자색이 통과하는지 바로 알려 줍니다.
         </p>
+        <p className="text-sm leading-relaxed mt-3">
+          명암비는 두 색의 <strong>상대 휘도(relative luminance)</strong>로 구합니다. RGB 각 채널을 감마 보정한 뒤 사람 눈이 초록에 가장 민감하다는 점을 반영해
+          초록에 큰 가중치를, 파랑에 작은 가중치를 주어 합산합니다. 그래서 같은 채도라도 노란색 계열은 밝게, 파란색 계열은 어둡게 계산되는 경우가 많습니다.
+          결과는 1:1(같은 색)부터 21:1(흰색과 검은색)까지의 범위로 나옵니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">🎡 배색과 명도 스케일은 어떻게 만들어지나</h2>
+        <p className="text-sm leading-relaxed">
+          어울리는 배색은 입력색을 HSL로 바꾼 뒤 <strong>색조(Hue) 각도만 회전</strong>해서 만듭니다. 채도와 밝기는 그대로 두기 때문에 톤이 비슷한 색끼리 묶입니다.
+        </p>
+        <ul className="text-sm leading-relaxed list-disc pl-5 mt-2 space-y-1">
+          <li><strong>보색</strong>: 색상환에서 정반대(180°) 위치의 색 1개. 강조 버튼이나 포인트 색으로 대비를 줄 때 씁니다.</li>
+          <li><strong>유사색</strong>: 양옆으로 30°씩 떨어진 색 2개. 차분하고 자연스러운 그라데이션·배경 조합에 어울립니다.</li>
+          <li><strong>삼각배색</strong>: 120°, 240° 위치의 색 2개. 원색 3개를 고르게 쓰는 활기찬 조합입니다.</li>
+        </ul>
+        <p className="text-sm leading-relaxed mt-3">
+          명도 스케일은 색조와 채도를 고정하고 밝기(L)만 95%에서 5%까지 10단계로 나눈 결과입니다. 버튼의 기본·호버·눌림 상태처럼
+          같은 계열의 밝고 어두운 변형이 필요할 때 출발점으로 쓰기 좋습니다.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">💼 이런 상황에서 활용하세요</h2>
+        <ul className="text-sm leading-relaxed list-disc pl-5 space-y-1.5">
+          <li><strong>웹 개발</strong>: 디자이너가 준 HEX를 hsl()로 바꿔 CSS 변수로 관리하거나, 반대로 rgb() 값을 HEX로 정리할 때</li>
+          <li><strong>디자인 작업</strong>: 브랜드 컬러 하나에서 보색·유사색과 밝기 단계를 뽑아 초안 팔레트를 잡을 때</li>
+          <li><strong>접근성 점검</strong>: 배너·버튼 배경색 위에 흰 글자와 검은 글자 중 무엇을 올려야 기준을 통과하는지 확인할 때</li>
+          <li><strong>인쇄물 준비</strong>: 화면용 색의 대략적인 CMYK 비율을 미리 확인하고 인쇄소와 상의할 때</li>
+          <li><strong>협업·소통</strong>: &quot;이 파란색&quot;을 말로 설명하는 대신 가장 가까운 이름색이나 HEX 값으로 정확히 전달할 때</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">⚠️ 알아 두면 좋은 한계</h2>
+        <ul className="text-sm leading-relaxed list-disc pl-5 space-y-1.5">
+          <li><strong>투명도 미지원</strong>: 8자리 HEX(#RRGGBBAA)나 rgba()의 알파 값은 무시하고 RGB만 사용합니다. RGBA 출력도 항상 불투명(1)으로 표시됩니다.</li>
+          <li><strong>반올림 오차</strong>: HSL·HSV·CMYK는 정수로 반올림해 보여 주므로, 이 값을 다시 HEX로 되돌리면 각 채널이 1~2 정도 달라질 수 있습니다. 정확한 값이 필요하면 HEX나 RGB를 기준으로 쓰세요.</li>
+          <li><strong>CMYK는 단순 공식</strong>: 색 프로파일(ICC)을 쓰지 않는 수학적 변환이라 실제 인쇄 결과와 차이가 납니다.</li>
+          <li><strong>이름색은 대표 세트</strong>: 가까운 색 이름은 자주 쓰는 CSS 이름색 목록 안에서 RGB 거리가 가장 짧은 것을 고른 결과라, 눈으로 느끼는 유사도와 다를 수 있습니다.</li>
+        </ul>
       </section>
 
       <FaqSection
@@ -367,6 +430,7 @@ function SeoContent() {
           { question: '대비색은 어떻게 정해지나요?', answer: '입력한 색을 배경으로 두고 흰색·검은색 글자의 WCAG 명암비를 각각 계산해, 더 높은 쪽을 추천 글자색으로 안내합니다. AA(4.5:1)·AAA(7:1) 통과 여부도 함께 표시합니다.' },
           { question: 'CMYK 값이 인쇄물과 다르게 보여요.', answer: 'CMYK는 잉크 기준 모델이라 화면(RGB)과 완벽히 일치하지 않습니다. 실제 인쇄는 용지·프로파일에 따라 달라지므로 변환값은 참고용으로 사용하세요.' },
           { question: '특정 색 링크를 공유할 수 있나요?', answer: '주소 끝에 ?c=ff5733 처럼 색상값을 붙이면 그 색이 선택된 상태로 페이지가 열립니다. 블로그·메신저에 바로 공유하기 좋습니다.' },
+          { question: 'HSL과 HSV는 뭐가 다른가요?', answer: '둘 다 색조와 채도를 쓰지만 세 번째 값의 기준이 다릅니다. HSL의 L(밝기)은 100%가 항상 흰색이고, HSV의 V(명도)는 100%가 그 색의 가장 선명한 상태입니다. CSS는 hsl()을 지원하고, 포토샵 같은 디자인 툴의 컬러 피커는 HSV(HSB) 방식을 많이 씁니다.' },
         ]}
       />
     </div>
